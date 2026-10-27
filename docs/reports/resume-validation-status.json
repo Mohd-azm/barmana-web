@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-10-27T15:04:40.853Z",
+  "checks": {
+    "typecheck": {
+      "status": "PASS",
+      "log": "docs/reports/resume-typecheck.log"
+    },
+    "lint": {
+      "status": "PASS",
+      "log": "docs/reports/resume-lint.log"
+    },
+    "build": {
+      "status": "PASS",
+      "log": "docs/reports/resume-build.log",
+      "generatedPages": 55
+    },
+    "unit": {
+      "status": "PASS",
+      "log": "docs/reports/resume-unit-tests.log",
+      "passed": 11
+    },
+    "dependencies": {
+      "status": "PASS",
+      "log": "docs/reports/resume-npm-audit.json",
+      "vulnerabilities": 0
+    }
+  },
+  "securityReview": {
+    "status": "PASS",
+    "evidence": "docs/reports/resume-security-review.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "file": "assets/sources/Barmana-Company-Profile-EN-With-Contacts.pdf",
+    "bytes": 449680,
+    "sha256": "7def190049b0d1dd9a960736303ba0a38d91664a4a2fbc32d356e193370292e7",
+    "pages": 17
+  },
+  "logo": {
+    "file": "assets/sources/Barmana.jpeg",
+    "bytes": 70836,
+    "sha256": "4ae4434768725ce0c1547cb1a9c3fa5976c7e99a0c9cc95116579842687e457f",
+    "width": 1024,
+    "height": 1024,
+    "transforms": "Uniform resizing and format conversion only; original background, colors, aspect ratio and complete symbol retained."
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "route": "home",
+    "reference": "Barmana-UIUX-References/00-home.png",
+    "desktop": "docs/screenshots/resume/home-1440.png",
+    "mobile": "docs/screenshots/resume/home-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/home-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 3023
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  },
+  {
+    "route": "services",
+    "reference": "Barmana-UIUX-References/01-services.png",
+    "desktop": "docs/screenshots/resume/services-1440.png",
+    "mobile": "docs/screenshots/resume/services-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/services-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 2619
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  },
+  {
+    "route": "portfolio",
+    "reference": "Barmana-UIUX-References/02-portfolio.png",
+    "desktop": "docs/screenshots/resume/portfolio-1440.png",
+    "mobile": "docs/screenshots/resume/portfolio-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/portfolio-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 2286
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  },
+  {
+    "route": "about",
+    "reference": "Barmana-UIUX-References/03-about.png",
+    "desktop": "docs/screenshots/resume/about-1440.png",
+    "mobile": "docs/screenshots/resume/about-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/about-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 3575
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  },
+  {
+    "route": "blog",
+    "reference": "Barmana-UIUX-References/04-blog.png",
+    "desktop": "docs/screenshots/resume/blog-1440.png",
+    "mobile": "docs/screenshots/resume/blog-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/blog-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 1955
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  },
+  {
+    "route": "contact",
+    "reference": "Barmana-UIUX-References/05-contact.png",
+    "desktop": "docs/screenshots/resume/contact-1440.png",
+    "mobile": "docs/screenshots/resume/contact-375.png",
+    "comparison": "docs/screenshots/resume/comparisons/contact-comparison.webp",
+    "dimensions": {
+      "width": 1440,
+      "height": 2734
+    },
+    "referenceSide": "left",
+    "implementationSide": "right"
+  }
+]

@@ -1,0 +1,594 @@
+{
+  "profile": {
+    "file": "Barmana-Company-Profile-EN-With-Contacts.pdf",
+    "pages": 17,
+    "contentPage": 1
+  },
+  "statistics": {
+    "profileTotal": 32,
+    "domestic": 12,
+    "international": 20,
+    "completed": 25,
+    "active": 7,
+    "directProjects": 11,
+    "directCompleted": 4,
+    "teamEngagements": 21,
+    "explanation": "آمار رزومه شامل پروژه‌های مستقیم بارمانا و سوابق پیشین اعضای تیم است؛ همه موارد، قرارداد مستقیم شرکت نیستند."
+  },
+  "services": [
+    {
+      "id": "website",
+      "title": "توسعه نرم‌افزار و وب‌سایت اختصاصی",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "featured": true
+    },
+    {
+      "id": "backend",
+      "title": "توسعه بک‌اند و یکپارچه‌سازی",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        9,
+        12
+      ],
+      "featured": true
+    },
+    {
+      "id": "portal",
+      "title": "پیاده‌سازی سامانه‌های سازمانی",
+      "sourcePages": [
+        1,
+        7,
+        9,
+        10,
+        16
+      ],
+      "featured": true
+    },
+    {
+      "id": "ai",
+      "title": "راهکارها و دستیارهای هوش مصنوعی",
+      "sourcePages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "featured": true
+    },
+    {
+      "id": "documents",
+      "title": "پردازش اسناد و خودکارسازی فرم‌ها",
+      "sourcePages": [
+        3,
+        4,
+        5
+      ],
+      "featured": true
+    },
+    {
+      "id": "virtual-try-on",
+      "title": "تجربه دیجیتال پرو مجازی پوشاک",
+      "sourcePages": [
+        4
+      ],
+      "featured": true
+    },
+    {
+      "id": "infrastructure",
+      "title": "زیرساخت، شبکه و خدمات ابری",
+      "sourcePages": [
+        1,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "featured": false
+    },
+    {
+      "id": "quality",
+      "title": "آزمون نرم‌افزار و مستندسازی",
+      "sourcePages": [
+        1,
+        7,
+        8,
+        12,
+        14,
+        15
+      ],
+      "featured": false
+    },
+    {
+      "id": "support",
+      "title": "استقرار، آموزش و پشتیبانی",
+      "sourcePages": [
+        1,
+        8,
+        10,
+        14,
+        15,
+        16,
+        17
+      ],
+      "featured": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "gomrok",
+      "title": "گمرک؛ سامانه حمل‌ونقل و خدمات گمرکی",
+      "originalTitle": "Gomrok",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        1
+      ],
+      "serviceIds": [
+        "website",
+        "backend"
+      ]
+    },
+    {
+      "id": "gomrok-ai",
+      "title": "دستیار هوشمند گمرک",
+      "originalTitle": "Gomrok AI assistant",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        2
+      ],
+      "serviceIds": [
+        "ai",
+        "backend"
+      ]
+    },
+    {
+      "id": "obc",
+      "title": "سامانه خدمات جذب سرمایه OBC",
+      "originalTitle": "OBC",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        2
+      ],
+      "serviceIds": [
+        "website",
+        "backend"
+      ]
+    },
+    {
+      "id": "obc-ai",
+      "title": "دستیار هوشمند OBC",
+      "originalTitle": "OBC AI assistant",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        3
+      ],
+      "serviceIds": [
+        "ai",
+        "documents"
+      ]
+    },
+    {
+      "id": "adlyar",
+      "title": "عدل‌یار؛ سامانه خدمات حقوقی و داوری",
+      "originalTitle": "Adlyar",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        3
+      ],
+      "serviceIds": [
+        "website",
+        "documents"
+      ]
+    },
+    {
+      "id": "adlyar-ai",
+      "title": "دستیار هوشمند عدل‌یار",
+      "originalTitle": "Adlyar AI assistant",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        4
+      ],
+      "serviceIds": [
+        "ai",
+        "documents"
+      ]
+    },
+    {
+      "id": "rokh-poosh",
+      "title": "رخ‌پوش؛ پرو مجازی پوشاک",
+      "originalTitle": "Rokh Poosh",
+      "contribution": "company",
+      "status": "in-development",
+      "sourcePages": [
+        4
+      ],
+      "serviceIds": [
+        "virtual-try-on"
+      ]
+    },
+    {
+      "id": "niva-safe",
+      "title": "نیوا سیف؛ تحلیل فرآیندهای سلامت و ایمنی",
+      "originalTitle": "Niva Safe",
+      "contribution": "company",
+      "status": "completed",
+      "sourcePages": [
+        5
+      ],
+      "period": "مه/ژوئن ۲۰۲۶ تا اوت/سپتامبر ۲۰۲۶",
+      "serviceIds": [
+        "ai",
+        "website"
+      ]
+    },
+    {
+      "id": "flysos",
+      "title": "فلای‌سوس؛ پردازش بلیت و تکمیل خودکار فرم",
+      "originalTitle": "Flysos",
+      "contribution": "company",
+      "status": "completed",
+      "sourcePages": [
+        5
+      ],
+      "serviceIds": [
+        "documents",
+        "backend"
+      ]
+    },
+    {
+      "id": "rahbord-tejarat",
+      "title": "راهبرد تجارت؛ معرفی خدمات حمل‌ونقل",
+      "originalTitle": "Rahbord Tejarat",
+      "contribution": "company",
+      "status": "completed",
+      "sourcePages": [
+        6
+      ],
+      "serviceIds": [
+        "website"
+      ]
+    },
+    {
+      "id": "saba-tarkhis",
+      "title": "صبا ترخیص؛ خدمات ترخیص کشنده",
+      "originalTitle": "Saba Tarkhis",
+      "contribution": "company",
+      "status": "completed",
+      "sourcePages": [
+        6
+      ],
+      "serviceIds": [
+        "website"
+      ]
+    },
+    {
+      "id": "vermeg-integration",
+      "title": "ورمگ؛ یکپارچه‌سازی سامانه‌های بانکی و بیمه",
+      "originalTitle": "VERMEG for Banking & Insurance Software",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        7
+      ],
+      "period": "اکتبر ۲۰۲۴ تا آوریل ۲۰۲۵",
+      "serviceIds": [
+        "portal",
+        "quality"
+      ]
+    },
+    {
+      "id": "scn-delivery",
+      "title": "شبکه مشاوره جست‌وجو؛ اجرای پروژه‌های فناوری",
+      "originalTitle": "SCN - Search Consulting Network",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        8
+      ],
+      "period": "اکتبر ۲۰۲۴ تا آوریل ۲۰۲۵",
+      "serviceIds": [
+        "quality",
+        "support"
+      ]
+    },
+    {
+      "id": "appsfactory-vip",
+      "title": "اپس‌فکتوری؛ پیاده‌سازی مدیریت مشتریان ویژه",
+      "originalTitle": "Appsfactory",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        8
+      ],
+      "period": "اکتبر ۲۰۲۴ تا آوریل ۲۰۲۵",
+      "serviceIds": [
+        "portal",
+        "quality"
+      ]
+    },
+    {
+      "id": "silent-breach-erp-pwa",
+      "title": "سایلنت بریچ؛ یکپارچه‌سازی سامانه سازمانی و وب‌اپ",
+      "originalTitle": "Silent Breach",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        9
+      ],
+      "period": "سپتامبر ۲۰۲۴ تا آوریل ۲۰۲۵",
+      "serviceIds": [
+        "portal",
+        "backend"
+      ]
+    },
+    {
+      "id": "pyramid-hr-erp",
+      "title": "پیرامید؛ یکپارچه‌سازی فرآیند منابع انسانی",
+      "originalTitle": "Pyramid Consulting, Inc",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        9
+      ],
+      "period": "سپتامبر ۲۰۲۴ تا اکتبر ۲۰۲۴",
+      "serviceIds": [
+        "portal",
+        "support"
+      ]
+    },
+    {
+      "id": "insight-global-erp-crm",
+      "title": "اینسایت گلوبال؛ پیاده‌سازی سامانه‌های سازمانی",
+      "originalTitle": "Insight Global",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        10
+      ],
+      "period": "سپتامبر ۲۰۲۴ تا اکتبر ۲۰۲۴",
+      "serviceIds": [
+        "portal",
+        "support"
+      ]
+    },
+    {
+      "id": "softworld-erp",
+      "title": "سافت‌ورلد؛ اجرای سامانه سازمانی",
+      "originalTitle": "Softworld, a Kelly Company",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        10
+      ],
+      "period": "سپتامبر ۲۰۲۴ تا اکتبر ۲۰۲۴",
+      "serviceIds": [
+        "portal",
+        "support"
+      ]
+    },
+    {
+      "id": "miad-infrastructure",
+      "title": "لبنیات میعاد؛ بهبود زیرساخت سامانه‌های سازمانی",
+      "originalTitle": "Miad Dairy Company",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        11
+      ],
+      "period": "دسامبر ۲۰۲۳ تا سپتامبر ۲۰۲۴",
+      "serviceIds": [
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "cloudnine-services-network",
+      "title": "کلادناین سرویسز؛ بهینه‌سازی شبکه داخلی",
+      "originalTitle": "Cloudnine IT Services",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        11
+      ],
+      "period": "ژانویه ۲۰۲۴ تا آوریل ۲۰۲۴",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    },
+    {
+      "id": "elite-crescent-capital",
+      "title": "الیت کرسنت کپیتال؛ بستر تحلیل بازار مالی",
+      "originalTitle": "Elite Crescent Capital",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        12
+      ],
+      "period": "ژانویه ۲۰۲۳ تا آوریل ۲۰۲۴",
+      "serviceIds": [
+        "website",
+        "backend"
+      ]
+    },
+    {
+      "id": "french-technology-2023",
+      "title": "فِرنچ تکنولوژی؛ هماهنگی اجرای راهکار فناوری",
+      "originalTitle": "French Technology Podgorica",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        12
+      ],
+      "period": "ژوئیه ۲۰۲۳ تا دسامبر ۲۰۲۳",
+      "serviceIds": [
+        "quality",
+        "support"
+      ]
+    },
+    {
+      "id": "cloudnine-network-servers",
+      "title": "کلادناین؛ پایداری شبکه و عملیات سرور",
+      "originalTitle": "Cloudnine IT",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        13
+      ],
+      "period": "ژانویه ۲۰۲۳ تا ژوئن ۲۰۲۳",
+      "serviceIds": [
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "mcm-assessment-2023",
+      "title": "ام‌سی‌ام؛ ارزیابی سیستم و برنامه‌ریزی راهکار",
+      "originalTitle": "MCM WORLDWIDE",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        13
+      ],
+      "period": "ژانویه ۲۰۲۳ تا ژوئن ۲۰۲۳",
+      "serviceIds": [
+        "infrastructure",
+        "backend"
+      ]
+    },
+    {
+      "id": "french-technology-2022",
+      "title": "فِرنچ تکنولوژی؛ اجرای فناوری در تیم‌های توزیع‌شده",
+      "originalTitle": "French Technology Podgorica",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        14
+      ],
+      "period": "ژوئیه ۲۰۲۲ تا دسامبر ۲۰۲۲",
+      "serviceIds": [
+        "quality",
+        "support"
+      ]
+    },
+    {
+      "id": "mcm-cloud-2022",
+      "title": "ام‌سی‌ام؛ زیرساخت خدمات ابری",
+      "originalTitle": "MCM WORLDWIDE",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        14
+      ],
+      "period": "ژانویه ۲۰۲۲ تا ژوئن ۲۰۲۲",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    },
+    {
+      "id": "feed-the-beast-operations",
+      "title": "فید دِ بیست؛ عملیات و اجرای سامانه فناوری",
+      "originalTitle": "Feed The Beast Ltd",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        15
+      ],
+      "period": "ژانویه ۲۰۲۲ تا ژوئن ۲۰۲۲",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    },
+    {
+      "id": "atreus-delivery-2021",
+      "title": "اتریوس گلوبال؛ هماهنگی تحویل راهکار سازمانی",
+      "originalTitle": "Atreus Global - SAP Partner Company",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        15
+      ],
+      "period": "ژوئیه ۲۰۲۱ تا دسامبر ۲۰۲۱",
+      "serviceIds": [
+        "portal",
+        "quality"
+      ]
+    },
+    {
+      "id": "feed-the-beast-email-backup",
+      "title": "فید دِ بیست؛ مهاجرت ایمیل و پشتیبان‌گیری",
+      "originalTitle": "Feed The Beast Ltd",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        16
+      ],
+      "period": "ژانویه ۲۰۲۱ تا ژوئن ۲۰۲۱",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    },
+    {
+      "id": "atreus-sap-2020",
+      "title": "اتریوس گلوبال؛ پیاده‌سازی راهکار سپ",
+      "originalTitle": "Atreus Global - SAP Partner Company",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        16
+      ],
+      "period": "ژوئیه ۲۰۲۰ تا دسامبر ۲۰۲۰",
+      "serviceIds": [
+        "portal",
+        "support"
+      ]
+    },
+    {
+      "id": "mums-in-tech-linux",
+      "title": "مامز این تک؛ نگهداری و امنیت سرور لینوکس",
+      "originalTitle": "Mums in Tech",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        17
+      ],
+      "period": "ژانویه ۲۰۲۰ تا ژوئن ۲۰۲۰",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    },
+    {
+      "id": "smarttech-assessment",
+      "title": "اسمارت‌تک؛ ارزیابی سیستم و بهبود زیرساخت",
+      "originalTitle": "SmartTech Sys",
+      "contribution": "team",
+      "status": "completed",
+      "sourcePages": [
+        17
+      ],
+      "period": "ژوئیه ۲۰۱۹ تا دسامبر ۲۰۱۹",
+      "serviceIds": [
+        "infrastructure",
+        "support"
+      ]
+    }
+  ]
+}

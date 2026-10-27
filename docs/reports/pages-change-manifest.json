@@ -1,0 +1,38 @@
+{
+  "scope": "Five Barmana pages and their shared design system; local implementation only",
+  "modified": [
+    "package.json", "package-lock.json", "playwright.config.ts", "README.md",
+    "src/app/layout.tsx", "src/app/page.tsx", "src/app/not-found.tsx",
+    "src/components/layout/brand-logo.tsx", "src/components/layout/site-header.tsx", "src/components/layout/site-footer.tsx",
+    "src/components/home/service-card.tsx", "src/components/home/portfolio-card.tsx",
+    "src/components/providers/site-interactions.tsx", "src/components/contact/contact-modal.tsx",
+    "src/content/site.ts", "src/lib/contact.ts", "src/styles/tokens.css",
+    "tests/e2e/home.spec.ts", "scripts/performance.mjs", "docs/design-system.md", "docs/assets.md"
+  ],
+  "created": [
+    ".env.example",
+    "src/app/services/page.tsx", "src/app/services/[slug]/page.tsx",
+    "src/app/portfolio/page.tsx", "src/app/portfolio/[slug]/page.tsx",
+    "src/app/about/page.tsx", "src/app/blog/page.tsx", "src/app/blog/[slug]/page.tsx", "src/app/contact/page.tsx",
+    "src/app/robots.ts", "src/app/sitemap.ts",
+    "src/components/layout/page-hero.tsx", "src/components/ui/site-link.tsx",
+    "src/components/ui/empty-state.tsx", "src/components/ui/pagination.tsx", "src/components/ui/catalog-controls.tsx", "src/components/ui/accordion.tsx", "src/components/ui/use-hydrated.ts",
+    "src/components/catalog/use-catalog-state.ts", "src/components/catalog/portfolio-catalog.tsx",
+    "src/components/blog/blog-card.tsx", "src/components/blog/blog-catalog.tsx", "src/components/blog/editorial-scene.tsx", "src/components/blog/newsletter.tsx", "src/components/blog/share-button.tsx",
+    "src/components/about/team-carousel.tsx", "src/components/about/timeline.tsx",
+    "src/components/contact/contact-form.tsx", "src/components/contact/contact-info.tsx",
+    "src/content/pages.ts", "src/content/publications.ts", "src/lib/catalog.ts", "src/lib/catalog-state.ts", "src/lib/metadata.ts", "src/styles/pages.css",
+    "tests/global-setup.ts", "tests/components/harness.tsx", "tests/unit/catalog.test.ts", "tests/e2e/pages.spec.ts", "tests/e2e/components.spec.ts",
+    "scripts/pages-performance.mjs", "scripts/visual-comparisons.mjs", "scripts/capture-component-previews.mjs",
+    "docs/BARMANA-DESIGN-SYSTEM.md", "docs/BARMANA-PAGES-IMPLEMENTATION.md", "docs/BARMANA-VISUAL-QA.md", "docs/BARMANA-TEST-REPORT.md"
+  ],
+  "assets": [
+    "assets/sources/workspace-concept.png",
+    "assets/sources/workspace-concept.prompt.txt",
+    "public/images/workspace-concept-480.webp", "public/images/workspace-concept-960.webp", "public/images/workspace-concept-1600.webp"
+  ],
+  "references": [
+    "Barmana-UIUX-References/00-home.png", "Barmana-UIUX-References/01-services.png", "Barmana-UIUX-References/02-portfolio.png", "Barmana-UIUX-References/03-about.png", "Barmana-UIUX-References/04-blog.png", "Barmana-UIUX-References/05-contact.png"
+  ],
+  "generatedEvidence": ["docs/screenshots/pages/", "docs/screenshots/components/", "docs/screenshots/comparisons/", "docs/reports/pages-*.json", "docs/reports/pages-*.log", "docs/reports/pages/", "docs/reports/pages-initial-lighthouse/", "docs/screenshots/home-*.png"]
+}

@@ -1,0 +1,9 @@
+node_modules
+.next
+package-lock.json
+next-env.d.ts
+docs/reports
+docs/screenshots
+playwright-report
+test-results
+.cache

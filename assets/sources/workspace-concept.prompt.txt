@@ -1,0 +1,6 @@
+Tool: built-in image_gen.imagegen
+Output: workspace-concept.png
+Responsive derivatives: public/images/workspace-concept-{480,960,1600}.webp
+WebP conversion: Sharp, quality 83, 16:9 crop.
+
+Use case: photorealistic-natural. Create a wide cinematic architectural concept illustration for a Persian software company's website, landscape ratio 16:9. A modern quiet technology office with glass partitions and a reception desk, blue evening daylight through windows, subtle turquoise accent lighting, indoor green plants, warm wood and deep navy surfaces. Composition: reception and glass workspaces on the left and center, natural depth, professional restrained real architectural photography look, no people, NO lettering, NO text, NO logos, NO watermark. This is explicitly a conceptual environment, not a photograph of an actual company location. Match a sophisticated navy #061B30 and turquoise #44E0D6 website, natural soft lighting and premium minimal architecture.

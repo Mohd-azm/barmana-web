@@ -1,0 +1,582 @@
+.hero-devices__scene {
+  position: absolute;
+  width: 650px;
+  height: 450px;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--device-scale));
+  transform-origin: center center;
+}
+.device-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 12%, transparent);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.device-orbit--one {
+  width: 610px;
+  height: 310px;
+  top: 80px;
+  left: 0;
+}
+.device-orbit--two {
+  width: 460px;
+  height: 400px;
+  top: 20px;
+  left: 80px;
+  border-style: dashed;
+  opacity: 0.5;
+}
+.laptop {
+  position: absolute;
+  width: 570px;
+  height: 370px;
+  left: 47px;
+  top: 56px;
+  transform: perspective(1200px) rotateY(9deg) rotateZ(-5deg);
+}
+.laptop__lid {
+  position: relative;
+  width: 530px;
+  height: 340px;
+  background: var(--color-device-shell);
+  padding: 12px 10px 13px;
+  border-radius: 19px 19px 9px 9px;
+  border: 2px solid var(--color-device-edge);
+  box-shadow:
+    0 0 0 3px var(--color-device-shell),
+    0 0 34px color-mix(in srgb, var(--color-device-blue) 17%, transparent);
+  margin-left: 20px;
+}
+.laptop__camera {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  top: 4px;
+  left: 50%;
+  background: var(--color-device-silver);
+}
+.laptop__base {
+  position: absolute;
+  width: 640px;
+  height: 17px;
+  bottom: 12px;
+  left: -35px;
+  background: linear-gradient(
+    180deg,
+    var(--color-device-edge),
+    var(--color-dashboard-sidebar) 45%,
+    var(--color-device-shell)
+  );
+  border-radius: 3px 3px 55% 55%;
+  transform: skewX(-14deg);
+  border-bottom: 1px solid var(--color-device-silver);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--color-navy) 45%, transparent);
+}
+.laptop__notch {
+  width: 90px;
+  height: 5px;
+  background: var(--color-device-shell);
+  opacity: 0.5;
+  margin: 0 auto;
+  border-radius: 0 0 8px 8px;
+}
+.laptop__shadow {
+  position: absolute;
+  bottom: -2px;
+  left: 2%;
+  width: 100%;
+  height: 18px;
+  background: var(--color-navy);
+  border-radius: 50%;
+  filter: blur(15px);
+  opacity: 0.8;
+}
+.dashboard {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  background: var(--color-dashboard);
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: 8px;
+  color: var(--color-ink);
+}
+.dashboard__sidebar {
+  width: 92px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    var(--color-dashboard-sidebar),
+    var(--color-header)
+  );
+  color: var(--color-muted-on-dark);
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+}
+.dashboard__brand {
+  color: var(--color-surface);
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 17px;
+}
+.dashboard__brand-mark {
+  width: 13px;
+  height: auto;
+}
+.dashboard__sidebar > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  margin-bottom: 3px;
+  font-size: 7px;
+}
+.dashboard__sidebar > span.selected {
+  background: color-mix(in srgb, var(--color-device-blue) 22%, transparent);
+  color: var(--color-brand);
+  border-right: 2px solid var(--color-brand);
+}
+.dashboard__support {
+  margin-top: auto;
+  margin-bottom: 22px;
+  text-align: center;
+  color: var(--color-device-cyan);
+}
+.dashboard__support > span {
+  display: block;
+  font-size: 6px;
+  margin-top: 4px;
+  color: var(--color-muted-on-dark);
+}
+.dashboard__content {
+  flex: 1;
+  padding: 11px 13px;
+}
+.dashboard__toolbar,
+.dashboard__toolbar > span,
+.dashboard__toolbar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.dashboard__toolbar {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.dashboard__avatar {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-teal-ink);
+  display: grid;
+  place-items: center;
+}
+.dashboard__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px 10px;
+}
+.dashboard__heading strong {
+  font-size: 11px;
+  display: block;
+}
+.dashboard__heading small {
+  color: var(--color-muted);
+  font-size: 6px;
+}
+.dashboard__heading > span {
+  border: 1px solid var(--color-border);
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 6px;
+}
+.dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.dashboard__stats > div {
+  background: var(--color-surface);
+  padding: 8px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  text-align: center;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-icon) 3%, transparent);
+}
+.dashboard__stat-icon {
+  display: block;
+  color: var(--color-device-cyan);
+}
+.dashboard__stats strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.dashboard__stats small {
+  color: var(--color-muted);
+  font-size: 6px;
+  display: block;
+}
+.dashboard__trend {
+  color: var(--color-teal-ink);
+  font-size: 5px;
+}
+.dashboard__chart {
+  margin-top: 10px;
+  padding: 8px 8px 3px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+}
+.dashboard__chart > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard__chart strong {
+  font-size: 7px;
+}
+.dashboard__chart > div > span {
+  font-size: 5px;
+  color: var(--color-muted);
+}
+.dashboard__chart i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background: var(--color-device-blue);
+  border-radius: 50%;
+  margin-left: 3px;
+}
+.line-chart {
+  width: 100%;
+  display: block;
+  color: var(--color-device-blue);
+}
+.chart-grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.dashboard__chart .line-chart {
+  height: 83px;
+}
+.dashboard__months {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3px;
+}
+.phone {
+  position: absolute;
+  top: 227px;
+  left: -1px;
+  width: 112px;
+  height: 222px;
+  background: var(--color-device-shell);
+  border: 2px solid var(--color-device-edge);
+  border-radius: 20px;
+  padding: 7px 5px 8px;
+  transform: rotate(-12deg);
+  box-shadow: -7px 12px 24px
+    color-mix(in srgb, var(--color-navy) 60%, transparent);
+}
+.phone__camera {
+  position: absolute;
+  width: 35px;
+  height: 5px;
+  top: 7px;
+  left: 36px;
+  background: var(--color-device-shell);
+  border-radius: 0 0 6px 6px;
+  z-index: 1;
+}
+.phone__screen {
+  background: var(--color-surface);
+  height: 100%;
+  border-radius: 13px;
+  padding: 13px 8px 5px;
+  color: var(--color-ink);
+  text-align: center;
+  overflow: hidden;
+}
+.phone__brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 7px;
+  font-weight: 700;
+  gap: 3px;
+}
+.phone__brand > .brand-mark {
+  width: 8px;
+  height: auto;
+}
+.phone__screen > strong {
+  display: block;
+  font-size: 6px;
+  margin-top: 11px;
+}
+.phone__ring {
+  width: 67px;
+  height: 67px;
+  background: conic-gradient(
+    var(--color-device-blue) 0deg,
+    var(--color-device-cyan) 285deg,
+    var(--color-icon-soft) 285deg
+  );
+  margin: 9px auto 7px;
+  border-radius: 50%;
+  padding: 7px;
+}
+.phone__ring > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.phone__ring small {
+  font-size: 5px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.phone__legend {
+  font-size: 6px;
+}
+.phone__legend i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--color-device-blue);
+  margin-left: 3px;
+  border-radius: 50%;
+}
+.phone__sparkline {
+  height: 33px;
+  margin-top: 5px;
+}
+.phone__sparkline .line-chart {
+  height: 32px;
+}
+.phone__nav {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--color-border);
+  padding-top: 5px;
+  color: var(--color-device-blue);
+}
+.floating-chart {
+  position: absolute;
+  width: 143px;
+  height: 169px;
+  top: 170px;
+  right: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 65%, transparent);
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--color-surface) 95%, transparent),
+    color-mix(in srgb, var(--color-device-blue-soft) 75%, transparent)
+  );
+  backdrop-filter: blur(10px);
+  box-shadow:
+    5px 12px 22px color-mix(in srgb, var(--color-navy) 25%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--color-surface) 75%, transparent);
+  border-radius: 13px;
+  transform: rotate(-8deg);
+  text-align: center;
+  color: var(--color-header);
+  padding: 13px 8px 7px;
+}
+.floating-chart__icon {
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  width: 29px;
+  height: 29px;
+  background: var(--color-brand);
+  color: var(--color-header);
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.floating-chart strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.floating-chart > span:not(.floating-chart__icon) {
+  font-size: 10px;
+  font-weight: 500;
+}
+.floating-chart__bars {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  align-items: flex-end;
+  height: 53px;
+  margin-top: 9px;
+  direction: ltr;
+}
+.floating-chart__bars i {
+  width: 12px;
+  height: 45%;
+  border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-device-blue),
+    var(--color-device-cyan)
+  );
+  box-shadow: 2px 2px 0
+    color-mix(in srgb, var(--color-device-blue) 20%, transparent);
+}
+.floating-chart__bars i:nth-child(2) {
+  height: 62%;
+}
+.floating-chart__bars i:nth-child(3) {
+  height: 82%;
+}
+.floating-chart__bars i:nth-child(4) {
+  height: 100%;
+}
+.floating-chart > small {
+  font-size: 7px;
+  display: block;
+  margin-top: 6px;
+}
+.device-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-device-cyan);
+  box-shadow: 0 0 14px 4px
+    color-mix(in srgb, var(--color-device-cyan) 35%, transparent);
+}
+.device-spark--one {
+  top: 25px;
+  left: 50px;
+}
+.device-spark--two {
+  top: 94px;
+  right: 20px;
+  width: 4px;
+  height: 4px;
+}
+.device-spark--three {
+  bottom: 37px;
+  right: 0;
+  width: 3px;
+  height: 3px;
+}
+.ambient-plant {
+  position: absolute;
+  width: 110px;
+  height: 200px;
+  right: -8px;
+  top: 136px;
+  opacity: 0.4;
+  transform: rotate(4deg);
+}
+.ambient-plant > i {
+  position: absolute;
+  width: 55px;
+  height: 18px;
+  border-radius: 0 90%;
+  background: var(--color-preview-green);
+  left: 16px;
+  top: 22px;
+  transform: rotate(42deg);
+}
+.ambient-plant > i:nth-child(2) {
+  top: 50px;
+  transform: rotate(155deg);
+  left: 48px;
+}
+.ambient-plant > i:nth-child(3) {
+  top: 76px;
+}
+.ambient-plant > i:nth-child(4) {
+  top: 103px;
+  left: 42px;
+  transform: rotate(155deg);
+}
+.ambient-plant > i:nth-child(5) {
+  top: 130px;
+  left: 28px;
+}
+.ambient-plant > i:nth-child(6) {
+  height: 159px;
+  width: 3px;
+  border-radius: 1px;
+  top: 20px;
+  left: 54px;
+  transform: none;
+}
+.ambient-plant > b {
+  position: absolute;
+  width: 60px;
+  height: 64px;
+  left: 24px;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-header),
+    var(--color-preview-blue)
+  );
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 15% 100%);
+}
+@media (min-width: 1600px) {
+  .hero-devices__scene {
+    top: 35px;
+  }
+}
+@media (max-width: 1279px) {
+  .hero-devices__scene {
+    top: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-devices__scene {
+    top: -16px;
+  }
+}
+@media (max-width: 767px) {
+  .hero-devices__scene {
+    top: -42px;
+  }
+}
+@media (max-width: 599px) {
+  .hero-devices__scene {
+    top: -80px;
+  }
+}
+@media (max-width: 430px) {
+  .hero-devices__scene {
+    top: -102px;
+  }
+}
+@media (max-width: 374px) {
+  .hero-devices__scene {
+    top: -122px;
+  }
+}

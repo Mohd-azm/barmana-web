@@ -1,0 +1,11 @@
+* text=auto eol=lf
+docs/reports/** -whitespace
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
+*.pdf binary

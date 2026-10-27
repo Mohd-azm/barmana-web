@@ -1,0 +1,46 @@
+{
+  "name": "barmana-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "package:runtime": "node scripts/package-runtime.mjs",
+    "start": "node scripts/start.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:report": "playwright show-report",
+    "test:performance": "node scripts/performance.mjs",
+    "test:performance:pages": "node scripts/pages-performance.mjs",
+    "assets:previews": "tsx scripts/generate-previews.tsx",
+    "format": "prettier --write src tests scripts docs/*.md *.json *.mjs *.ts README.md",
+    "format:check": "prettier --check src tests scripts docs/*.md *.json *.mjs *.ts README.md"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "5.3.0",
+    "lucide-react": "^0.577.0",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.3",
+    "lighthouse": "^13.0.0",
+    "postcss": "^8.5.6",
+    "prettier": "3.9.10",
+    "sharp": "0.35.5",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

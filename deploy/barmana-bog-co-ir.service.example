@@ -1,0 +1,28 @@
+# Template only. Verify paths, user and the unused port against this server before installing.
+[Unit]
+Description=Barmana website for bog.co.ir
+After=network.target
+
+[Service]
+Type=simple
+User=barmana-bog
+Group=barmana-bog
+WorkingDirectory=/srv/barmana/bog.co.ir/current
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=SITE_URL=https://bog.co.ir
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=18080
+ExecStart=/opt/barmana/runtime/bin/node server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/barmana/bog.co.ir/current/.next/cache
+CapabilityBoundingSet=
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

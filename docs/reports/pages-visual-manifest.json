@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/services",
+    "reference": "Barmana-UIUX-References/01-services.png",
+    "referenceDimensions": [
+      1024,
+      1536
+    ],
+    "output": "docs/screenshots/pages/services-1440.png",
+    "outputDimensions": [
+      1440,
+      2271
+    ],
+    "comparison": "docs/screenshots/comparisons/services-comparison.webp",
+    "left": "reference",
+    "right": "implementation"
+  },
+  {
+    "route": "/portfolio",
+    "reference": "Barmana-UIUX-References/02-portfolio.png",
+    "referenceDimensions": [
+      1312,
+      1199
+    ],
+    "output": "docs/screenshots/pages/portfolio-1440.png",
+    "outputDimensions": [
+      1440,
+      1600
+    ],
+    "comparison": "docs/screenshots/comparisons/portfolio-comparison.webp",
+    "left": "reference",
+    "right": "implementation"
+  },
+  {
+    "route": "/about",
+    "reference": "Barmana-UIUX-References/03-about.png",
+    "referenceDimensions": [
+      1024,
+      1536
+    ],
+    "output": "docs/screenshots/pages/about-1440.png",
+    "outputDimensions": [
+      1440,
+      3033
+    ],
+    "comparison": "docs/screenshots/comparisons/about-comparison.webp",
+    "left": "reference",
+    "right": "implementation"
+  },
+  {
+    "route": "/blog",
+    "reference": "Barmana-UIUX-References/04-blog.png",
+    "referenceDimensions": [
+      1024,
+      1536
+    ],
+    "output": "docs/screenshots/pages/blog-1440.png",
+    "outputDimensions": [
+      1440,
+      1863
+    ],
+    "comparison": "docs/screenshots/comparisons/blog-comparison.webp",
+    "left": "reference",
+    "right": "implementation"
+  },
+  {
+    "route": "/contact",
+    "reference": "Barmana-UIUX-References/05-contact.png",
+    "referenceDimensions": [
+      1024,
+      1536
+    ],
+    "output": "docs/screenshots/pages/contact-1440.png",
+    "outputDimensions": [
+      1440,
+      2517
+    ],
+    "comparison": "docs/screenshots/comparisons/contact-comparison.webp",
+    "left": "reference",
+    "right": "implementation"
+  }
+]
