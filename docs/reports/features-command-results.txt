@@ -1,0 +1,105 @@
+npm run typecheck
+Result: exit 0 (observed during execution)
+
+> barmana-web@1.0.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+
+npm run lint
+Result: exit 0 (observed during execution)
+
+> barmana-web@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+
+npm run test:unit
+Result: exit 0 (observed during execution)
+
+> barmana-web@1.0.0 test:unit
+> tsx --test tests/unit/*.test.ts
+
+✔ Persian search normalizes Arabic letters, diacritics, digits and joiners (5.348ms)
+✔ pagination calculates from real counts, clamps pages and handles zero records (3.4888ms)
+✔ URL query validation rejects unknown filters, unavailable sort and excessive input (1.428ms)
+✔ contact validation accepts Persian/Arabic digits and rejects invalid or oversized input (2.9107ms)
+✔ only resume-approved project records are published; no articles, people or history are invented (1.1496ms)
+✔ canonical URLs require a configured HTTPS origin (2.7025ms)
+✔ contact: server validates, normalizes Persian digits and sends only once for the same request (432.1565ms)
+✔ contact: duplicate concurrent submission cannot create a second email (173.3334ms)
+✔ contact: missing mail configuration returns a real unavailable state without sending (2.9631ms)
+✔ contact: delivery errors never become success or trigger an automatic duplicate (45.5439ms)
+✔ contact: origins, content types, malformed JSON and oversized bodies are rejected (5.4377ms)
+✔ contact: honeypots, forged headers, unknown fields and invalid form values never reach mail (10.7855ms)
+✔ contact: contact topics are validated independently from service IDs (3.3283ms)
+✔ contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling (6.9893ms)
+✔ contact: HTML emails use a readable RTL table and escape all visitor-controlled text (3.0222ms)
+✔ portfolio: every published record has a distinct high-resolution concept cover and responsive variants (9527.3049ms)
+✔ all 32 profile entries are represented exactly once and preserve attribution and status (12.9806ms)
+✔ published statistics are consistent and never convert team history into company founding or contracts (0.9807ms)
+✔ all nine service groups have source coverage and category counts come from real records (1.9382ms)
+✔ the exact verified contact channels are centralized without an invented address or map (0.7569ms)
+✔ the logo source is byte-identical and all icon derivatives preserve its complete square image (1219.0061ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14794.5611
+
+
+npm run build (final cover disclosure)
+Result: exit 0 (observed during execution)
+
+> barmana-web@1.0.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 471ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.3s
+  Running TypeScript ...
+  Finished TypeScript in 33.3s ...
+  Collecting page data using 16 workers ...
+  Generating static pages using 16 workers (0/55) ...
+  Generating static pages using 16 workers (13/55) 
+  Generating static pages using 16 workers (27/55) 
+  Generating static pages using 16 workers (41/55) 
+✓ Generating static pages using 16 workers (55/55) in 24.5s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ƒ /blog
+├ ● /blog/[slug]
+├ ƒ /contact
+├ ○ /manifest.webmanifest
+├ ƒ /portfolio
+├   /portfolio/[slug]
+│ ├ ● /portfolio/gomrok
+│ ├ ● /portfolio/gomrok-ai
+│ ├ ● /portfolio/obc
+│ └ ● [+29 more paths]
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website
+│ ├ ● /services/backend
+│ ├ ● /services/portal
+│ └ ● [+9 more paths]
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

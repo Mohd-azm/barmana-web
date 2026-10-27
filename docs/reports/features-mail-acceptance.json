@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-10-27T21:39:09.419434+00:00",
+  "requestId": "b1f8b503-7cdb-4d90-a667-8faca7dbd145",
+  "httpStatus": 202,
+  "response": {
+    "requestId": "b1f8b503-7cdb-4d90-a667-8faca7dbd145",
+    "status": "accepted"
+  },
+  "sender": "barmana-webforms@bog.co.ir",
+  "recipient": "azmtechshop@gmail.com",
+  "testOnly": true,
+  "pages": {
+    "/": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    },
+    "/services": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    },
+    "/portfolio": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    },
+    "/about": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    },
+    "/blog": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    },
+    "/contact": {
+      "status": 200,
+      "rtl": true,
+      "h1": 1
+    }
+  },
+  "imageResponses": 96,
+  "duplicateRequestReturnedSameReceipt": true
+}

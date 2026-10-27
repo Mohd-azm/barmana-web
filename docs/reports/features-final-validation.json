@@ -1,0 +1,102 @@
+{
+  "reviewedAt": "2026-10-27T21:48:21.523Z",
+  "sourceCommit": "e04a54734d7c743d2e8faf4c1d7e878596fc5cf6",
+  "gitSourcePushVerified": true,
+  "site": "https://bog.co.ir",
+  "portfolio": {
+    "projects": 32,
+    "originalGeneratedAssets": 32,
+    "optimizedWebpAssets": 96,
+    "disclosure": "Conceptual generated covers, not actual project interface screenshots",
+    "visualReview": "All 32 covers reviewed using three contact sheets; portfolio desktop and accepted mobile form inspected."
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "unit": {
+      "passed": 21,
+      "failed": 0
+    },
+    "windowsBuild": "PASS",
+    "nativeLinuxBuild": "PASS",
+    "browserInitial": {
+      "startTime": "2026-10-27T21:09:34.996Z",
+      "duration": 541869.642,
+      "expected": 94,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "browserCorrectedCases": {
+      "startTime": "2026-10-27T21:29:02.334Z",
+      "duration": 106741.605,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "fullBrowserSuiteRerunAfterCopyCorrection": false,
+    "productionBrowser": {
+      "startTime": "2026-10-27T21:42:38.728Z",
+      "duration": 124112.43999999999,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "smtpAccepted": true,
+    "gmailSmtpAccepted": true,
+    "inboxFolderVerified": false,
+    "productionDependencyAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "securityReview": {
+      "performed": true,
+      "materialUnresolvedDefectsFound": 0,
+      "reviewed": [
+        "Server validation and body bounds",
+        "Origin and trusted proxy peer",
+        "Bounded rate and idempotency gates",
+        "Escaped HTML and fixed mail routing",
+        "TLS verification and secret isolation",
+        "Failure handling and absence of fake success"
+      ]
+    },
+    "deployment": {
+      "checkedAt": "2026-10-27T21:43:11.659036+00:00",
+      "commit": "e04a54734d7c743d2e8faf4c1d7e878596fc5cf6",
+      "nginxFilesUnchanged": 38,
+      "changedNginxFiles": [],
+      "existingUnitFilesUnchanged": 97,
+      "changedExistingUnitFiles": [],
+      "otherDomainsUnchanged": 49,
+      "changedDomainStatuses": [],
+      "baselineRunningServicesChecked": 37,
+      "unexpectedStoppedServices": {},
+      "productionApiChecks": {
+        "get": 405,
+        "crossOrigin": 403,
+        "contentType": 415,
+        "invalidFields": 422,
+        "recipientInjection": 400,
+        "oversize": 413
+      },
+      "privateSettingsMode": "0600 root:root",
+      "smtpSecretAbsentFromRuntimeArtifacts": true,
+      "nativeLinuxManifestVerified": true,
+      "site": "https://bog.co.ir",
+      "nginxConfigurationModified": false
+    }
+  },
+  "unchangedLimitations": [
+    "Newsletter not connected",
+    "No new Lighthouse or field INP measurement",
+    "In-memory deduplication is scoped to one running process and resets on restart",
+    "No actual project screenshots provided; every generated cover is explicitly disclosed"
+  ]
+}

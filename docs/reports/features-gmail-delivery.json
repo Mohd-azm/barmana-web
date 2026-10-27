@@ -1,0 +1,12 @@
+{
+  "requestId": "b1f8b503-7cdb-4d90-a667-8faca7dbd145",
+  "queueIds": [
+    "98E4C1F2D6B"
+  ],
+  "matchingMessageIdEvents": 1,
+  "gmailAccepted": true,
+  "smtpDeliveryEvidence": [
+    "2026-10-27T21:39:11.162655+00:00 mail postfix/smtp[285335]: 98E4C1F2D6B: to=<azmtechshop@gmail.com>, relay=gmail-smtp-in.l.google.com[142.251.127.26]:25, delay=1.5, delays=0.06/0.02/0.67/0.8, dsn=2.0.0, status=sent (250 2.0.0 OK  1793137151 ffacd0b85a97d-48e3ed333c9si21022450f8f.497 - gsmtp)"
+  ],
+  "scope": "Only log entries associated with this explicitly identified QA email are included."
+}

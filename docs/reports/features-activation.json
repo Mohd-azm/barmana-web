@@ -1,0 +1,18 @@
+{
+  "activatedAt": "2026-10-27T21:41:05.807056+00:00",
+  "commit": "e04a54734d7c743d2e8faf4c1d7e878596fc5cf6",
+  "release": "/srv/barmana/bog.co.ir/releases/20261027204023Z-e04a547",
+  "previousRelease": "/srv/barmana/bog.co.ir/releases/20261027172250Z-59265ae",
+  "publicPages": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200
+  },
+  "service": "active",
+  "runtimeEnvironmentFile": "/etc/systemd/system/barmana-bog.service.d/10-contact-mail.conf",
+  "nginxModified": false,
+  "rollbackAvailable": true
+}
