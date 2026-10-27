@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "url": "https://bog.co.ir/",
+  "sourceCommit": "59265aea190e95c3b20e75c456f23bd9baffe7eb",
+  "release": "20261027172250Z-59265ae",
+  "sourceArchiveSha256": "6ea39af5952a46b73abcfe04cac8f0cc5c9351b0b0b96ae5e675ce7e9a98d581",
+  "linuxRuntimeArchiveSha256": "b7c7ce36a6a4146450e6ea9d6ea25558796df27db53b4d1f5587563be8a078b4",
+  "linuxBuild": {
+    "status": "PASS",
+    "node": "v22.22.1",
+    "architecture": "x64",
+    "platform": "linux"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    },
+    {
+      "path": "/portfolio",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "securityHeaders": true,
+      "rtl": true,
+      "singleH1": true
+    }
+  ],
+  "tlsVerified": true,
+  "httpAndWwwRedirectToHttps": true,
+  "service": {
+    "name": "barmana-bog.service",
+    "enabled": true,
+    "active": true,
+    "listen": "127.0.0.1:18080"
+  },
+  "officialAssets": true,
+  "privatePathsProtected": true,
+  "certificateRenewal": {
+    "status": "PASS",
+    "stagingRenewalTest": true,
+    "deployHookTest": true,
+    "timerEnabled": true,
+    "scope": "bog.co.ir certificate only"
+  },
+  "configurationIsolation": {
+    "baselineNginxFiles": 38,
+    "changedNginxFiles": [
+      "migrated-bog.conf"
+    ],
+    "otherNginxFilesUnchanged": true,
+    "existingServiceFilesUnchanged": true,
+    "otherDomainCount": 49,
+    "otherDomainHttpStatusesUnchanged": true,
+    "existingRunningUnits": 36,
+    "stillRunningUnits": 35,
+    "successfulBackgroundExits": [
+      {
+        "unit": "fwupd.service",
+        "result": "success",
+        "exitStatus": 0,
+        "note": "Firmware daemon exited successfully after five minutes; no stop or configuration command was issued for it."
+      }
+    ]
+  },
+  "securityReview": {
+    "separateUnprivilegedUser": true,
+    "readOnlyRuntime": true,
+    "onlyCacheWritable": true,
+    "noGlobalRuntimeUpgrade": true,
+    "noFirewallOrSshChanges": true,
+    "noCredentialsInSourceOrArtifact": true,
+    "hstsDoesNotIncludeSubdomains": true
+  },
+  "liveBrowserTests": {
+    "status": "PASS",
+    "origin": "https://bog.co.ir",
+    "expected": 9,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "durationMs": 121705.272
+  },
+  "productionDependencyAudit": {
+    "status": "PASS",
+    "vulnerabilities": 0
+  }
+}
