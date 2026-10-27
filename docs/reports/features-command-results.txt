@@ -103,3 +103,10 @@ Route (app)
 ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
 ƒ  (Dynamic)  server-rendered on demand
 
+
+
+npm run test:performance on https://bog.co.ir/
+Initial desktop+mobile command exit 1: desktop TARGET_CRASHED; mobile valid, performance 60.
+Desktop-only recheck exit 0: valid, performance 93.
+Both valid final runs have CLS 0; mobile performance and LCP targets are FAIL. Field INP is not measured.
+Full evidence: docs/reports/pages/feature-performance-summary.json
