@@ -71,7 +71,7 @@ test("contact validation accepts Persian/Arabic digits and rejects invalid or ov
     name: "کاربر آزمایشی",
     phone: "۰۹۱۲۳۴۵۶۷۸۹",
     email: "test@example.com",
-    service: "consultation",
+    service: "website",
     message: "شرح درخواست آزمایشی برای اعتبارسنجی فرم",
   };
   assert.deepEqual(validateContact(values, true), {});

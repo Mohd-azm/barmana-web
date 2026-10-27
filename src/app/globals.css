@@ -1288,6 +1288,15 @@ select {
   flex-shrink: 0;
   margin-top: 3px;
 }
+.contact-request-id {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--text-small);
+}
+.form-review > span {
+  min-width: 0;
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);

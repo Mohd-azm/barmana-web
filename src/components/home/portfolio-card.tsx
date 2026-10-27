@@ -25,7 +25,7 @@ export function PortfolioCard({
             />
             <span>{project.category}</span>
             {project.coverKind === "illustration" && (
-              <small className="project-cover-label">کاور گرافیکی معرفی</small>
+              <small className="project-cover-label">کاور مفهومی</small>
             )}
           </div>
           <div className="project-listing-card__body">
@@ -59,7 +59,7 @@ export function PortfolioCard({
         sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
       />
       {project.coverKind === "illustration" && (
-        <small className="project-cover-label">کاور گرافیکی معرفی</small>
+        <small className="project-cover-label">کاور مفهومی</small>
       )}
       <span className="portfolio-card__content">
         <span className="portfolio-card__tag">

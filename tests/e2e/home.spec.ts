@@ -209,7 +209,7 @@ test("project and consultation calls to action work in hero, banner and footer",
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
-test("form validates Persian fields, supports Persian digits and never submits or persists data", async ({
+test("form validates Persian fields and sends exactly one accepted email request without browser persistence", async ({
   page,
 }) => {
   await ready(page);
@@ -218,7 +218,14 @@ test("form validates Persian fields, supports Persian digits and never submits o
     .getByRole("button", { name: "شروع همکاری", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
+  await page.route("**/api/contact", async (route) => {
+    const data = route.request().postDataJSON();
+    await route.fulfill({
+      status: 202,
+      json: { status: "accepted", requestId: data.requestId },
+    });
+  });
+  await dialog.getByRole("button", { name: "ارسال درخواست" }).click();
   await expect(dialog.getByLabel("نام و نام خانوادگی")).toBeFocused();
   await expect(dialog.locator('[aria-invalid="true"]')).toHaveCount(3);
   await expect(dialog.getByRole("alert")).toBeVisible();
@@ -228,7 +235,7 @@ test("form validates Persian fields, supports Persian digits and never submits o
   await dialog
     .getByLabel("کمی درباره درخواست‌تان بنویسید")
     .fill("این فقط داده آزمون برای بررسی اعتبارسنجی فرم است.");
-  await dialog.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
+  await dialog.getByRole("button", { name: "ارسال درخواست" }).click();
   await expect(dialog.getByLabel("ایمیل (اختیاری)")).toHaveAttribute(
     "aria-invalid",
     "true",
@@ -238,11 +245,11 @@ test("form validates Persian fields, supports Persian digits and never submits o
   page.on("request", (request) => {
     if (request.method() !== "GET") submissions.push(request.url());
   });
-  await dialog.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
+  await dialog.getByRole("button", { name: "ارسال درخواست" }).click();
   await expect(dialog.getByRole("status")).toContainText(
-    "درخواست شما ارسال نشده است",
+    "درخواست شما برای ارسال به تیم بارمانا پذیرفته شد",
   );
-  expect(submissions).toEqual([]);
+  expect(submissions).toHaveLength(1);
   expect(
     await page.evaluate(() => ({
       local: localStorage.length,
@@ -419,8 +426,15 @@ test("security headers and untrusted form text remain safe", async ({
   await page
     .getByLabel("کمی درباره درخواست‌تان بنویسید")
     .fill("<script>window.xss=1</script>");
-  await page.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
-  await expect(page.getByRole("status")).toContainText("ارسال نشده");
+  await page.route("**/api/contact", async (route) => {
+    const data = route.request().postDataJSON();
+    await route.fulfill({
+      status: 202,
+      json: { status: "accepted", requestId: data.requestId },
+    });
+  });
+  await page.getByRole("button", { name: "ارسال درخواست" }).click();
+  await expect(page.getByRole("status")).toContainText("پذیرفته شد");
   expect(await page.evaluate(() => "xss" in window)).toBe(false);
   await expect(page.getByRole("dialog").locator("img, script")).toHaveCount(0);
   await expect(page.getByLabel("شماره همراه")).toHaveAttribute("dir", "ltr");

@@ -21,11 +21,23 @@ export function OptimizedImage({
   alt,
   width,
   height,
+  src,
   ...props
 }: OptimizedImageProps) {
+  const responsiveProject = src.startsWith("/images/projects/");
+  const projectStem = responsiveProject ? src.slice(0, -5) : "";
   return (
     <img
       {...props}
+      src={src}
+      {...(responsiveProject
+        ? {
+            srcSet: `${projectStem}-640.webp 640w, ${projectStem}-960.webp 960w, ${src} 1280w`,
+            sizes:
+              props.sizes ??
+              "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 820px",
+          }
+        : {})}
       alt={alt}
       width={width}
       height={height}

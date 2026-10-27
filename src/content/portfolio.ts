@@ -33,8 +33,8 @@ function record(input: RecordInput): PortfolioProject {
     originalTitle: originalTitles[input.id] ?? input.organization,
     category: portfolioDomains.find((domain) => domain.id === input.categoryId)!
       .title,
-    image: `/images/portfolio-cover-${input.categoryId}.webp`,
-    imageAlt: "کاور گرافیکی معرفی؛ تصویر واقعی رابط کاربری پروژه نیست.",
+    image: `/images/projects/${input.id}.webp`,
+    imageAlt: `کاور مفهومی ${input.title}؛ تصویر اصلی رابط کاربری پروژه نیست.`,
     coverKind: "illustration",
     publicationApproved: true,
   };

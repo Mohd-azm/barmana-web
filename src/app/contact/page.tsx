@@ -13,7 +13,7 @@ import {
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "تماس با ما",
-  "راه‌های ارتباط با بارمانا، فرم بررسی درخواست همکاری و پاسخ به پرسش‌های رایج درباره پروژه‌های نرم‌افزاری.",
+  "راه‌های ارتباط با بارمانا، فرم ارسال درخواست همکاری و پاسخ به پرسش‌های رایج درباره پروژه‌های نرم‌افزاری.",
   "/contact",
 );
 export default async function ContactPage({
@@ -37,8 +37,8 @@ export default async function ContactPage({
         >
           <SectionHeading
             eyebrow="فرم تماس"
-            title="پیام خود را برای ما آماده کنید"
-            description="موضوع و جزئیات درخواست را مشخص کنید؛ ثبت آنلاین هنوز فعال نشده است."
+            title="پیام خود را برای ما ارسال کنید"
+            description="موضوع و جزئیات درخواست را بنویسید تا از طریق ایمیل برای تیم بارمانا ارسال شود."
             id="contact-form-title"
           />
           <ContactForm

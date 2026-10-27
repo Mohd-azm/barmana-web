@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Read `docs/design-system.md` before changing UI. Keep the existing shared components and the tokens in `src/styles/tokens.css` as the source of truth for future pages.
 - All interface text is Persian, the document is RTL, and the font is locally hosted Vazirmatn. Use the shared `BrandLogo`, `Button`, `SiteHeader` and `SiteFooter`.
 - Keep company content in `src/content/site.ts`. Never invent metrics, contact details, client projects or testimonials. Portfolio projects and testimonials need explicit publication approval.
-- The form currently has no backend. Do not simulate submission, store visitor data, or claim a request was received. Implement server validation and a real API contract before enabling submission.
+- Contact forms use server validation and authenticated SMTP in `src/server/contact/`. Keep sender and recipient under server control, protect credentials, and report success only after SMTP acceptance. Do not add database storage or an admin panel without a new request.
 - Keep this task local. Do not deploy, push, or add other complete pages unless separately requested.
 - Validate changes with `npm run typecheck`, `npm run lint`, `npm run build` and the relevant Playwright tests. Run the full responsive suite after layout changes and inspect its screenshots; checking document overflow alone does not catch visual overlap.
 - Measure performance against a production build using `npm run test:performance`. Do not claim field INP from a Lighthouse lab run.

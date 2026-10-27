@@ -249,17 +249,24 @@ test("catalogs preserve URL search state, empty results and real pagination afte
     await expect(page.getByRole("searchbox")).toHaveValue("");
   }
 });
-test("contact validates fields, Persian digits and topic; FAQ supports mouse and keyboard; no false submission", async ({
+test("contact validates fields and sends one accepted request; FAQ supports mouse and keyboard", async ({
   page,
 }) => {
   const posts: string[] = [];
   page.on("request", (request) => {
     if (request.method() === "POST") posts.push(request.url());
   });
+  await page.route("**/api/contact", async (route) => {
+    const data = route.request().postDataJSON();
+    await route.fulfill({
+      status: 202,
+      json: { status: "accepted", requestId: data.requestId },
+    });
+  });
   await visit(page, "contact?topic=consultation");
   const form = page.locator(".contact-form");
   await expect(form.getByLabel("موضوع پیام")).toHaveValue("consultation");
-  await form.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
+  await form.getByRole("button", { name: "ارسال درخواست" }).click();
   await expect(form.locator('[aria-invalid="true"]')).toHaveCount(3);
   await form.getByLabel("نام و نام خانوادگی").fill("کاربر آزمایشی");
   await form.getByLabel("شماره همراه").fill("۰۹۱۲۳۴۵۶۷۸۹");
@@ -267,15 +274,15 @@ test("contact validates fields, Persian digits and topic; FAQ supports mouse and
   await form
     .getByLabel("کمی درباره درخواست‌تان بنویسید")
     .fill("شرح درخواست برای بررسی پروژه و نیازهای کسب‌وکار");
-  await form.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
+  await form.getByRole("button", { name: "ارسال درخواست" }).click();
   await expect(form.getByLabel("ایمیل")).toHaveAttribute(
     "aria-invalid",
     "true",
   );
   await form.getByLabel("ایمیل").fill("test@example.com");
-  await form.getByRole("button", { name: "بررسی اطلاعات درخواست" }).click();
-  await expect(form.getByRole("status")).toContainText("ارسال نشده است");
-  expect(posts).toEqual([]);
+  await form.getByRole("button", { name: "ارسال درخواست" }).click();
+  await expect(form.getByRole("status")).toContainText("پذیرفته شد");
+  expect(posts).toHaveLength(1);
   expect(
     await page.evaluate(() => [localStorage.length, sessionStorage.length]),
   ).toEqual([0, 0]);

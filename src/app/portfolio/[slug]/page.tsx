@@ -58,7 +58,7 @@ export default async function ProjectPage({
             priority
           />
           <figcaption>
-            کاور گرافیکی معرفی؛ تصویر واقعی رابط کاربری پروژه نیست.
+            بازآفرینی تصویری پروژه؛ این کاور تصویر اصلی رابط کاربری نیست.
           </figcaption>
         </figure>
         <div className="prose">

@@ -1,0 +1,485 @@
+{
+  "note": "Photorealistic conceptual covers, not original product screenshots.",
+  "assets": [
+    {
+      "id": "gomrok",
+      "sourceFile": "exec-456264a1-2cff-486d-9727-8fcd106e1997.png",
+      "image": "/images/projects/gomrok.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Create one premium photorealistic editorial portfolio cover photograph for a Persian customs and international freight software concept, asset ID gomrok. Landscape 1536x1024, clean 3:2 composition that crops gracefully to 1.55:1. A real slim dark aluminium laptop at a three-quarter angle on a quietly sophisticated logistics operations desk; subtle out-of-focus shipping containers and cranes through a window. The screen fills most of the frame and shows a crisp, believable Persian RTL web application: pale interface, navy sidebar, turquoise accents, shipment request workflow, restrained route map, compact document table. Plausible fine interface typography, avoid prominent readable text and avoid meaningful statistics or outcomes. Natural afternoon window light, authentic aluminium texture and restrained screen reflections, camera 50mm perspective, refined commercial photography, deep navy and muted teal grading, highly detailed, sharp and elegant. No humans, no invented logos, no AI robots, no neon glow, no floating UI, no watermark, no marketing headline, no collage, no extra devices. This image is a conceptual illustration and must not be framed as documentary evidence of a real client interface. Return a single finished cover."
+    },
+    {
+      "id": "gomrok-ai",
+      "sourceFile": "exec-8783e7f8-6770-42d7-94a1-00b3bd2d859a.png",
+      "image": "/images/projects/gomrok-ai.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: gomrok-ai. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a freight operations laptop with a believable Persian RTL support conversation and small cited-document cards, harbour blurred behind. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "adlyar-ai",
+      "sourceFile": "exec-2feb1bc4-a0f4-4c3a-8730-27dc1fa0520c.png",
+      "image": "/images/projects/adlyar-ai.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: adlyar-ai. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a close three-quarter laptop photograph in a legal reading room, a calm Persian RTL assistant chat and document references on the screen. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "obc-ai",
+      "sourceFile": "exec-b1e43430-c0ee-40cf-aeef-86a8befda92e.png",
+      "image": "/images/projects/obc-ai.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: obc-ai. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: an overhead photo of a laptop and clean notepad, funding-application assistant interface with a calm chat panel, form-field review and document preparation. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "rokh-poosh",
+      "sourceFile": "exec-cdb51158-dc97-4bea-b03b-6b56929585b9.png",
+      "image": "/images/projects/rokh-poosh.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: rokh-poosh. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a fashion studio desk with one smartphone standing upright and a neutral clothing rack softly blurred, screen shows a polished virtual clothing fitting concept with a plain garment silhouette and product thumbnails, no recognizable person. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "obc",
+      "sourceFile": "exec-ddf0e079-443b-469a-b7b9-b796d1c0018a.png",
+      "image": "/images/projects/obc.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: obc. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: an elegant investment-services office desk with a laptop showing a restrained funding application intake dashboard, document checklist and application stages, no trading or promised returns. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "niva-safe",
+      "sourceFile": "exec-8b02a168-ef3a-41b5-b386-38796b9b0ded.png",
+      "image": "/images/projects/niva-safe.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: niva-safe. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a modern factory safety planning desk, laptop showing a workplace health and safety workflow analysis interface with clean process diagrams, a hard hat softly out of focus, no accident scene. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "adlyar",
+      "sourceFile": "exec-30474ad0-0f41-448c-8d64-d9c045754875.png",
+      "image": "/images/projects/adlyar.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: adlyar. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a refined law office desk with an open laptop showing a Persian RTL legal request and arbitration case workspace, a law book and a plain paper folder nearby. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "flysos",
+      "sourceFile": "exec-1f046dfd-0d6a-45b8-a584-bdef70d8fe9b.png",
+      "image": "/images/projects/flysos.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: flysos. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a travel operations desk with a laptop showing a boarding-pass document preview beside extracted fields and a clean form, an anonymous paper boarding pass with unreadable personal details nearby. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "rahbord-tejarat",
+      "sourceFile": "exec-35cc1b72-d170-4f9a-9309-45aa72d55e95.png",
+      "image": "/images/projects/rahbord-tejarat.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: rahbord-tejarat. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a tasteful logistics office laptop displaying a contemporary transport-services website with a maritime harbour hero photo and clear service cards. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "scn-delivery",
+      "sourceFile": "exec-31d20cf6-3150-4602-adfd-003e4d575521.png",
+      "image": "/images/projects/scn-delivery.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: scn-delivery. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a real project delivery planning desk, laptop screen with an elegant implementation roadmap and linked workstreams, natural paper notes and soft daylight. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "saba-tarkhis",
+      "sourceFile": "exec-2823096e-465a-403b-9e29-77cc4c233b60.png",
+      "image": "/images/projects/saba-tarkhis.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: saba-tarkhis. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a customs clearance office workstation, laptop displaying an understated commercial website for tractor-truck clearance services, trucks blurred beyond the window. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "appsfactory-vip",
+      "sourceFile": "exec-905ada34-721f-4e15-9e02-0511beeaea0f.png",
+      "image": "/images/projects/appsfactory-vip.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: appsfactory-vip. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a sophisticated client-relations office, laptop with a discreet VIP customer relationship workspace and compact client cards without real names or personal data. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "silent-breach-erp-pwa",
+      "sourceFile": "exec-a9c1f943-1ff1-4f1c-b8fb-6ea5123aec48.png",
+      "image": "/images/projects/silent-breach-erp-pwa.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: silent-breach-erp-pwa. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: an enterprise office desk with laptop and one phone, consistent restrained organizational workflow application on both screens, rich natural daylight. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "vermeg-integration",
+      "sourceFile": "exec-8d85a773-c9bf-40aa-9ad2-7423d9d16b46.png",
+      "image": "/images/projects/vermeg-integration.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: vermeg-integration. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a premium banking technology office, one widescreen monitor on a clean desk showing a plausible systems integration workspace with secure data flow and compact records. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "pyramid-hr-erp",
+      "sourceFile": "exec-dc11a2b8-f7c7-482a-978c-b15546f1eeb7.png",
+      "image": "/images/projects/pyramid-hr-erp.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: pyramid-hr-erp. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a bright human resources operations desk, laptop showing a polished employee workflow and personnel integration interface without identifiable people or names. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "insight-global-erp-crm",
+      "sourceFile": "exec-c3d862b6-6ac0-4f5f-93c7-3092bfec2394.png",
+      "image": "/images/projects/insight-global-erp-crm.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: insight-global-erp-crm. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: an elegant business systems workstation, monitor showing coordinated enterprise and customer workflow panels with a tasteful neutral office background. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "elite-crescent-capital",
+      "sourceFile": "exec-b7867767-eec2-4787-ad09-d585e5157bb1.png",
+      "image": "/images/projects/elite-crescent-capital.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: elite-crescent-capital. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a quiet financial technology workstation with a wide monitor showing restrained market data analysis charts, no profit claims, no trading promises or recognizable financial logos. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "softworld-erp",
+      "sourceFile": "exec-80c57757-8a7e-4f9b-9f11-43005551c9e7.png",
+      "image": "/images/projects/softworld-erp.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: softworld-erp. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a premium office desktop workstation, a clean organizational operations interface with a process sidebar, table and restrained status cards. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "miad-infrastructure",
+      "sourceFile": "exec-1f0dd936-b699-4196-99db-dc0ce9dd7688.png",
+      "image": "/images/projects/miad-infrastructure.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: miad-infrastructure. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a real dairy production facility control office, monitor showing a restrained infrastructure health console with dairy processing equipment very softly blurred behind glass. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "french-technology-2023",
+      "sourceFile": "exec-727ccd9d-acd5-47c3-9750-346760e0ea0d.png",
+      "image": "/images/projects/french-technology-2023.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: french-technology-2023. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a professional technology rollout planning desk, laptop showing a refined delivery roadmap and technical coordination board with subtle French city office daylight. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "cloudnine-network-servers",
+      "sourceFile": "exec-5c6b99cf-6f3d-445f-8d21-b7a7e8fe143e.png",
+      "image": "/images/projects/cloudnine-network-servers.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: cloudnine-network-servers. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a realistic small data centre operations workspace, a laptop with a clean server monitoring screen in the foreground and tidy server racks softly blurred. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "cloudnine-services-network",
+      "sourceFile": "exec-b2104d1c-b2c2-4b13-9d48-80289600d11d.png",
+      "image": "/images/projects/cloudnine-services-network.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: cloudnine-services-network. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a clean professional network engineering desk with a laptop showing a realistic internal network topology and service status view, tidy ethernet cables. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "mcm-assessment-2023",
+      "sourceFile": "exec-87199e0d-a22e-4106-8dee-73c89813a35b.png",
+      "image": "/images/projects/mcm-assessment-2023.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: mcm-assessment-2023. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a technology assessment consulting desk, laptop showing a clear system inventory and assessment matrix, an orderly paper checklist, warm neutral daylight. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "french-technology-2022",
+      "sourceFile": "exec-5d34b93d-1dbe-4f05-bf8f-791c51b457c1.png",
+      "image": "/images/projects/french-technology-2022.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: french-technology-2022. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a calm distributed technology team coordination desk, laptop showing a realistic project workstream board and timeline, no fake video-call faces. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "mcm-cloud-2022",
+      "sourceFile": "exec-b780cb5a-c1dd-4599-ab1e-3f70bc366401.png",
+      "image": "/images/projects/mcm-cloud-2022.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: mcm-cloud-2022. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a real cloud infrastructure operations workstation, widescreen monitor with a tasteful service topology and cloud resource view, server cabinets blurred in background. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "feed-the-beast-operations",
+      "sourceFile": "exec-b6159ce2-ab21-45e9-99b1-0976c9016347.png",
+      "image": "/images/projects/feed-the-beast-operations.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: feed-the-beast-operations. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a professional technology operations desk, laptop showing a tidy service operations dashboard, incident workflow and system overview with no real names or unsupported achievements. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "mums-in-tech-linux",
+      "sourceFile": "exec-31283a0c-615b-44a9-82d9-9f002967f537.png",
+      "image": "/images/projects/mums-in-tech-linux.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: mums-in-tech-linux. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a professional Linux server operations workstation, laptop with a dark terminal pane and restrained server health view beside it, genuine desk materials, tidy racks softly blurred. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "atreus-delivery-2021",
+      "sourceFile": "exec-358541ed-2489-43a9-bc42-c4f6dbcd12b8.png",
+      "image": "/images/projects/atreus-delivery-2021.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: atreus-delivery-2021. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a realistic enterprise technology delivery workspace, laptop showing an implementation schedule, deployment checklist and connected workstreams. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "smarttech-assessment",
+      "sourceFile": "exec-2a7dd974-23b3-4091-9dd1-88ecb210673b.png",
+      "image": "/images/projects/smarttech-assessment.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: smarttech-assessment. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a small business technology consultation desk, laptop displaying a clear IT inventory, assessment checklist and infrastructure overview, no people or fake customer testimonials. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "feed-the-beast-email-backup",
+      "sourceFile": "exec-914a3686-dacb-41ff-bfc6-46b2f09cdf6e.png",
+      "image": "/images/projects/feed-the-beast-email-backup.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: feed-the-beast-email-backup. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a clean IT operations desk with laptop, screen showing a believable email migration progress workspace and backup job list, no actual email addresses or personal messages. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    },
+    {
+      "id": "atreus-sap-2020",
+      "sourceFile": "exec-b943a710-f5cc-4f39-962d-4ce42801b76a.png",
+      "image": "/images/projects/atreus-sap-2020.webp",
+      "width": 1280,
+      "height": 828,
+      "derivatives": [
+        640,
+        960,
+        1280
+      ],
+      "method": "Built-in image_gen",
+      "kind": "conceptual-photo",
+      "prompt": "Use case: product-mockup. Asset ID: atreus-sap-2020. Generate ONE high-end photorealistic portfolio cover, landscape 1536x1024, composed to crop cleanly to 1.55:1. Scene: a corporate implementation workstation with a wide monitor showing a restrained enterprise resource planning configuration and workflow interface, no invented or copied software logos. Believable contemporary Persian RTL software design where relevant, pale ivory and light blue surfaces, navy navigation and understated turquoise accents. A convincing editorial product photograph with true perspective, real aluminium, glass and wood textures, subtle natural reflections, restrained depth of field, crisp hero device and screen, calm balanced commercial composition, natural professional office lighting. Let the device and interface dominate the frame. Fine typography should be understated and plausible; no prominent invented branding, no meaningful business statistics or claims, no readable personal information. Avoid oversized text, artificial neon, floating panels, robots, strange keyboards, distorted devices, decorative arrows, watermark, collage and stereotypical AI art. This will be explicitly labelled as a conceptual cover on the website, not documentary evidence of a real client product. Deliver one polished, visually distinct image."
+    }
+  ]
+}

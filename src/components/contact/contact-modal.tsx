@@ -26,7 +26,7 @@ export function ContactModal({
       onClose={onClose}
       className="contact-dialog"
     >
-      <ContactForm serviceId={serviceId} />
+      <ContactForm serviceId={serviceId} kind={mode} />
     </Dialog>
   );
 }

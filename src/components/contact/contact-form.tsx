@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Info, ShieldCheck } from "lucide-react";
 import { PrimaryButton } from "@/components/ui/button";
 import { useHydrated } from "@/components/ui/use-hydrated";
@@ -10,16 +10,19 @@ import {
   validateContact,
   type ContactErrors,
   type ContactValues,
+  type ContactKind,
 } from "@/lib/contact";
 
 export function ContactForm({
   serviceId,
   initialTopic,
   showTopics = false,
+  kind = "contact",
 }: {
   serviceId?: string;
   initialTopic?: string;
   showTopics?: boolean;
+  kind?: ContactKind;
 }) {
   const id = useId();
   const hydrated = useHydrated();
@@ -32,23 +35,110 @@ export function ContactForm({
     message: "",
   });
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [reviewed, setReviewed] = useState(false);
+  const [delivery, setDelivery] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+  const [deliveryError, setDeliveryError] = useState("");
+  const [receipt, setReceipt] = useState("");
+  const [website, setWebsite] = useState("");
+  const requestId = useRef<string | undefined>(undefined);
+  const submitting = useRef(false);
+  const controller = useRef<AbortController | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      controller.current?.abort();
+    };
+  }, []);
   function update(field: keyof ContactValues, value: string) {
     setValues((previous) => ({ ...previous, [field]: value }));
     setErrors((previous) => ({ ...previous, [field]: undefined }));
-    setReviewed(false);
+    setDelivery("idle");
+    setDeliveryError("");
+    requestId.current = undefined;
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current || delivery === "sent") return;
     const nextErrors = validateContact(values, showTopics);
     setErrors(nextErrors);
-    setReviewed(Object.keys(nextErrors).length === 0);
     const firstError = Object.keys(nextErrors)[0];
-    if (firstError)
+    if (firstError) {
       formRef.current
         ?.querySelector<HTMLElement>(`[name="${firstError}"]`)
         ?.focus();
+      return;
+    }
+    submitting.current = true;
+    setDelivery("sending");
+    setDeliveryError("");
+    requestId.current ??= crypto.randomUUID();
+    const abort = new AbortController();
+    controller.current = abort;
+    const timeout = setTimeout(() => abort.abort(), 25_000);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        signal: abort.signal,
+        body: JSON.stringify({
+          ...values,
+          kind,
+          sourcePath: location.pathname,
+          website,
+          requestId: requestId.current,
+        }),
+      });
+      const payload = await response.json();
+      if (!mounted.current) return;
+      if (
+        response.status === 202 &&
+        payload.status === "accepted" &&
+        payload.requestId === requestId.current
+      ) {
+        setReceipt(payload.requestId);
+        setDelivery("sent");
+      } else {
+        if (
+          response.status === 422 &&
+          payload.errors &&
+          typeof payload.errors === "object"
+        ) {
+          const fields: ContactErrors = {};
+          for (const field of [
+            "name",
+            "phone",
+            "email",
+            "service",
+            "message",
+          ] as const)
+            if (typeof payload.errors[field] === "string")
+              fields[field] = payload.errors[field].slice(0, 200);
+          setErrors(fields);
+        }
+        setDeliveryError(
+          typeof payload.message === "string"
+            ? payload.message.slice(0, 500)
+            : "ارسال درخواست تأیید نشد؛ لطفاً از راه‌های تماس مستقیم استفاده کنید.",
+        );
+        setDelivery("error");
+      }
+    } catch {
+      if (mounted.current) {
+        setDeliveryError(
+          "ارتباط با سرویس ارسال برقرار نشد. اطلاعات فرم حفظ شده است؛ برای پیگیری با ما تماس بگیرید.",
+        );
+        setDelivery("error");
+      }
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
+      if (controller.current === abort) controller.current = null;
+    }
   }
 
   return (
@@ -56,14 +146,31 @@ export function ContactForm({
       <div className="form-notice">
         <Info size={19} aria-hidden="true" />
         <p>
-          ثبت آنلاین درخواست هنوز فعال نشده است. می‌توانید اطلاعات فرم را بررسی
-          کنید؛ هیچ اطلاعاتی ارسال یا ذخیره نمی‌شود.
+          اطلاعات این فرم از طریق ایمیل شرکت برای بررسی درخواست شما به تیم
+          بارمانا فرستاده می‌شود. لطفاً اطلاعات محرمانه یا رمز عبور ارسال نکنید.
         </p>
       </div>
       <CompanyContactLinks />
       <form ref={formRef} noValidate onSubmit={submit} className="contact-form">
-        <fieldset className="form-fields" disabled={!hydrated}>
-          <legend className="sr-only">بررسی اطلاعات درخواست</legend>
+        <fieldset
+          className="form-fields"
+          disabled={!hydrated || delivery === "sending" || delivery === "sent"}
+          aria-busy={delivery === "sending"}
+        >
+          <legend className="sr-only">ارسال درخواست همکاری</legend>
+          <div hidden aria-hidden="true">
+            <label htmlFor={`${id}-website`}>
+              وب‌سایت
+              <input
+                id={`${id}-website`}
+                name="website"
+                autoComplete="off"
+                tabIndex={-1}
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+              />
+            </label>
+          </div>
           <div className="form-grid">
             <div className="form-field">
               <label htmlFor={`${id}-name`}>
@@ -201,26 +308,38 @@ export function ContactForm({
             </p>
           )}
           <div role="status" aria-live="polite">
-            {reviewed && (
+            {delivery === "sent" && (
               <p className="form-review">
                 <ShieldCheck size={20} aria-hidden="true" />
-                ساختار اطلاعات فرم معتبر است. ثبت آنلاین فعال نیست و درخواست شما
-                ارسال نشده است.
+                <span>
+                  درخواست شما برای ارسال به تیم بارمانا پذیرفته شد.
+                  <br />
+                  شناسه درخواست:{" "}
+                  <bdi className="contact-request-id">{receipt}</bdi>
+                </span>
               </p>
             )}
           </div>
+          {delivery === "error" && (
+            <p className="field-error" role="alert">
+              {deliveryError}
+            </p>
+          )}
           <div className="form-footer">
-            <PrimaryButton type="submit">بررسی اطلاعات درخواست</PrimaryButton>
+            <PrimaryButton type="submit" loading={delivery === "sending"}>
+              {delivery === "sent" ? "درخواست ارسال شد" : "ارسال درخواست"}
+            </PrimaryButton>
             <span>
               <ShieldCheck size={15} aria-hidden="true" />
-              بدون ارسال یا ذخیره اطلاعات
+              استفاده از اطلاعات برای بررسی درخواست شما
             </span>
           </div>
         </fieldset>
       </form>
       <noscript>
         <p className="form-notice">
-          بررسی فرم به اجرای جاوااسکریپت نیاز دارد؛ اطلاعاتی ارسال نمی‌شود.
+          ارسال فرم به اجرای جاوااسکریپت نیاز دارد؛ می‌توانید از راه‌های تماس
+          مستقیم استفاده کنید.
         </p>
       </noscript>
     </>
