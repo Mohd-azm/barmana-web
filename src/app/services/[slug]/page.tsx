@@ -11,7 +11,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return [
-    ...services.map((service) => ({ slug: service.id })),
+    ...services
+      .filter((service) => service.id !== "digital-menu")
+      .map((service) => ({ slug: service.id })),
     ...Object.keys(legacyServiceRedirects).map((slug) => ({ slug })),
   ];
 }
@@ -76,8 +78,8 @@ export default async function ServiceDetailPage({
         <aside className="detail-consultation">
           <h2>از نیاز شما شروع کنیم</h2>
           <p>برای بررسی زمینه همکاری، درباره این خدمت بیشتر گفت‌وگو کنیم.</p>
-          <ContactButton mode="consultation" serviceId={service.id}>
-            درخواست مشاوره این خدمت
+          <ContactButton serviceId={service.id}>
+            درخواست بررسی این خدمت
           </ContactButton>
           <ContactButton mode="consultation" variant="outline" />
           <Link className="text-link" href="/services">

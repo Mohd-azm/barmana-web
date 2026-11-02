@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { PortfolioCatalog } from "../../src/components/catalog/portfolio-catalog";
 import { BlogCatalog } from "../../src/components/blog/blog-catalog";
 import { TeamCarousel } from "../../src/components/about/team-carousel";
+import { ArticleTemplate } from "../../src/components/blog/article-template";
 import { SiteInteractions } from "../../src/components/providers/site-interactions";
 import { initialCatalogState } from "../../src/lib/catalog-state";
 import type { PortfolioProject } from "../../src/content/site";
@@ -10,7 +11,7 @@ import type { BlogPost, TeamMember } from "../../src/content/publications";
 
 declare global {
   interface Window {
-    __BARMANA_TEST_KIND__: "portfolio" | "blog" | "team";
+    __BARMANA_TEST_KIND__: "portfolio" | "blog" | "team" | "article";
   }
 }
 const projects: PortfolioProject[] = Array.from({ length: 19 }, (_, i) => ({
@@ -51,12 +52,33 @@ const members: TeamMember[] = Array.from({ length: 5 }, (_, i) => ({
   publicationApproved: true,
 }));
 const kind = window.__BARMANA_TEST_KIND__;
+const readingArticle: BlogPost = {
+  ...articles[0],
+  author: undefined,
+  updatedAt: "2025-02-01",
+  relatedServiceIds: ["website"],
+  blocks: [
+    { type: "heading", text: "شناخت مسئله" },
+    {
+      type: "paragraph",
+      text: "این محتوای صرفاً آزمایشی برای ارزیابی تجربه مطالعه است.",
+    },
+    { type: "heading", text: "بررسی نیازها", level: 3 },
+    { type: "paragraph", text: "داده آزمایشی در سایت منتشر نمی‌شود." },
+    { type: "heading", text: "انتخاب راهکار" },
+  ],
+};
 createRoot(document.getElementById("qa-root")!).render(
   <SiteInteractions>
     {kind === "portfolio" ? (
       <PortfolioCatalog projects={projects} initial={initialCatalogState} />
     ) : kind === "blog" ? (
       <BlogCatalog articles={articles} initial={initialCatalogState} />
+    ) : kind === "article" ? (
+      <ArticleTemplate
+        article={readingArticle}
+        related={articles.slice(1, 3)}
+      />
     ) : (
       <TeamCarousel members={members} />
     )}

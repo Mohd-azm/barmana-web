@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
-import { portfolio, services } from "../../src/content/site";
+import { portfolio as allProjects, services } from "../../src/content/site";
+const portfolio = allProjects;
 import {
   portfolioDomains,
   featuredProjectIds,
@@ -17,6 +18,9 @@ import {
 import { projectMatchesCategory } from "../../src/lib/portfolio";
 
 test("all 32 profile entries are represented exactly once and preserve attribution and status", () => {
+  const portfolio = allProjects.filter(
+    (project) => project.sourcePages?.length,
+  );
   assert.equal(portfolio.length, 32);
   assert.equal(new Set(portfolio.map((project) => project.id)).size, 32);
   assert.equal(
@@ -83,7 +87,7 @@ test("published statistics are consistent and never convert team history into co
   );
   assert.equal(
     companyStatistics.profileTotal,
-    companyStatistics.domestic + companyStatistics.international,
+    companyStatistics.resumeEntries + companyStatistics.supplementaryEntries,
   );
   assert.equal(
     companyStatistics.profileTotal,
@@ -94,7 +98,7 @@ test("published statistics are consistent and never convert team history into co
     companyStatistics.directCompleted + companyStatistics.teamEngagements,
   );
   assert.equal(companyProfile.foundedAt, null);
-  assert.equal(companyProfile.legalName, null);
+  assert.equal(companyProfile.legalName, "بارمان علوم گستر");
   assert.ok(
     featuredProjectIds.every(
       (id) =>
@@ -103,13 +107,20 @@ test("published statistics are consistent and never convert team history into co
     ),
   );
 });
-test("all nine service groups have source coverage and category counts come from real records", () => {
-  assert.equal(services.length, 9);
-  assert.equal(new Set(services.map((service) => service.id)).size, 9);
+test("all nine resume service groups and the approved sales service have source coverage", () => {
+  assert.equal(services.length, 10);
+  assert.equal(new Set(services.map((service) => service.id)).size, 10);
+  assert.equal(
+    services.filter((service) => service.sourcePages?.length).length,
+    9,
+  );
   assert.equal(services.filter((service) => service.featured).length, 6);
   assert.ok(
     services.every(
-      (service) => service.sourcePages?.length && service.features.length >= 3,
+      (service) =>
+        (service.sourcePages?.length ||
+          (service.id === "digital-menu" && service.sourceNote)) &&
+        service.features.length >= 3,
     ),
   );
   assert.ok(
@@ -120,7 +131,7 @@ test("all nine service groups have source coverage and category counts come from
   assert.equal(
     portfolio.filter((project) => projectMatchesCategory(project, "company"))
       .length,
-    11,
+    13,
   );
   assert.equal(
     portfolio.filter((project) => projectMatchesCategory(project, "team"))

@@ -26,22 +26,73 @@ const originalTitles: Readonly<Record<string, string>> = {
 type RecordInput = Omit<
   PortfolioProject,
   "image" | "imageAlt" | "category" | "publicationApproved" | "categoryId"
-> & { categoryId: Domain };
+> & { categoryId: Domain; image?: string; imageAlt?: string };
 function record(input: RecordInput): PortfolioProject {
   return {
     ...input,
-    originalTitle: originalTitles[input.id] ?? input.organization,
+    originalTitle:
+      input.originalTitle ?? originalTitles[input.id] ?? input.organization,
     category: portfolioDomains.find((domain) => domain.id === input.categoryId)!
       .title,
-    image: `/images/projects/${input.id}.webp`,
-    imageAlt: `کاور مفهومی ${input.title}؛ تصویر واقعی رابط کاربری پروژه نیست.`,
-    coverKind: "illustration",
+    image: input.image ?? `/images/projects/${input.id}.webp`,
+    imageAlt:
+      input.imageAlt ??
+      `کاور مفهومی ${input.title}؛ تصویر واقعی رابط کاربری پروژه نیست.`,
+    coverKind: input.coverKind ?? "illustration",
     publicationApproved: true,
   };
 }
 
-/** All entries come from the company-supplied profile. No public project URLs were supplied. */
+/** Profile entries and explicitly approved company additions; supplementary sources are recorded per item. */
 export const portfolio: readonly PortfolioProject[] = [
+  record({
+    id: "kth",
+    originalTitle: "KTH",
+    title: "KTH؛ کاتالوگ آنلاین قطعات خودرو",
+    categoryId: "website",
+    contribution: "company",
+    status: "completed",
+    serviceIds: ["website"],
+    description:
+      "وب‌سایت KTHpart برای معرفی و مرور قطعات خودرو؛ پروژه تکمیل‌شده بارمانا با تأیید کارفرما.",
+    details:
+      "وب‌سایت عمومی KTHpart، کاتالوگ قطعات و دسته‌بندی مرتبط با خودروها را معرفی می‌کند. نام پروژه، نشانی عمومی و تکمیل‌شدن آن از سوی کارفرما تأیید شده‌اند. فناوری، دامنه دقیق امکانات تحویلی و نتیجه تجاری بدون منبع جداگانه اعلام نمی‌شوند.",
+    sourceNote:
+      "تأیید نام، نشانی و تکمیل پروژه توسط کارفرما؛ بررسی وب‌سایت عمومی در ۲ نوامبر ۲۰۲۶.",
+    publicUrl: "https://kthpart.ir/",
+    websiteVerification: {
+      checkedAt: "2026-11-02",
+      available: true,
+      source: "نشانی ارائه‌شده کارفرما؛ پاسخ HTTPS ۲۰۰ با اعتبارسنجی TLS",
+    },
+    image: "/images/project-captures/kth.webp",
+    imageAlt: "نمای واقعی صفحه اصلی وب‌سایت KTHpart در ۲ نوامبر ۲۰۲۶",
+    coverKind: "screenshot",
+  }),
+  record({
+    id: "lalezar",
+    originalTitle: "لاله‌زار پارسه",
+    title: "لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی",
+    categoryId: "website",
+    contribution: "company",
+    status: "completed",
+    serviceIds: ["website"],
+    description:
+      "وب‌سایت لاله‌زار پارسه در حوزه تجهیزات روشنایی؛ پروژه تکمیل‌شده بارمانا با تأیید کارفرما.",
+    details:
+      "وب‌سایت عمومی لاله‌زار پارسه به معرفی و عرضه تجهیزات روشنایی اختصاص دارد. نام پروژه، دامنه و تکمیل‌شدن آن به تأیید کارفرما رسیده است. شرح فنی و جزئیات قرارداد یا نتایج تجاری تا دریافت اطلاعات معتبر منتشر نمی‌شوند.",
+    sourceNote:
+      "تأیید نام، نشانی و تکمیل پروژه توسط کارفرما؛ بررسی وب‌سایت عمومی در ۲ نوامبر ۲۰۲۶.",
+    publicUrl: "https://lalezar-parse.ir/",
+    websiteVerification: {
+      checkedAt: "2026-11-02",
+      available: true,
+      source: "نشانی ارائه‌شده کارفرما؛ پاسخ HTTPS ۲۰۰ با اعتبارسنجی TLS",
+    },
+    image: "/images/project-captures/lalezar.webp",
+    imageAlt: "نمای واقعی صفحه اصلی وب‌سایت لاله‌زار پارسه در ۲ نوامبر ۲۰۲۶",
+    coverKind: "screenshot",
+  }),
   record({
     id: "gomrok",
     title: "گمرک؛ سامانه حمل‌ونقل و خدمات گمرکی",

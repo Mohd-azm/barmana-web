@@ -1,11 +1,16 @@
-/** Authoritative source: company profile supplied by the company, 17 pages, October 2026. */
+/** Company-supplied profile plus explicit supplementary owner approvals dated 2026-11-02. */
 export const companyProfile = {
   id: "barmana",
   name: "بارمانا",
   tradeName: "گروه بارمانا",
   englishName: "Barmana Group",
-  legalName: null,
+  legalName: "بارمان علوم گستر",
+  legalNameSource: "نام حقوقی اعلام‌شده کارفرما، ۲ نوامبر ۲۰۲۶",
   foundedAt: null,
+  mission:
+    "نیاز واقعی کسب‌وکار را به راهکار نرم‌افزاری قابل استفاده تبدیل کنیم؛ با تحلیل روشن، توسعه مرحله‌ای و همراهی در آزمون، استقرار و پشتیبانی.",
+  outlook:
+    "نگاه ما به رشد دیجیتال، اتصال درست فرآیند، داده و فناوری است؛ راهکاری که بتوان آن را نگهداری کرد و متناسب با نیازهای بعدی توسعه داد.",
   tagline: "نرم‌افزار، هوش مصنوعی و راهکارهای سازمانی",
   description:
     "گروه بارمانا نرم‌افزار اختصاصی، راهکارهای هوش مصنوعی و سامانه‌های سازمانی را متناسب با فرآیندهای کسب‌وکار طراحی و پیاده‌سازی می‌کند. از حمل‌ونقل و گمرک تا جذب سرمایه، خدمات حقوقی و پردازش اسناد، تحلیل، توسعه و یکپارچه‌سازی را در کنار آزمون، استقرار و پشتیبانی ارائه می‌دهیم.",
@@ -80,18 +85,17 @@ export const companySocialLinks = [
   },
 ] as const;
 
-// The profile's aggregate includes prior individual engagements, not 32 direct company contracts.
-export const companyStatistics = {
-  profileTotal: 32,
+export { companyStatistics } from "./portfolio-summary";
+
+/** Historical source snapshot; never used as a live counter after new approved projects are added. */
+export const resumeSourceSnapshot = {
+  total: 32,
   domestic: 12,
   international: 20,
   completed: 25,
   active: 7,
-  directProjects: 11,
-  directCompleted: 4,
-  teamEngagements: 21,
-  explanation:
-    "آمار رزومه شامل پروژه‌های مستقیم بارمانا و سوابق پیشین اعضای تیم است؛ همه موارد، قرارداد مستقیم شرکت نیستند.",
+  asOf: "2026-10",
+  sourceFile: "Barmana-Company-Profile-EN-With-Contacts.pdf",
 } as const;
 
 export const brandAssets = {

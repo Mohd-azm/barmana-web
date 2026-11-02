@@ -5,6 +5,7 @@ import { pageContent } from "@/content/pages";
 import { approvedArticles, articleCategories } from "@/content/publications";
 import { readCatalogState } from "@/lib/catalog-state";
 import { pageMetadata } from "@/lib/metadata";
+import { validViewCount } from "@/lib/articles";
 export const metadata = pageMetadata(
   "وبلاگ",
   "دانش طراحی سایت، توسعه وب، سئو و فناوری؛ یادداشت‌ها و تجربه‌های قابل انتشار بارمانا.",
@@ -23,7 +24,7 @@ export default async function BlogPage({
   );
   const allowPopular =
     approvedArticles.length > 0 &&
-    approvedArticles.every((a) => typeof a.verifiedViews === "number");
+    approvedArticles.every((a) => validViewCount(a.verifiedViews));
   return (
     <main id="main-content" className="inner-page">
       <PageHero content={pageContent.blog} />

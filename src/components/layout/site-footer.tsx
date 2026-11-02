@@ -18,6 +18,7 @@ export function SiteFooter() {
         <div className="footer-company" id="about">
           <BrandLogo />
           <p>{companyProfile.shortDescription}</p>
+          <small>نام حقوقی: {companyProfile.legalName}</small>
           <div className="footer-principle">
             <ShieldCheck size={18} aria-hidden="true" />
             <span>دقت در طراحی، کیفیت در اجرا</span>
@@ -45,6 +46,7 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <Link href="/pricing-calculator">برآورد هزینه پروژه</Link>
         </nav>
         <nav aria-label="خدمات در پانوشت">
           <h2>خدمات ما</h2>
@@ -93,13 +95,12 @@ export function SiteFooter() {
             <>
               <p>هر همکاری خوب، با یک گفت‌وگو شروع می‌شود.</p>
               <ContactButton mode="consultation" variant="secondary" withIcon>
-                فرم درخواست مشاوره
+                تماس برای مشاوره رایگان
               </ContactButton>
-              <small>ثبت آنلاین درخواست هنوز فعال نیست.</small>
             </>
           )}
           <ContactButton mode="consultation" variant="secondary" withIcon>
-            فرم درخواست مشاوره
+            تماس برای مشاوره رایگان
           </ContactButton>
         </div>
       </div>

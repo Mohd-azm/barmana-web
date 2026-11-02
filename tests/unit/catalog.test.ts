@@ -91,11 +91,24 @@ test("contact validation accepts Persian/Arabic digits and rejects invalid or ov
     validateContact({ ...values, service: "not-a-topic" }, true).service,
   );
 });
-test("only resume-approved project records are published; no articles, people or history are invented", () => {
-  assert.equal(approvedProjects.length, 32);
+test("only source-approved project records are published; no articles, people or history are invented", () => {
+  assert.equal(approvedProjects.length, 34);
+  assert.equal(
+    approvedProjects.filter((project) => project.sourcePages?.length).length,
+    32,
+  );
+  assert.deepEqual(
+    approvedProjects
+      .filter((project) => !project.sourcePages?.length)
+      .map((project) => project.id)
+      .sort(),
+    ["kth", "lalezar"],
+  );
   assert.ok(
     approvedProjects.every(
-      (project) => project.publicationApproved && project.sourcePages?.length,
+      (project) =>
+        project.publicationApproved &&
+        (project.sourcePages?.length || project.sourceNote),
     ),
   );
   assert.equal(approvedArticles.length, 0);

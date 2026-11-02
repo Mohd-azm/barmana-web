@@ -15,7 +15,8 @@ import {
   site,
   testimonials,
 } from "@/content/site";
-import { companyProfile } from "@/content/company-profile";
+import { companyProfile, companyStatistics } from "@/content/company-profile";
+import { SalesEntryPoints } from "@/components/sales/sales-entry-points";
 import { featuredProjectIds } from "@/content/portfolio";
 import { SiteLink } from "@/components/ui/site-link";
 import { pageMetadata } from "@/lib/metadata";
@@ -83,6 +84,7 @@ export default function HomePage() {
             مشاهده همه خدمات بارمانا
           </SiteLink>
         </section>
+        <SalesEntryPoints />
         <section
           className="section portfolio-section container"
           id="portfolio"
@@ -92,7 +94,7 @@ export default function HomePage() {
             eyebrow="نمونه‌کارها"
             title="پروژه‌ها و راهکارهای بارمانا"
             id="portfolio-title"
-            description="پروژه‌های تکمیل‌شده و در حال توسعه، با وضعیت و دامنه مشارکت مشخص."
+            description={`نمایش ${new Intl.NumberFormat("fa-IR").format(approvedProjects.length)} پروژه منتخب از ${new Intl.NumberFormat("fa-IR").format(companyStatistics.directProjects)} پروژه مستقیم بارمانا؛ وضعیت و دامنه مشارکت هر مورد در جزئیات مشخص است.`}
           >
             <SiteLink className="text-link" href="/portfolio">
               مشاهده همه پروژه‌ها

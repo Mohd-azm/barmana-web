@@ -1,14 +1,17 @@
 "use client";
 import { Dialog } from "@/components/ui/dialog";
 import { ContactForm } from "./contact-form";
+import type { PricingSelection } from "@/lib/pricing";
 export type ContactMode = "project" | "consultation";
 export function ContactModal({
   mode,
   serviceId,
+  estimate,
   onClose,
 }: {
   mode: ContactMode;
   serviceId?: string;
+  estimate?: PricingSelection;
   onClose: () => void;
 }) {
   return (
@@ -26,7 +29,7 @@ export function ContactModal({
       onClose={onClose}
       className="contact-dialog"
     >
-      <ContactForm serviceId={serviceId} kind={mode} />
+      <ContactForm serviceId={serviceId} kind={mode} estimate={estimate} />
     </Dialog>
   );
 }

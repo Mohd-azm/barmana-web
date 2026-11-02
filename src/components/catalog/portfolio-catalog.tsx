@@ -18,6 +18,7 @@ export function PortfolioCatalog({
   initial: CatalogState;
 }) {
   const [state, update] = useCatalogState(initial, categoryIds);
+  const approved = projects.filter((project) => project.publicationApproved);
   const results = projects.filter(
     (item) =>
       item.publicationApproved &&
@@ -41,7 +42,7 @@ export function PortfolioCatalog({
           counts={Object.fromEntries(
             projectCategories.map((category) => [
               category.id,
-              projects.filter((project) =>
+              approved.filter((project) =>
                 projectMatchesCategory(project, category.id),
               ).length,
             ]),

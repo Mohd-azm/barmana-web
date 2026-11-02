@@ -1,5 +1,6 @@
 import { portfolio, type PortfolioProject } from "@/content/site";
 import { portfolioDomains } from "@/content/portfolio";
+import { isArticlePublished } from "@/lib/articles";
 
 export interface Category {
   id: string;
@@ -9,6 +10,8 @@ export const projectCategories: readonly Category[] = [
   { id: "all", title: "همه پروژه‌ها و سوابق" },
   { id: "company", title: "پروژه‌های بارمانا" },
   { id: "team", title: "سوابق اعضای تیم" },
+  { id: "completed", title: "تکمیل‌شده‌ها" },
+  { id: "in-development", title: "در حال توسعه" },
   ...portfolioDomains.filter((domain) =>
     portfolio.some((project) => project.categoryId === domain.id),
   ),
@@ -17,6 +20,8 @@ export const articleCategories: readonly Category[] = [
   { id: "all", title: "همه مقالات" },
   { id: "website", title: "طراحی سایت" },
   { id: "web", title: "توسعه وب" },
+  { id: "software", title: "نرم‌افزار اختصاصی" },
+  { id: "ecommerce", title: "فروشگاه اینترنتی" },
   { id: "seo", title: "سئو و دیجیتال مارکتینگ" },
   { id: "business", title: "مدیریت کسب‌وکار" },
   { id: "technology", title: "فناوری و هوش مصنوعی" },
@@ -24,7 +29,8 @@ export const articleCategories: readonly Category[] = [
   { id: "news", title: "اخبار و اطلاعیه‌ها" },
 ];
 export type ArticleBlock =
-  | { type: "paragraph" | "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string; level?: 2 | 3 }
   | { type: "list"; items: readonly string[] }
   | { type: "image"; src: string; alt: string; width: number; height: number };
 export interface BlogPost {
@@ -33,20 +39,24 @@ export interface BlogPost {
   excerpt: string;
   categoryId: string;
   publishedAt: string;
-  author: string;
+  author?: string;
+  updatedAt?: string;
+  featured?: boolean;
+  publicationStatus?: "draft" | "published";
+  relatedServiceIds?: readonly string[];
   image: string;
   imageAlt: string;
   blocks: readonly ArticleBlock[];
   verifiedViews?: number;
-  publicationApproved: true;
+  publicationApproved: boolean;
 }
 // No records are published until their content, assets and publication permission are verified.
 export const articles: readonly BlogPost[] = [];
 export const approvedProjects: readonly PortfolioProject[] = portfolio.filter(
   (item) => item.publicationApproved,
 );
-export const approvedArticles = articles.filter(
-  (item) => item.publicationApproved,
+export const approvedArticles = articles.filter((item) =>
+  isArticlePublished(item),
 );
 
 export interface TeamMember {

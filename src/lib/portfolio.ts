@@ -7,7 +7,8 @@ export function projectMatchesCategory(
   return (
     category === "all" ||
     project.categoryId === category ||
-    project.contribution === category
+    project.contribution === category ||
+    project.status === category
   );
 }
 export function projectContributionLabel(project: PortfolioProject) {

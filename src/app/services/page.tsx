@@ -6,6 +6,7 @@ import { CallToAction } from "@/components/home/call-to-action";
 import { services, processSteps } from "@/content/site";
 import { pageContent } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
+import { SalesEntryPoints } from "@/components/sales/sales-entry-points";
 export const metadata = pageMetadata(
   "خدمات نرم‌افزاری",
   "توسعه نرم‌افزار اختصاصی، هوش مصنوعی، سامانه‌های سازمانی، یکپارچه‌سازی، پردازش اسناد، پرو مجازی، زیرساخت، آزمون و پشتیبانی بارمانا.",
@@ -31,6 +32,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      <SalesEntryPoints />
       <section
         className="service-process-band centered-heading"
         aria-labelledby="service-process-title"

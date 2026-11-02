@@ -246,13 +246,16 @@ test("contact: HTML emails use a readable RTL table and escape all visitor-contr
   assert.doesNotMatch(mail.subject, /<img|alert/);
 });
 
-test("portfolio: every published record has a distinct high-resolution concept cover and responsive variants", async () => {
+test("portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants", async () => {
   assert.equal(
     new Set(portfolio.map((project) => project.image)).size,
     portfolio.length,
   );
   for (const project of portfolio) {
-    assert.match(project.imageAlt, /مفهومی/);
+    assert.match(
+      project.imageAlt,
+      project.coverKind === "screenshot" ? /نمای واقعی/ : /مفهومی/,
+    );
     for (const width of [640, 960, 1280]) {
       const path = `public${project.image.slice(0, -5)}${width === 1280 ? "" : `-${width}`}.webp`;
       const bytes = readFileSync(path);

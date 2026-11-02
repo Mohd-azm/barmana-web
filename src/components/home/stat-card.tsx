@@ -38,7 +38,7 @@ export function CompanyStats() {
       <StatCard
         icon="folder"
         value={number.format(stats.profileTotal)}
-        title="مورد ثبت‌شده در رزومه"
+        title="پروژه و سابقه قابل انتشار"
         description="پروژه‌های شرکت و سوابق اعضای تیم"
       />
       <StatCard
@@ -60,10 +60,11 @@ export function CompanyStats() {
         description="سوابق پیشین؛ قرارداد مستقیم شرکت نیستند"
       />
       <p className="company-stats__note">
-        {companyStatistics.explanation} جمع‌بندی رزومه:{" "}
-        {number.format(stats.domestic)} مورد داخلی،{" "}
-        {number.format(stats.international)} مورد بین‌المللی و{" "}
-        {number.format(stats.completed)} مورد تکمیل‌شده با احتساب سوابق تیم.
+        {companyStatistics.explanation} از این مجموع،{" "}
+        {number.format(stats.directProjects)} پروژه مستقیم بارمانا و{" "}
+        {number.format(stats.teamEngagements)} سابقه پیشین اعضای تیم است؛{" "}
+        {number.format(stats.directCompleted)}، تعداد پروژه‌های تکمیل‌شده خود
+        شرکت است.
       </p>
     </section>
   );

@@ -7,6 +7,8 @@ import { CallToAction } from "@/components/home/call-to-action";
 import { pageMetadata } from "@/lib/metadata";
 import { projectContributionLabel, projectStatusLabel } from "@/lib/portfolio";
 import { services } from "@/content/site";
+import { ProjectWebsiteLink } from "@/components/catalog/project-website-link";
+import { PortfolioCard } from "@/components/home/portfolio-card";
 export function generateStaticParams() {
   return approvedProjects.map((p) => ({ slug: p.id }));
 }
@@ -33,6 +35,14 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = approvedProjects.find((p) => p.id === slug);
   if (!project) notFound();
+  const similar = approvedProjects
+    .filter(
+      (item) =>
+        item.id !== project.id &&
+        item.categoryId === project.categoryId &&
+        item.contribution === project.contribution,
+    )
+    .slice(0, 3);
   return (
     <main id="main-content" className="inner-page">
       <section className="detail-hero">
@@ -58,7 +68,9 @@ export default async function ProjectPage({
             priority
           />
           <figcaption>
-            کاور مفهومی معرفی؛ تصویر واقعی رابط کاربری پروژه نیست.
+            {project.coverKind === "screenshot"
+              ? "نمای واقعی وب‌سایت عمومی پروژه؛ ثبت‌شده در ۲ نوامبر ۲۰۲۶."
+              : "کاور مفهومی معرفی؛ تصویر واقعی رابط کاربری پروژه نیست."}
           </figcaption>
         </figure>
         <div className="prose">
@@ -153,29 +165,40 @@ export default async function ProjectPage({
             </>
           ) : null}
           <p className="source-reference">
-            منبع: رزومه رسمی گروه بارمانا، صفحه‌های{" "}
-            {project.sourcePages
-              ?.map((page) => new Intl.NumberFormat("fa-IR").format(page))
-              .join("، ")}
-            . اطلاعات مطابق وضعیت ثبت‌شده در رزومه ارائه شده‌اند.
+            {project.sourceNote ?? (
+              <>
+                منبع: رزومه رسمی گروه بارمانا، صفحه‌های{" "}
+                {project.sourcePages
+                  ?.map((page) => new Intl.NumberFormat("fa-IR").format(page))
+                  .join("، ")}
+                . اطلاعات مطابق وضعیت ثبت‌شده در رزومه ارائه شده‌اند.
+              </>
+            )}
           </p>
         </div>
         <div className="article-actions">
-          {project.publicUrl && (
-            <a
-              className="button button--outline"
-              href={project.publicUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              مشاهده وب‌سایت پروژه
-            </a>
-          )}
+          <ProjectWebsiteLink
+            project={project}
+            className="button button--outline"
+          />
           <Link className="text-link" href="/portfolio">
             بازگشت به نمونه‌کارها
           </Link>
         </div>
       </article>
+      {similar.length > 0 && (
+        <section
+          className="container page-section"
+          aria-labelledby="similar-projects-title"
+        >
+          <h2 id="similar-projects-title">پروژه‌های مشابه</h2>
+          <div className="related-projects-grid">
+            {similar.map((item) => (
+              <PortfolioCard key={item.id} project={item} variant="listing" />
+            ))}
+          </div>
+        </section>
+      )}
       <CallToAction />
     </main>
   );

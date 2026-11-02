@@ -31,6 +31,7 @@ export interface Service {
   category?: string;
   sourcePages?: readonly number[];
   featured?: boolean;
+  sourceNote?: string;
 }
 
 export interface PortfolioProject {
@@ -41,10 +42,16 @@ export interface PortfolioProject {
   image: string;
   imageAlt: string;
   details: string;
-  publicationApproved: true;
+  publicationApproved: boolean;
   categoryId?: string;
   technologies?: readonly string[];
   publicUrl?: string;
+  websiteVerification?: {
+    checkedAt: string;
+    available: boolean;
+    source: string;
+  };
+  sourceNote?: string;
   contribution?: "company" | "team";
   status?: "completed" | "in-development";
   sourcePages?: readonly number[];
@@ -56,7 +63,7 @@ export interface PortfolioProject {
   organization?: string;
   originalTitle?: string;
   relatedProjectId?: string;
-  coverKind?: "illustration";
+  coverKind?: "illustration" | "screenshot";
 }
 
 export interface Testimonial {
@@ -86,6 +93,23 @@ export const navigation = [
 ] as const;
 
 export const services: readonly Service[] = [
+  {
+    id: "digital-menu",
+    title: "منوی دیجیتال کافه و رستوران",
+    icon: "shopping-bag",
+    category: "راهکار کسب‌وکارهای کوچک",
+    sourceNote:
+      "خدمت و قیمت شروع بر اساس دستور تیم فروش، ۲ نوامبر ۲۰۲۶؛ امکانات بسته پس از نیازسنجی تأیید می‌شوند.",
+    description:
+      "منوی آنلاین با دسترسی از طریق کد کیوآر؛ دامنه امکانات متناسب با نیاز کافه یا رستوران شما.",
+    details:
+      "نوع نمایش منو، مدیریت آیتم‌ها و قیمت‌ها و امکانات افزوده در مرحله نیازسنجی مشخص می‌شوند. قیمت اعلام‌شده فقط نقطه شروع سرویس پایه است و شامل وعده تمام امکانات نیست.",
+    features: [
+      "بررسی ساختار و دسته‌بندی منو",
+      "تعیین شیوه نمایش و مدیریت آیتم‌ها",
+      "توافق بر امکانات، هزینه و شرایط راه‌اندازی",
+    ],
+  },
   {
     id: "website",
     title: "توسعه نرم‌افزار و وب‌سایت اختصاصی",
@@ -310,7 +334,7 @@ export const legalContent = {
     paragraphs: [
       "این نسخه از وب‌سایت از ابزار تحلیل رفتار، کوکی تبلیغاتی یا سرویس رهگیری شخص ثالث استفاده نمی‌کند.",
       "اطلاعات فرم پس از انتخاب دکمه ارسال، از طریق ایمیل شرکت برای بررسی درخواست به تیم بارمانا فرستاده می‌شود. اطلاعات فرم در حافظه دائمی مرورگر ذخیره نمی‌شود؛ لطفاً رمز عبور، اطلاعات پرداخت یا اسناد محرمانه در فرم وارد نکنید.",
-      "پیش از فعال‌شدن ثبت درخواست، این متن با شیوه واقعی دریافت، نگهداری و حذف اطلاعات به‌روز خواهد شد.",
+      "در صورت ارسال خلاصه محاسبه‌گر، انتخاب‌های پروژه نیز همراه درخواست ایمیل می‌شوند. درخواست‌ها از مسیر ایمیل برای پیگیری همکاری در اختیار تیم بارمانا قرار می‌گیرند؛ برای پرسش درباره اطلاعات ارسالی از راه‌های تماس رسمی استفاده کنید.",
     ],
   },
   terms: {

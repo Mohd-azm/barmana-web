@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test:unit": "tsx --test tests/unit/*.test.ts",
+    "check:project-links": "tsx scripts/check-project-websites.ts",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "package:runtime": "node scripts/package-runtime.mjs",

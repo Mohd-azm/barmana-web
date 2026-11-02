@@ -24,7 +24,9 @@ export function OptimizedImage({
   src,
   ...props
 }: OptimizedImageProps) {
-  const responsiveProject = src.startsWith("/images/projects/");
+  const responsiveProject =
+    src.startsWith("/images/projects/") ||
+    src.startsWith("/images/project-captures/");
   const projectStem = responsiveProject ? src.slice(0, -5) : "";
   return (
     <img

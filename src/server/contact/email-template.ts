@@ -4,12 +4,14 @@ import {
   type ContactKind,
   type ContactValues,
 } from "../../lib/contact";
+import { estimateSummaryRows, type PricingEstimate } from "../../lib/pricing";
 
 export interface ContactEmail {
   values: ContactValues;
   kind: ContactKind;
   sourcePath: string;
   requestId: string;
+  estimate?: PricingEstimate;
 }
 export function escapeEmailHtml(value: string): string {
   return value.replace(
@@ -40,6 +42,12 @@ export function renderContactEmail(input: ContactEmail): {
     ["متن درخواست", values.message],
     ["صفحه مبدأ", sourcePath],
     ["شناسه درخواست", requestId],
+    ...(input.estimate
+      ? estimateSummaryRows(input.estimate).map(([label, value]) => [
+          `برآورد · ${label}`,
+          value,
+        ])
+      : []),
   ];
   // Email clients need inline CSS; these values mirror Barmana's central brand tokens.
   const theme = {
@@ -53,7 +61,7 @@ export function renderContactEmail(input: ContactEmail): {
   };
   const tableRows = rows
     .map(([label, value], index) => {
-      const direction = [2, 3, 6, 7].includes(index) ? "ltr" : "rtl";
+      const direction = [2, 3, 6, 7].includes(index) || label.endsWith("نسخه تعرفه") ? "ltr" : "rtl";
       return `<tr><th scope="row" style="width:32%;padding:16px;text-align:right;vertical-align:top;border-bottom:1px solid ${theme.border};background:${theme.background};font-weight:600">${escapeEmailHtml(label)}</th><td dir="${direction}" style="padding:16px;text-align:right;vertical-align:top;border-bottom:1px solid ${theme.border};word-break:break-word;overflow-wrap:anywhere">${escapeEmailHtml(value).replace(/\r?\n/g, "<br>")}</td></tr>`;
     })
     .join("");

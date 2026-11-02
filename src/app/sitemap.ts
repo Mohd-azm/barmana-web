@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/blog",
     "/contact",
+    "/pricing-calculator",
     ...services.map((s) => `/services/${s.id}`),
     ...approvedProjects.map((p) => `/portfolio/${encodeURIComponent(p.id)}`),
     ...approvedArticles.map((a) => `/blog/${encodeURIComponent(a.slug)}`),

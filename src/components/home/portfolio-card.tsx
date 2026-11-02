@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { PortfolioProject } from "@/content/site";
 import { SiteLink as Link } from "@/components/ui/site-link";
 import { projectContributionLabel, projectStatusLabel } from "@/lib/portfolio";
+import { ProjectWebsiteLink } from "@/components/catalog/project-website-link";
 
 export function PortfolioCard({
   project,
@@ -22,6 +23,7 @@ export function PortfolioCard({
               alt={project.imageAlt}
               width={820}
               height={530}
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 300px"
             />
             <span>{project.category}</span>
             {project.coverKind === "illustration" && (
@@ -43,6 +45,7 @@ export function PortfolioCard({
             </span>
           </div>
         </Link>
+        <ProjectWebsiteLink project={project} />
       </article>
     );
   return (

@@ -3,11 +3,17 @@ import localFont from "next/font/local";
 import { SiteInteractions } from "@/components/providers/site-interactions";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { brandAssets, companyProfile } from "@/content/company-profile";
-import { pageMetadata } from "@/lib/metadata";
+import {
+  brandAssets,
+  companyProfile,
+  companyContact,
+} from "@/content/company-profile";
+import { pageMetadata, configuredSiteUrl } from "@/lib/metadata";
+import { StructuredData } from "@/components/seo/structured-data";
 import "./globals.css";
 import "../styles/pages.css";
 import "../styles/resume-integration.css";
+import "../styles/sales.css";
 
 const vazirmatn = localFont({
   src: "../../public/fonts/vazirmatn-arabic-wght-normal.woff2",
@@ -54,6 +60,18 @@ export default function RootLayout({
       className={`${vazirmatn.variable} ${vazirmatnLatin.variable}`}
     >
       <body id="top">
+        <StructuredData
+          value={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: companyProfile.name,
+            legalName: companyProfile.legalName,
+            url: configuredSiteUrl()!.href,
+            logo: new URL(brandAssets.mark2x, configuredSiteUrl()).href,
+            telephone: companyContact.phone,
+            email: companyContact.email,
+          }}
+        />
         <a className="skip-link" href="#main-content">
           رفتن به محتوای اصلی
         </a>

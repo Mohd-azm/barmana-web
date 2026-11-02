@@ -13,7 +13,10 @@ import dynamic from "next/dynamic";
 import { Dialog } from "@/components/ui/dialog";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { SiteLink } from "@/components/ui/site-link";
 import { legalContent, services, type PortfolioProject } from "@/content/site";
+import { companyContact } from "@/content/company-profile";
+import type { PricingSelection } from "@/lib/pricing";
 
 type InformationKind = keyof typeof legalContent;
 const ContactModal = dynamic(
@@ -24,13 +27,22 @@ const ContactModal = dynamic(
   { ssr: false },
 );
 type ModalState =
-  | { type: "contact"; mode: ContactMode; serviceId?: string }
+  | {
+      type: "contact";
+      mode: ContactMode;
+      serviceId?: string;
+      estimate?: PricingSelection;
+    }
   | { type: "service"; id: string }
   | { type: "information"; kind: InformationKind }
   | { type: "portfolio"; project: PortfolioProject }
   | null;
 interface SiteActions {
-  openContact: (mode: ContactMode, serviceId?: string) => void;
+  openContact: (
+    mode: ContactMode,
+    serviceId?: string,
+    estimate?: PricingSelection,
+  ) => void;
   openService: (id: string) => void;
   openInformation: (kind: InformationKind) => void;
   openPortfolio: (project: PortfolioProject) => void;
@@ -49,8 +61,8 @@ export function SiteInteractions({ children }: { children: ReactNode }) {
   const [modal, setModal] = useState<ModalState>(null);
   const actions = useMemo<SiteActions>(
     () => ({
-      openContact: (mode, serviceId) =>
-        setModal({ type: "contact", mode, serviceId }),
+      openContact: (mode, serviceId, estimate) =>
+        setModal({ type: "contact", mode, serviceId, estimate }),
       openService: (id) => setModal({ type: "service", id }),
       openInformation: (kind) => setModal({ type: "information", kind }),
       openPortfolio: (project) => setModal({ type: "portfolio", project }),
@@ -70,6 +82,7 @@ export function SiteInteractions({ children }: { children: ReactNode }) {
           key={`contact-${modal.mode}-${modal.serviceId ?? ""}`}
           mode={modal.mode}
           serviceId={modal.serviceId}
+          estimate={modal.estimate}
           onClose={() => setModal(null)}
         />
       )}
@@ -85,13 +98,13 @@ export function SiteInteractions({ children }: { children: ReactNode }) {
             ))}
           </div>
           {modal.kind === "blog" && (
-            <a
+            <SiteLink
               className="button button--outline"
-              href="#services"
+              href="/services"
               onClick={() => setModal(null)}
             >
               آشنایی با خدمات
-            </a>
+            </SiteLink>
           )}
         </Dialog>
       )}
@@ -142,6 +155,10 @@ export function ContactButton({
   withIcon = false,
   onBeforeOpen,
   serviceId,
+  variant = "primary",
+  className = "",
+  disabled = false,
+  loading = false,
   ...props
 }: Omit<ButtonProps, "onClick" | "children"> & {
   mode?: ContactMode;
@@ -151,9 +168,32 @@ export function ContactButton({
   serviceId?: string;
 }) {
   const { openContact } = useSiteActions();
+  if (mode === "consultation") {
+    const unavailable = disabled || loading;
+    return (
+      <a
+        href={unavailable ? undefined : companyContact.phoneHref}
+        className={`button button--${variant} ${className}`}
+        aria-disabled={unavailable || undefined}
+        aria-label={props["aria-label"]}
+        title={props.title}
+        onClick={(event) => {
+          if (unavailable) event.preventDefault();
+          else onBeforeOpen?.();
+        }}
+      >
+        {withIcon && <Headphones size={18} aria-hidden="true" />}
+        {children ?? "مشاوره رایگان"}
+      </a>
+    );
+  }
   return (
     <Button
       {...props}
+      variant={variant}
+      className={className}
+      disabled={disabled}
+      loading={loading}
       onClick={() => {
         onBeforeOpen?.();
         openContact(mode, serviceId);

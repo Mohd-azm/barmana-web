@@ -1,0 +1,10 @@
+{
+  "verifiedOn": "2026-11-02",
+  "authorization": "Company owner supplied the project names and domains and confirmed both projects completed in this conversation.",
+  "verification": "HTTPS certificate validation, HTTP 200, public page title and actual browser capture; no TLS checks disabled.",
+  "projects": [
+    {"id":"kth","suppliedUrl":"https://www.kthpart.ir/","canonicalUrl":"https://kthpart.ir/","httpStatus":200,"pageTitle":"kthpart","originalCapture":"assets/sources/projects/kth.png","captureDimensions":{"width":1440,"height":932},"publishedImage":"/images/project-captures/kth.webp","kind":"actual-website-screenshot"},
+    {"id":"lalezar","suppliedUrl":"https://lalezar-parse.ir/","canonicalUrl":"https://lalezar-parse.ir/","httpStatus":200,"pageTitle":"لاله زار پارسه | فروشگاه تخصصی تجهیزات روشنایی","originalCapture":"assets/sources/projects/lalezar.png","captureDimensions":{"width":1440,"height":932},"publishedImage":"/images/project-captures/lalezar.webp","kind":"actual-website-screenshot"}
+  ],
+  "limits": ["Technology stack, contractual implementation scope, customer problem, dates and commercial outcomes were not supplied; no claims about them were added.","Availability is evidence of the check date, not an uptime guarantee."]
+}

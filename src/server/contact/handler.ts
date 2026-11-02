@@ -9,6 +9,7 @@ import {
 } from "../../lib/contact";
 import type { ContactEmail } from "./email-template";
 import { SubmissionGate } from "./submission-gate";
+import { estimateProject, parsePricingSelection } from "../../lib/pricing";
 
 const MAX_BODY_BYTES = 12_288;
 const UUID =
@@ -161,6 +162,8 @@ export function createContactHandler(dependencies: {
       "sourcePath",
       "website",
       "requestId",
+      "estimate",
+      "estimateConsent",
     ]);
     if (
       Object.keys(data).some((key) => !keys.has(key)) ||
@@ -192,6 +195,20 @@ export function createContactHandler(dependencies: {
           "اطلاعات فرم معتبر نیست؛ صفحه را تازه کرده و دوباره تلاش کنید.",
       });
     const kind = data.kind as ContactKind;
+    const selection =
+      data.estimate === undefined
+        ? undefined
+        : parsePricingSelection(data.estimate);
+    if (
+      (data.estimate !== undefined &&
+        (!selection || data.estimateConsent !== true)) ||
+      (data.estimate === undefined && data.estimateConsent !== undefined)
+    )
+      return response(422, {
+        code: "estimate",
+        message: "خلاصه برآورد معتبر نیست یا اجازه ارسال آن تأیید نشده است.",
+      });
+    const estimate = selection ? estimateProject(selection) : undefined;
     const values: ContactValues = {
       name: (data.name as string).trim(),
       phone: normalizeDigits(data.phone as string).replace(/[\s()-]/g, ""),
@@ -218,7 +235,14 @@ export function createContactHandler(dependencies: {
       });
     const requestId = data.requestId as string;
     const fingerprint = createHash("sha256")
-      .update(JSON.stringify({ kind, values, sourcePath: data.sourcePath }))
+      .update(
+        JSON.stringify({
+          kind,
+          values,
+          sourcePath: data.sourcePath,
+          estimate: selection,
+        }),
+      )
       .digest("hex");
     const previous = gate.lookup(requestId, now());
     if (previous) {
@@ -252,6 +276,7 @@ export function createContactHandler(dependencies: {
         values,
         sourcePath: data.sourcePath as string,
         requestId,
+        ...(estimate ? { estimate } : {}),
       });
       gate.finish(requestId, true);
       return response(202, { requestId, status: "accepted" });

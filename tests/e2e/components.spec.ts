@@ -4,7 +4,10 @@ let bundle: string;
 test.beforeAll(async () => {
   bundle = await readFile(".cache/test-harness/components.js", "utf8");
 });
-async function mount(page: Page, kind: "portfolio" | "blog" | "team") {
+async function mount(
+  page: Page,
+  kind: "portfolio" | "blog" | "team" | "article",
+) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/services");
@@ -14,7 +17,7 @@ async function mount(page: Page, kind: "portfolio" | "blog" | "team") {
       links.map((link) => (link as HTMLLinkElement).href),
     );
   await page.setContent(
-    `<html lang="fa" dir="rtl"><head>${styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("")}</head><body><main id="qa-root"></main></body></html>`,
+    `<html lang="fa" dir="rtl"><head>${styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("")}</head><body><${kind === "article" ? "div" : "main"} id="qa-root"></${kind === "article" ? "div" : "main"}></body></html>`,
   );
   await page.evaluate((value) => {
     window.__BARMANA_TEST_KIND__ = value;
@@ -85,4 +88,58 @@ test("team carousel changes groups with controls and RTL keyboard arrows", async
   await expect(page.locator(".team-card")).toHaveCount(4);
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".team-card")).toHaveCount(1);
+});
+
+test("article template renders a real reading layout, optional attribution, valid schema, contents and share feedback using an isolated fixture", async ({
+  page,
+}) => {
+  await mount(page, "article");
+  await expect(page.locator("h1")).toHaveCount(1);
+  const contents = page.getByRole("navigation", { name: "فهرست مطالب" });
+  await expect(contents.getByRole("link")).toHaveCount(3);
+  await contents
+    .getByRole("link", { name: "بررسی نیازها", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#article-section-3$/);
+  await expect(page.locator("h3#article-section-3")).toBeVisible();
+  await expect(page.locator(".detail-hero")).toContainText("به‌روزرسانی");
+  await expect(page.locator(".detail-hero")).not.toContainText(
+    "نویسنده آزمایشی",
+  );
+  const structured = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ??
+      "{}",
+  );
+  expect(structured["@type"]).toBe("BlogPosting");
+  expect(structured.author).toBeUndefined();
+  expect(structured.dateModified).toBe("2025-02-01");
+  await expect(
+    page.getByRole("link", {
+      name: "توسعه نرم‌افزار و وب‌سایت اختصاصی",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "/services/website");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: undefined,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (value: string) => {
+          (window as Window & { __copied?: string }).__copied = value;
+        },
+      },
+    });
+  });
+  await page
+    .getByRole("button", { name: "اشتراک‌گذاری مقاله", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("پیوند مقاله کپی شد");
+  expect(
+    await page.evaluate(
+      () => (window as Window & { __copied?: string }).__copied,
+    ),
+  ).toContain("#article-section-3");
 });

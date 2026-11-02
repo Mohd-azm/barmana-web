@@ -7,6 +7,11 @@ import { services } from "@/content/site";
 import { contactTopics } from "@/content/pages";
 import { CompanyContactLinks } from "./contact-info";
 import {
+  estimateProject,
+  estimateSummaryRows,
+  type PricingSelection,
+} from "@/lib/pricing";
+import {
   validateContact,
   type ContactErrors,
   type ContactValues,
@@ -18,11 +23,13 @@ export function ContactForm({
   initialTopic,
   showTopics = false,
   kind = "contact",
+  estimate,
 }: {
   serviceId?: string;
   initialTopic?: string;
   showTopics?: boolean;
   kind?: ContactKind;
+  estimate?: PricingSelection;
 }) {
   const id = useId();
   const hydrated = useHydrated();
@@ -41,6 +48,7 @@ export function ContactForm({
   const [deliveryError, setDeliveryError] = useState("");
   const [receipt, setReceipt] = useState("");
   const [website, setWebsite] = useState("");
+  const [shareEstimate, setShareEstimate] = useState(false);
   const requestId = useRef<string | undefined>(undefined);
   const submitting = useRef(false);
   const controller = useRef<AbortController | null>(null);
@@ -91,6 +99,9 @@ export function ContactForm({
           sourcePath: location.pathname,
           website,
           requestId: requestId.current,
+          ...(estimate && shareEstimate
+            ? { estimate, estimateConsent: true }
+            : {}),
         }),
       });
       const payload = await response.json();
@@ -158,6 +169,36 @@ export function ContactForm({
           aria-busy={delivery === "sending"}
         >
           <legend className="sr-only">ارسال درخواست همکاری</legend>
+          {estimate && (
+            <section
+              className="estimate-consent"
+              aria-label="خلاصه انتخاب‌های پروژه"
+            >
+              <h3>خلاصه انتخاب‌های شما</h3>
+              <dl>
+                {estimateSummaryRows(estimateProject(estimate))
+                  .slice(0, 5)
+                  .map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={shareEstimate}
+                  onChange={(event) => {
+                    setShareEstimate(event.target.checked);
+                    requestId.current = undefined;
+                  }}
+                />
+                مایلم این خلاصه همراه درخواست برای تیم بارمانا ایمیل شود.
+              </label>
+              <p>ارسال این خلاصه به معنی پذیرش قیمت یا انعقاد قرارداد نیست.</p>
+            </section>
+          )}
           <div hidden aria-hidden="true">
             <label htmlFor={`${id}-website`}>
               وب‌سایت

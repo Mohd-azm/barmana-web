@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
+import { companyContact } from "../../src/content/company-profile";
 
 async function ready(page: Page) {
   await page.goto("/");
@@ -194,19 +195,16 @@ test("project and consultation calls to action work in hero, banner and footer",
       page.getByRole("dialog").getByRole("heading", { level: 2 }),
     ).toHaveText("از ایده شما شروع کنیم");
     await page.keyboard.press("Escape");
-    await page
-      .locator(selector)
-      .getByRole("button", { name: "مشاوره رایگان", exact: true })
-      .click();
     await expect(
-      page.getByRole("dialog").getByRole("heading", { level: 2 }),
-    ).toHaveText("یک گفت‌وگو، یک مسیر روشن‌تر");
-    await page.keyboard.press("Escape");
+      page
+        .locator(selector)
+        .getByRole("link", { name: "مشاوره رایگان", exact: true }),
+    ).toHaveAttribute("href", companyContact.phoneHref);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   }
-  await page
-    .getByRole("button", { name: "فرم درخواست مشاوره", exact: true })
-    .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "تماس برای مشاوره رایگان", exact: true }),
+  ).toHaveAttribute("href", companyContact.phoneHref);
 });
 
 test("form validates Persian fields and sends exactly one accepted email request without browser persistence", async ({
@@ -341,9 +339,7 @@ test("mobile menu opens, navigates, opens forms, closes with Escape and on resiz
   await expect(menu).toBeHidden();
   await expect(page).toHaveURL(/\/services$/);
   await toggle.click();
-  await menu
-    .getByRole("button", { name: "مشاوره رایگان", exact: true })
-    .click();
+  await menu.getByRole("button", { name: "شروع همکاری", exact: true }).click();
   await expect(menu).toBeHidden();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");

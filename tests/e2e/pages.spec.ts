@@ -197,14 +197,14 @@ for (const target of pages) {
     });
   }
 }
-test("services: all nine resume service pages preserve selected service in consultation", async ({
+test("services: all approved service pages preserve selected service in project requests", async ({
   page,
 }) => {
   await visit(page, "services");
-  await expect(page.locator(".service-card--expanded")).toHaveCount(9);
+  await expect(page.locator(".service-card--expanded")).toHaveCount(10);
   await page
     .locator(".service-card")
-    .first()
+    .filter({ hasText: "توسعه نرم‌افزار و وب‌سایت اختصاصی" })
     .getByRole("link", { name: /اطلاعات بیشتر/ })
     .click();
   await expect(page).toHaveURL(/\/services\/website$/);
@@ -214,7 +214,7 @@ test("services: all nine resume service pages preserve selected service in consu
   await expect(
     page.locator('.desktop-navigation a[aria-current="page"]'),
   ).toHaveText("خدمات");
-  await page.getByRole("button", { name: "درخواست مشاوره این خدمت" }).click();
+  await page.getByRole("button", { name: "درخواست بررسی این خدمت" }).click();
   await expect(page.getByRole("dialog").getByLabel("زمینه همکاری")).toHaveValue(
     "website",
   );

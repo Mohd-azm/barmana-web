@@ -89,10 +89,10 @@ test("resume: actual portfolio counts, origin filters, Persian search and pagina
   const group = page.getByRole("group", { name: "فیلتر دسته‌بندی" });
   await expect(
     group.getByRole("button", { name: /^همه پروژه‌ها و سوابق/ }),
-  ).toContainText("۳۲");
+  ).toContainText("۳۴");
   await expect(
     group.getByRole("button", { name: /^پروژه‌های بارمانا/ }),
-  ).toContainText("۱۱");
+  ).toContainText("۱۳");
   await expect(
     group.getByRole("button", { name: /^سوابق اعضای تیم/ }),
   ).toContainText("۲۱");
@@ -101,9 +101,9 @@ test("resume: actual portfolio counts, origin filters, Persian search and pagina
   await expect(page).toHaveURL(/page=2/);
   await group.getByRole("button", { name: /^پروژه‌های بارمانا/ }).click();
   await expect(page).not.toHaveURL(/page=/);
-  await expect(page.getByRole("status")).toContainText("۱۱ پروژه و سابقه");
+  await expect(page.getByRole("status")).toContainText("۱۳ پروژه و سابقه");
   await page.getByRole("button", { name: "صفحه بعد", exact: true }).click();
-  await expect(page.locator(".project-listing-card")).toHaveCount(3);
+  await expect(page.locator(".project-listing-card")).toHaveCount(5);
   await expect(
     page.getByRole("button", { name: "صفحه بعد", exact: true }),
   ).toBeDisabled();
@@ -136,10 +136,17 @@ test("resume: every approved project and every service has a substantive accessi
     expect(response.status(), project.id).toBe(200);
     const source = await response.text();
     expect(source).toContain(project.title);
-    expect(source).toContain("منبع: رزومه رسمی گروه بارمانا");
+    expect(source).toContain(
+      project.sourceNote ?? "منبع: رزومه رسمی گروه بارمانا",
+    );
     if (project.contribution === "team")
       expect(source).toContain("قرارداد مستقیم بارمانا");
-    expect(source).not.toContain("مشاهده وب‌سایت پروژه");
+    const ownActions =
+      source.match(/<div class="article-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    if (project.publicUrl && project.websiteVerification?.available) {
+      expect(ownActions).toContain(`href="${project.publicUrl}"`);
+      expect(ownActions).toContain('rel="noopener noreferrer"');
+    } else expect(ownActions).not.toContain('target="_blank"');
   }
   for (const service of services) {
     const response = await page.request.get(`/services/${service.id}`);
@@ -213,7 +220,7 @@ test("resume: official favicon, manifest and share image load; old service URLs 
   );
   await page
     .locator("header")
-    .getByRole("button", { name: "مشاوره رایگان", exact: true })
+    .getByRole("button", { name: "شروع همکاری", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await expect(

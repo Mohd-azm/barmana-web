@@ -5,6 +5,7 @@ import { FilterTabs, SearchField } from "@/components/ui/catalog-controls";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { BlogCard } from "./blog-card";
+import { isArticlePublished, validViewCount } from "@/lib/articles";
 import { matchesSearch, paginate, persianNumber } from "@/lib/catalog";
 import {
   useCatalogState,
@@ -18,10 +19,10 @@ export function BlogCatalog({
   articles: readonly BlogPost[];
   initial: CatalogState;
 }) {
-  const approved = articles.filter((article) => article.publicationApproved);
+  const approved = articles.filter((article) => isArticlePublished(article));
   const allowPopular =
     approved.length > 0 &&
-    approved.every((article) => typeof article.verifiedViews === "number");
+    approved.every((article) => validViewCount(article.verifiedViews));
   const [state, update] = useCatalogState(initial, categoryIds, allowPopular);
   const counts = Object.fromEntries(
     articleCategories.map((c) => [
@@ -57,29 +58,37 @@ export function BlogCatalog({
   return (
     <div className="blog-layout container">
       <section className="blog-results" aria-label="فهرست مقالات">
+        {!filtered && approved.some((article) => article.featured) && (
+          <div className="blog-featured">
+            <span className="eyebrow">یادداشت منتخب</span>
+            <BlogCard article={approved.find((article) => article.featured)!} />
+          </div>
+        )}
         <div className="blog-toolbar">
-          <div
-            className="sort-controls"
-            role="group"
-            aria-label="مرتب‌سازی مقالات"
-          >
-            <button
-              type="button"
-              aria-pressed={state.sort === "newest"}
-              onClick={() => update({ sort: "newest" })}
+          {approved.length > 0 && (
+            <div
+              className="sort-controls"
+              role="group"
+              aria-label="مرتب‌سازی مقالات"
             >
-              جدیدترین
-            </button>
-            {allowPopular && (
               <button
                 type="button"
-                aria-pressed={state.sort === "popular"}
-                onClick={() => update({ sort: "popular" })}
+                aria-pressed={state.sort === "newest"}
+                onClick={() => update({ sort: "newest" })}
               >
-                پربازدیدترین
+                جدیدترین
               </button>
-            )}
-          </div>
+              {allowPopular && (
+                <button
+                  type="button"
+                  aria-pressed={state.sort === "popular"}
+                  onClick={() => update({ sort: "popular" })}
+                >
+                  پربازدیدترین
+                </button>
+              )}
+            </div>
+          )}
           <p className="result-count" role="status">
             {persianNumber(pagination.total)} مقاله
             {filtered ? " در این جست‌وجو" : " منتشرشده"}
@@ -95,7 +104,11 @@ export function BlogCatalog({
           <EmptyState
             headingLevel={2}
             icon="file"
-            title={filtered ? "مقاله‌ای پیدا نشد" : "جای دانش و تجربه، اینجاست"}
+            title={
+              filtered
+                ? "مقاله‌ای پیدا نشد"
+                : "دانش کاربردی، با انتشار مسئولانه"
+            }
             description={
               filtered
                 ? "جست‌وجو یا دسته‌بندی را تغییر دهید تا نتایج دیگری ببینید."
@@ -116,6 +129,42 @@ export function BlogCatalog({
               </Link>
             )}
           </EmptyState>
+        )}
+        {approved.length === 0 && !filtered && (
+          <section
+            className="blog-reading-paths"
+            aria-labelledby="blog-reading-paths-title"
+          >
+            <h2 id="blog-reading-paths-title">
+              برای تصمیم امروزتان، از اینجا شروع کنید
+            </h2>
+            <p>این مسیرها معرفی خدمات‌اند؛ مقاله منتشرشده محسوب نمی‌شوند.</p>
+            <div>
+              {[
+                {
+                  href: "/services/website",
+                  title: "برای کسب‌وکارتان وب‌سایت می‌خواهید؟",
+                  text: "با دامنه خدمات توسعه وب و نرم‌افزار اختصاصی آشنا شوید.",
+                },
+                {
+                  href: "/services/ai",
+                  title: "هوش مصنوعی در کجای کار شما مفید است؟",
+                  text: "زمینه‌های همکاری در دستیارهای تخصصی و پردازش اسناد را ببینید.",
+                },
+                {
+                  href: "/pricing-calculator",
+                  title: "پیش از استعلام، نیازها را روشن کنید",
+                  text: "نوع پروژه و امکانات را در محاسبه‌گر مشخص کنید.",
+                },
+              ].map((path) => (
+                <Link key={path.href} href={path.href}>
+                  <h3>{path.title}</h3>
+                  <p>{path.text}</p>
+                  <span className="text-link">مشاهده مسیر</span>
+                </Link>
+              ))}
+            </div>
+          </section>
         )}
         <Pagination
           page={pagination.page}
@@ -146,24 +195,36 @@ export function BlogCatalog({
             counts={counts}
           />
         </div>
-        <div className="sidebar-panel">
-          <h2>مقالات پربازدید</h2>
-          {popular.length ? (
-            popular.map((a) => (
-              <Link
-                className="popular-article"
-                key={a.slug}
-                href={`/blog/${a.slug}`}
-              >
-                {a.title}
-              </Link>
-            ))
-          ) : (
-            <p>
-              پس از انتشار مقالات و ثبت آمار معتبر بازدید، این بخش به‌روز
-              می‌شود.
-            </p>
-          )}
+        {popular.length > 0 && (
+          <div className="sidebar-panel">
+            <h2>مقالات پربازدید</h2>
+            {popular.length ? (
+              popular.map((a) => (
+                <Link
+                  className="popular-article"
+                  key={a.slug}
+                  href={`/blog/${a.slug}`}
+                >
+                  {a.title}
+                </Link>
+              ))
+            ) : (
+              <p>
+                پس از انتشار مقالات و ثبت آمار معتبر بازدید، این بخش به‌روز
+                می‌شود.
+              </p>
+            )}
+          </div>
+        )}
+        <div className="sidebar-panel blog-help">
+          <h2>برای پروژه‌تان تصمیم می‌گیرید؟</h2>
+          <p>
+            نیازهای پروژه را مشخص کنید و برای پیشنهاد دقیق‌تر با بارمانا در
+            ارتباط باشید.
+          </p>
+          <Link className="text-link" href="/pricing-calculator">
+            برآورد هزینه پروژه
+          </Link>
         </div>
       </aside>
     </div>
