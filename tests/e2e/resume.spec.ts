@@ -29,7 +29,7 @@ for (const route of routes) {
       }
       const footer = page.locator(".site-footer");
       await expect(
-        footer.locator(`a[href="${companyContact.phoneHref}"]`),
+        footer.locator(`address a[href="${companyContact.phoneHref}"]`),
       ).toContainText(companyContact.phone);
       await expect(
         footer.locator(`a[href="${companyContact.mobileHref}"]`),

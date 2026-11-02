@@ -1,8 +1,8 @@
 import { Calculator, QrCode } from "lucide-react";
 import { SiteLink } from "@/components/ui/site-link";
-import { pricingTariffs } from "@/content/pricing";
-import { formatToman } from "@/lib/pricing";
+import { formatToman, startingPriceFor } from "@/lib/pricing";
 export function SalesEntryPoints() {
+  const starting = startingPriceFor("digital-menu");
   return (
     <section
       className="sales-entry-points container page-section"
@@ -30,9 +30,10 @@ export function SalesEntryPoints() {
         <div>
           <h2>منوی دیجیتال برای کافه و رستوران</h2>
           <p>
-            شروع سرویس پایه از{" "}
-            {formatToman(pricingTariffs.startingFrom["digital-menu"]!)}؛ امکانات
-            نهایی پس از نیازسنجی.
+            {starting === null
+              ? "هزینه سرویس پایه نیازمند استعلام است"
+              : `شروع سرویس پایه از ${formatToman(starting)}`}
+            ؛ امکانات نهایی پس از نیازسنجی.
           </p>
           <SiteLink className="text-link" href="/services/digital-menu">
             آشنایی با منوی دیجیتال

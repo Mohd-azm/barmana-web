@@ -8,14 +8,15 @@ import { Accordion } from "@/components/ui/accordion";
 import { ProcessStep } from "@/components/home/process-step";
 import { StructuredData } from "@/components/seo/structured-data";
 import { processSteps } from "@/content/site";
-import { pricingTariffs } from "@/content/pricing";
 import { companyProfile } from "@/content/company-profile";
-import { formatToman } from "@/lib/pricing";
+import { formatToman, startingPriceFor } from "@/lib/pricing";
 import { pageMetadata, configuredSiteUrl } from "@/lib/metadata";
-const starting = pricingTariffs.startingFrom["digital-menu"]!;
+const starting = startingPriceFor("digital-menu");
+const startingLabel =
+  starting === null ? "نیازمند استعلام" : formatToman(starting);
 export const metadata = pageMetadata(
   "طراحی منوی دیجیتال کافه و رستوران",
-  `منوی آنلاین با دسترسی از طریق کد کیوآر؛ شروع سرویس پایه از ${formatToman(starting)} و امکانات نهایی پس از نیازسنجی.`,
+  `منوی آنلاین با دسترسی از طریق کد کیوآر؛ ${starting === null ? "هزینه سرویس پایه نیازمند استعلام است" : `شروع سرویس پایه از ${startingLabel}`} و امکانات نهایی پس از نیازسنجی.`,
   "/services/digital-menu",
 );
 const baseFeatures = [
@@ -37,7 +38,7 @@ const addons = [
 const questions = [
   {
     question: "قیمت شروع شامل چه امکاناتی است؟",
-    answer: `قیمت شروع سرویس پایه ${formatToman(starting)} است. ترکیب امکانات، تعداد آیتم‌ها، شیوه مدیریت و هزینه نهایی پس از نیازسنجی تأیید می‌شود؛ همه امکانات این صفحه در قیمت شروع وعده داده نمی‌شوند.`,
+    answer: `قیمت شروع سرویس پایه ${startingLabel} است. ترکیب امکانات، تعداد آیتم‌ها، شیوه مدیریت و هزینه نهایی پس از نیازسنجی تأیید می‌شود؛ همه امکانات این صفحه در قیمت شروع وعده داده نمی‌شوند.`,
   },
   {
     question: "آیا امکان تغییر قیمت و موجودی وجود دارد؟",
@@ -83,16 +84,20 @@ export default function DigitalMenuPage() {
             legalName: companyProfile.legalName,
             url: base.href,
           },
-          offers: {
-            "@type": "Offer",
-            url: new URL("/pricing-calculator?project=digital-menu", base).href,
-            description: "قیمت شروع سرویس پایه؛ هزینه تمام امکانات نیست.",
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: starting * 10,
-              priceCurrency: "IRR",
-            },
-          },
+          offers:
+            starting === null
+              ? undefined
+              : {
+                  "@type": "Offer",
+                  url: new URL("/pricing-calculator?project=digital-menu", base)
+                    .href,
+                  description: "قیمت شروع سرویس پایه؛ هزینه تمام امکانات نیست.",
+                  priceSpecification: {
+                    "@type": "PriceSpecification",
+                    minPrice: starting * 10,
+                    priceCurrency: "IRR",
+                  },
+                },
         }}
       />
       <section className="digital-menu-hero">
@@ -112,8 +117,10 @@ export default function DigitalMenuPage() {
               با نیاز مجموعه‌تان انتخاب کنید.
             </p>
             <div className="menu-starting-price">
-              <span>شروع سرویس پایه از</span>
-              <strong>{formatToman(starting)}</strong>
+              <span>
+                {starting === null ? "هزینه سرویس پایه" : "شروع سرویس پایه از"}
+              </span>
+              <strong>{startingLabel}</strong>
               <small>
                 قیمت نهایی و امکانات بسته پس از نیازسنجی مشخص می‌شوند.
               </small>

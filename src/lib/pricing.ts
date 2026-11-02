@@ -226,6 +226,18 @@ export function estimateProject(
     tariffVersion: tariffs.version,
   };
 }
+export function startingPriceFor(
+  projectType: ProjectTypeId,
+  tariffs: TariffConfiguration = pricingTariffs,
+  asOf: Date = new Date(),
+): number | null {
+  return estimateProject(
+    { projectType, method: "advisory", complexity: "simple", features: [] },
+    tariffs,
+    asOf,
+  ).startingFrom;
+}
+
 export function estimateSummaryRows(
   estimate: PricingEstimate,
 ): [string, string][] {

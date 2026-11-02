@@ -12,6 +12,7 @@ import {
   parsePricingSelection,
   resolveFeatures,
   removeFeature,
+  startingPriceFor,
   type PricingSelection,
 } from "../../src/lib/pricing";
 import { createContactHandler } from "../../src/server/contact/handler";
@@ -48,6 +49,30 @@ function fixture(): TariffConfiguration {
     },
   };
 }
+test("pricing: public starting prices share the engine's validity rules", () => {
+  assert.equal(
+    startingPriceFor("digital-menu", pricingTariffs, now),
+    5_000_000,
+  );
+  assert.equal(startingPriceFor("corporate", pricingTariffs, now), null);
+  assert.equal(
+    startingPriceFor(
+      "digital-menu",
+      { ...pricingTariffs, validUntil: "2026-11-01" },
+      now,
+    ),
+    null,
+  );
+  assert.equal(
+    startingPriceFor(
+      "digital-menu",
+      { ...pricingTariffs, validFrom: "2026-11-03" },
+      now,
+    ),
+    null,
+  );
+});
+
 test("pricing: absent company tariffs never become invented prices; the menu amount is starting-only", () => {
   for (const project of projectTypes) {
     const result = estimateProject(

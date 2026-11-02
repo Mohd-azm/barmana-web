@@ -18,7 +18,7 @@ async function menuEstimate(page: Page) {
   await next(page);
   await page.getByRole("checkbox", { name: /اتصال به چت‌بات هوشمند/ }).check();
   await expect(
-    page.getByRole("checkbox", { name: /قابلیت‌های هوش مصنوعی/ }),
+    page.getByRole("checkbox", { name: /^قابلیت‌های هوش مصنوعی/ }),
   ).toBeChecked();
   await next(page);
   await page.getByRole("radio", { name: /متوسط/ }).check();
@@ -121,7 +121,9 @@ test("sales: calculator enforces relevant methods, expands dependencies and pres
 }) => {
   await page.goto("/pricing-calculator");
   await next(page);
-  await expect(page.getByRole("alert")).toContainText("نوع پروژه");
+  await expect(
+    page.locator(".calculator-card").getByRole("alert"),
+  ).toContainText("نوع پروژه");
   await page.getByRole("radio", { name: /اپلیکیشن موبایل/ }).check();
   await next(page);
   await expect(page.getByRole("radio", { name: /وردپرس/ })).toHaveCount(0);
@@ -129,11 +131,11 @@ test("sales: calculator enforces relevant methods, expands dependencies and pres
   await next(page);
   await page.getByRole("checkbox", { name: /درگاه پرداخت/ }).check();
   await expect(
-    page.getByRole("checkbox", { name: /فروشگاه اینترنتی یا ثبت سفارش/ }),
+    page.getByRole("checkbox", { name: /^فروشگاه اینترنتی یا ثبت سفارش/ }),
   ).toBeChecked();
   await page.getByRole("checkbox", { name: /نقش‌ها و سطح دسترسی/ }).check();
   await expect(
-    page.getByRole("checkbox", { name: /ثبت‌نام و ورود کاربران/ }),
+    page.getByRole("checkbox", { name: /^ثبت‌نام و ورود کاربران/ }),
   ).toBeChecked();
   await next(page);
   await page.getByRole("radio", { name: /پیشرفته/ }).check();
@@ -142,7 +144,7 @@ test("sales: calculator enforces relevant methods, expands dependencies and pres
     page.getByRole("checkbox", { name: /درگاه پرداخت/ }),
   ).toBeChecked();
   await page
-    .getByRole("checkbox", { name: /فروشگاه اینترنتی یا ثبت سفارش/ })
+    .getByRole("checkbox", { name: /^فروشگاه اینترنتی یا ثبت سفارش/ })
     .uncheck();
   await expect(
     page.getByRole("checkbox", { name: /درگاه پرداخت/ }),
@@ -197,7 +199,7 @@ test("sales: calculator summary is attached only with explicit consent and a sin
     .getByRole("button", { name: "ارسال درخواست", exact: true })
     .click();
   await expect(dialog.locator("fieldset")).toBeDisabled();
-  expect(requests).toHaveLength(1);
+  await expect.poll(() => requests.length).toBe(1);
   expect(requests[0].estimateConsent).toBe(true);
   expect(requests[0].estimate).toMatchObject({
     projectType: "digital-menu",
