@@ -1,0 +1,21 @@
+{
+  "run": "Complete final run",
+  "source": "sales-full-playwright.json",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "stats": {
+    "startTime": "2026-11-02T14:46:25.971Z",
+    "duration": 658608.5079999999,
+    "expected": 121,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "uniqueScenarios": 121,
+  "latestPassed": 121,
+  "latestFailed": [],
+  "historicalReports": [
+    "sales-playwright-initial.json",
+    "sales-playwright-second.json",
+    "sales-playwright-recheck.json"
+  ]
+}

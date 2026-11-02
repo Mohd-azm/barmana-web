@@ -1,0 +1,61 @@
+{
+  "testedAt": "2026-11-02T15:02:27.052Z",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "comparisonWidths": [
+    375,
+    768,
+    1440
+  ],
+  "allResponsiveWidths": [
+    320,
+    375,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "before": "docs/screenshots/sales/before",
+  "after": "docs/screenshots/sales/after",
+  "observations": [
+    {
+      "section": "Shared identity",
+      "result": "PASS",
+      "evidence": "Header, original logo, locally hosted Vazirmatn, navy/turquoise tokens and footer language preserved."
+    },
+    {
+      "section": "Home portfolio",
+      "result": "PASS",
+      "evidence": "Two real captures, one disclosed illustration, consistent cards, separate safe external anchors."
+    },
+    {
+      "section": "About",
+      "result": "PASS",
+      "evidence": "Legal name, sourced specialties, completed work and process added; unpopulated people/timeline sections gated by real data."
+    },
+    {
+      "section": "Blog",
+      "result": "PASS",
+      "evidence": "No invented articles; empty state and three true service/pricing links; responsive sidebar and newsletter preserved."
+    },
+    {
+      "section": "Calculator",
+      "result": "PASS",
+      "evidence": "Readable 375/1440 viewport inspections plus full-page eight-width responsive screenshots."
+    },
+    {
+      "section": "Digital menu",
+      "result": "PASS",
+      "evidence": "Starting-only amount, optional features separated, visibly illustrative interactive preview."
+    },
+    {
+      "section": "Verified website actions and keyboard focus",
+      "result": "PASS",
+      "evidence": "Both complete actions fit within their cards, pass hit-testing, provide a 44px target and are reached by Tab at all eight widths; outer card focus stays visible.",
+      "source": "docs/reports/sales-card-actions.json"
+    }
+  ],
+  "pixelMatchClaimed": false,
+  "notes": "Manual comparison is qualitative. Longer sourced content intentionally changes page height. Automated overflow checks complement, not replace, image inspection."
+}

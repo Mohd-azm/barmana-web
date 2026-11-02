@@ -1,0 +1,50 @@
+
+> barmana-web@1.0.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 944ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 32.6s
+  Running TypeScript ...
+  Finished TypeScript in 52s ...
+  Collecting page data using 18 workers ...
+  Generating static pages using 18 workers (0/59) ...
+  Generating static pages using 18 workers (14/59) 
+  Generating static pages using 18 workers (29/59) 
+  Generating static pages using 18 workers (44/59) 
+✓ Generating static pages using 18 workers (59/59) in 33.0s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ƒ /blog
+├ ● /blog/[slug]
+├ ƒ /contact
+├ ○ /manifest.webmanifest
+├ ƒ /portfolio
+├   /portfolio/[slug]
+│ ├ ● /portfolio/kth
+│ ├ ● /portfolio/lalezar
+│ ├ ● /portfolio/gomrok
+│ └ ● [+31 more paths]
+├ ƒ /pricing-calculator
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website
+│ ├ ● /services/backend
+│ ├ ● /services/portal
+│ └ ● [+9 more paths]
+├ ○ /services/digital-menu
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

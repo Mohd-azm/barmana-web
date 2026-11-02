@@ -1,0 +1,64 @@
+{
+  "testedAt": "2026-11-02T14:53:04.648Z",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "base": "http://127.0.0.1:3107",
+  "realSmtpEnabled": false,
+  "results": [
+    {
+      "id": "invalid-origin",
+      "status": 403,
+      "expected": 403,
+      "code": "origin",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "wrong-content-type",
+      "status": 415,
+      "expected": 415,
+      "code": "content_type",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "oversized-body",
+      "status": 413,
+      "expected": 413,
+      "code": "size",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "invalid-fields",
+      "status": 422,
+      "expected": 422,
+      "code": "fields",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "estimate-without-consent",
+      "status": 422,
+      "expected": 422,
+      "code": "estimate",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "client-price-injection",
+      "status": 422,
+      "expected": 422,
+      "code": "estimate",
+      "pass": true,
+      "noStore": true
+    },
+    {
+      "id": "mail-disabled",
+      "status": 503,
+      "expected": 503,
+      "code": "unavailable",
+      "pass": true,
+      "noStore": true
+    }
+  ]
+}

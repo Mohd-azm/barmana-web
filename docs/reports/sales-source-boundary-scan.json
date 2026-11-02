@@ -1,0 +1,9 @@
+{
+  "testedAt": "2026-11-02T15:18:51.957Z",
+  "filesScanned": 627,
+  "bytesScanned": 216892904,
+  "forbiddenPaths": [],
+  "credentialPatternFindings": [],
+  "pass": true,
+  "note": "Pattern scan plus manual affected-code review; not an exhaustive proof that every possible secret is absent."
+}

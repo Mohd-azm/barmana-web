@@ -1,0 +1,14 @@
+{
+  "application": "barmana-web",
+  "domain": "bog.co.ir",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "v24.18.0",
+  "commit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "linuxArtifact": false,
+  "note": "Local verification only. Rebuild on Linux; do not deploy this Windows runtime to Linux.",
+  "validatedAt": "2026-11-02T14:53:02.859Z",
+  "framework": "16.4.3",
+  "react": "19.3.1",
+  "sourceCheckpoint": "97d3ead305d120bf20b290f29b496476ae7b418c"
+}

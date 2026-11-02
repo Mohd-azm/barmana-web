@@ -1,0 +1,119 @@
+{
+  "testedAt": "2026-11-02T15:02:27.068Z",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "sourceCheckpoint": "97d3ead305d120bf20b290f29b496476ae7b418c",
+  "branch": "codex/sales-review-20261102",
+  "checks": [
+    {
+      "id": "typecheck",
+      "status": "PASS",
+      "command": "npm run typecheck",
+      "evidence": "sales-logs/typecheck.txt"
+    },
+    {
+      "id": "lint",
+      "status": "PASS",
+      "command": "npm run lint",
+      "evidence": "sales-logs/lint.txt"
+    },
+    {
+      "id": "unit",
+      "status": "PASS",
+      "command": "npm run test:unit",
+      "passed": 36,
+      "failed": 0,
+      "evidence": "sales-logs/unit.txt"
+    },
+    {
+      "id": "build",
+      "status": "PASS",
+      "command": "npm run build",
+      "platform": "Windows",
+      "evidence": "sales-logs/build.txt"
+    },
+    {
+      "id": "playwright",
+      "status": "PASS",
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3107 npx playwright test",
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "sales-full-playwright.json"
+    },
+    {
+      "id": "api-boundaries",
+      "status": "PASS",
+      "cases": 7,
+      "evidence": "sales-api-smoke.json"
+    },
+    {
+      "id": "client-boundary",
+      "status": "PASS",
+      "files": 25,
+      "evidence": "sales-client-boundary-scan.json"
+    },
+    {
+      "id": "production-dependencies",
+      "status": "PASS",
+      "vulnerabilities": 0,
+      "evidence": "sales-dependency-audit.json"
+    },
+    {
+      "id": "responsive-and-card-actions",
+      "status": "PASS",
+      "widths": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ],
+      "fullPageScreenshots": 64,
+      "evidence": "sales-card-actions.json"
+    },
+    {
+      "id": "mobile-performance-goal",
+      "status": "FAIL",
+      "evidence": "sales-performance-final.json"
+    },
+    {
+      "id": "field-inp",
+      "status": "BLOCKED",
+      "reason": "No representative real-user interaction dataset was collected."
+    },
+    {
+      "id": "manual-security-review",
+      "status": "PASS",
+      "reviewedFiles": 15,
+      "unresolvedMaterialNewDefects": 0,
+      "evidence": "sales-security-review.json"
+    },
+    {
+      "id": "tracked-file-credential-pattern-scan",
+      "status": "PASS",
+      "evidence": "sales-source-boundary-scan.json"
+    }
+  ],
+  "smtpDelivery": {
+    "realMailSent": false,
+    "localSmtpEnabled": false,
+    "uiAcceptance": "Controlled Playwright response",
+    "serverAcceptance": "Injected mail callback in unit tests"
+  },
+  "externalPublication": {
+    "push": false,
+    "deploy": false,
+    "dnsChanged": false
+  },
+  "remainingBusinessData": [
+    "Four official project URLs",
+    "Complete approved pricing tariffs",
+    "Specific scope of the starting digital-menu package",
+    "Technical and contractual details for the two new projects",
+    "Approved articles, team profiles and office location"
+  ],
+  "changedFiles": "sales-changed-files.json"
+}

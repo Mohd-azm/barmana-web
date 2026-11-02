@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pricing",
+    "width": 375,
+    "violations": []
+  },
+  {
+    "id": "estimate-modal",
+    "width": 375,
+    "violations": []
+  },
+  {
+    "id": "pricing",
+    "width": 1440,
+    "violations": []
+  },
+  {
+    "id": "estimate-modal",
+    "width": 1440,
+    "violations": []
+  }
+]

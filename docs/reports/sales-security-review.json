@@ -1,0 +1,93 @@
+{
+  "reviewedAt": "2026-11-02T15:06:37.857Z",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "reviewer": "Codex: manual affected-code and adjacent trust-boundary review after final functional validation",
+  "status": "PASS",
+  "materialIntroducedOrAdjacentDefectsUnresolved": 0,
+  "areas": [
+    "Server-side field whitelist, type/length limits, JSON size/deadline and Origin checks",
+    "Explicit estimate consent, known IDs, compatible methods and authoritative server recalculation",
+    "Duplicate/in-flight submission handling and bounded rate-limit state",
+    "Fixed server-controlled SMTP sender/recipient, strict TLS and SMTP acceptance semantics",
+    "React text rendering, escaped HTML mail values and escaped JSON-LD script data",
+    "Approved/completed project publication gate and validated external HTTPS destinations",
+    "No new file upload, database, admin surface or personal-data browser persistence",
+    "Constant-argument test compiler process with a bounded execution timeout",
+    "Client/server bundle separation and production dependency audit"
+  ],
+  "evidence": [
+    "sales-api-smoke.json",
+    "sales-client-boundary-scan.json",
+    "sales-dependency-audit.json",
+    "sales-source-boundary-scan.json",
+    "sales-full-playwright.json",
+    "sales-logs/unit.txt"
+  ],
+  "files": [
+    {
+      "file": "src/server/contact/handler.ts",
+      "sha256": "d2651a97de1224a1b8b999125b6e34545c2a85b3ed61e7fe340d7266e262a527"
+    },
+    {
+      "file": "src/server/contact/mail.ts",
+      "sha256": "d1237707145d58c4542d0ce73d39902fa2ee1b38e0e2250b9161e38720c67ee9"
+    },
+    {
+      "file": "src/server/contact/email-template.ts",
+      "sha256": "adb850ad9fa8b2edc8b43b36324d93aa7bff8a88f1aaa42d6486a32b6695112e"
+    },
+    {
+      "file": "src/server/contact/submission-gate.ts",
+      "sha256": "3f20c7769609b44ade1c7ecc4a7645c6dd17a314b9044ebe625950612ee8c600"
+    },
+    {
+      "file": "src/lib/pricing.ts",
+      "sha256": "178665aface96caf254dbf0937c60ac4d496fb637872d270991d6b5819179641"
+    },
+    {
+      "file": "src/lib/project-website.ts",
+      "sha256": "ec46b29f03fa3b603ed7c97bbe526706c8410df2840c28b8a6c999abc4c046e9"
+    },
+    {
+      "file": "src/lib/articles.ts",
+      "sha256": "1b64e5eb650dd30dbeeaebe792d55027075fad874f2dd99721ea368da4358580"
+    },
+    {
+      "file": "src/components/contact/contact-form.tsx",
+      "sha256": "cb258287ceb7704889afd649d48f98abc6a4b5cfa606f366416dd09387676098"
+    },
+    {
+      "file": "src/components/providers/site-interactions.tsx",
+      "sha256": "dd9959d4f45c1a41f907343f4052b231e67d6c74ff1c1c5a7b02f67e7633528c"
+    },
+    {
+      "file": "src/components/seo/structured-data.tsx",
+      "sha256": "7f7e249c5ca4c18b76338a8fb96ed5422120697b93a32b07cc3827af8ba17c0c"
+    },
+    {
+      "file": "src/components/blog/article-template.tsx",
+      "sha256": "3cfd23189813c549a691bff08f15657a2aa2fcd1bba1156e8932682b21a6b461"
+    },
+    {
+      "file": "src/content/pricing.ts",
+      "sha256": "7e3ba0dc517d224d6fd5aab1a6fff83504ef350a3f69e525a98e33502d922e7d"
+    },
+    {
+      "file": "src/content/publications.ts",
+      "sha256": "f100dfb54391792e4a0976161977b0236726de60943cde996adf59d18497cc2d"
+    },
+    {
+      "file": "scripts/check-project-websites.ts",
+      "sha256": "fae79cb0a0b70a81d8ad8261c8d82cea90040092790edb516cd2c62d5819f653"
+    },
+    {
+      "file": "tests/global-setup.ts",
+      "sha256": "849727233f53bcdd991f6d5dbc8d27e276cee3dbe7eb3dac1908751fc736c127"
+    }
+  ],
+  "limitations": [
+    "Targeted source and regression review, not an exhaustive penetration test or a certification",
+    "Production server and SMTP delivery were not exercised in this local mission",
+    "Credential pattern scanning and npm audit do not prove absence of all possible vulnerabilities"
+  ]
+}

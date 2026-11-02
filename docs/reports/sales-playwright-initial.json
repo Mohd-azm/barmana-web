@@ -1,0 +1,4721 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\brm-web\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "E:\\brm-web\\playwright.config.ts",
+    "rootDir": "E:/brm-web/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "E:\\brm-web\\tests\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/brm-web/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/brm-web/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\brm-web\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium",
+        "testDir": "E:\\brm-web\\tests\\e2e",
+        "snapshotDir": "E:\\brm-web\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3107",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/reports/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "components.spec.ts",
+      "file": "components.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real portfolio components filter, normalize Persian search, paginate and clear using isolated fixtures",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:25.983Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21914d481cf54b88bd8b-a946ccfc1ea5833826cf",
+          "file": "components.spec.ts",
+          "line": 29,
+          "column": 5
+        },
+        {
+          "title": "real blog components search article bodies, count categories, paginate and sort verified views",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10476,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:37.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21914d481cf54b88bd8b-9c490679cfd8dc29fc7d",
+          "file": "components.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "team carousel changes groups with controls and RTL keyboard arrows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:25.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21914d481cf54b88bd8b-2aeadd3d1cc5f8dc3261",
+          "file": "components.spec.ts",
+          "line": 77,
+          "column": 5
+        },
+        {
+          "title": "article template renders a real reading layout, optional attribution, valid schema, contents and share feedback using an isolated fixture",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6401,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:36.651Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "21914d481cf54b88bd8b-a17b12ed8d44a15fc963",
+          "file": "components.spec.ts",
+          "line": 93,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "contact-delivery.spec.ts",
+      "file": "contact-delivery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "email form exposes a pending state, prevents double submission and shows a real acceptance receipt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9009,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:43.095Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3a4debe7eef1d490d947-daea00017e7892189230",
+          "file": "contact-delivery.spec.ts",
+          "line": 16,
+          "column": 5
+        },
+        {
+          "title": "SMTP/network failure preserves visitor inputs and never displays an acceptance message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4689,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:47.864Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3a4debe7eef1d490d947-16e656ece7e4ca4b1be7",
+          "file": "contact-delivery.spec.ts",
+          "line": 48,
+          "column": 5
+        },
+        {
+          "title": "server field errors and rate limits are presented accessibly without losing the request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:52.142Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3a4debe7eef1d490d947-88d4b203b5262ccfeadd",
+          "file": "contact-delivery.spec.ts",
+          "line": 74,
+          "column": 5
+        },
+        {
+          "title": "a mobile email receipt wraps correctly and keeps the form within a 320px screen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:52.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3a4debe7eef1d490d947-0e059fbf6b999bd5b15c",
+          "file": "contact-delivery.spec.ts",
+          "line": 114,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "home.spec.ts",
+      "file": "home.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home has Persian semantics, complete sections and honest company content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:53:59.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-bc33634be6f00dad07c2",
+          "file": "home.spec.ts",
+          "line": 13,
+          "column": 5
+        },
+        {
+          "title": "page loads without console errors, failed requests or broken images",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:05.404Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-d870f6fa95f4074e2780",
+          "file": "home.spec.ts",
+          "line": 47,
+          "column": 5
+        },
+        {
+          "title": "desktop navigation opens pages and indicates active route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8500,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:05.191Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-83a29b474b031fb0e5ce",
+          "file": "home.spec.ts",
+          "line": 98,
+          "column": 5
+        },
+        {
+          "title": "each service opens meaningful details and passes selection to the contact form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 21989,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:11.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-258651f1157121c3e6aa",
+          "file": "home.spec.ts",
+          "line": 128,
+          "column": 5
+        },
+        {
+          "title": "featured approved project kth opens its real detail with accurate status and disclosed image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:13.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-8e0ce3a49d65ed11ccff",
+          "file": "home.spec.ts",
+          "line": 165,
+          "column": 7
+        },
+        {
+          "title": "featured approved project lalezar opens its real detail with accurate status and disclosed image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:18.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-8798ebdbb3a2fcb5acaf",
+          "file": "home.spec.ts",
+          "line": 165,
+          "column": 7
+        },
+        {
+          "title": "featured approved project niva-safe opens its real detail with accurate status and disclosed image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5030,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:24.599Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-61422e291e97e03ac847",
+          "file": "home.spec.ts",
+          "line": 165,
+          "column": 7
+        },
+        {
+          "title": "project and consultation calls to action work in hero, banner and footer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:29.663Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-0aaeab6cd91a14ba5251",
+          "file": "home.spec.ts",
+          "line": 194,
+          "column": 5
+        },
+        {
+          "title": "form validates Persian fields and sends exactly one accepted email request without browser persistence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13904,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:33.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-203209f99a76ea651b3c",
+          "file": "home.spec.ts",
+          "line": 219,
+          "column": 5
+        },
+        {
+          "title": "dialog traps keyboard focus, closes with Escape and restores focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15359,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:37.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-bcde1b4e4beb2a5e7ff1",
+          "file": "home.spec.ts",
+          "line": 275,
+          "column": 5
+        },
+        {
+          "title": "legal information and blog navigation work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:47.361Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-86052739adc32a228e75",
+          "file": "home.spec.ts",
+          "line": 302,
+          "column": 5
+        },
+        {
+          "title": "mobile menu opens, navigates, opens forms, closes with Escape and on resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:52.448Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-2756a6f35bfcefd8ec45",
+          "file": "home.spec.ts",
+          "line": 332,
+          "column": 5
+        },
+        {
+          "title": "home and open contact modal pass automated WCAG 2.2 AA checks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 18921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:54:54.882Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-1801b134274e09f982ed",
+          "file": "home.spec.ts",
+          "line": 366,
+          "column": 5
+        },
+        {
+          "title": "mobile home and mobile navigation pass automated WCAG checks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:00.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-710578dfae5ee3e5e210",
+          "file": "home.spec.ts",
+          "line": 385,
+          "column": 5
+        },
+        {
+          "title": "security headers and untrusted form text remain safe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6261,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:13.836Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-9c3acd7e68c487ec07c9",
+          "file": "home.spec.ts",
+          "line": 408,
+          "column": 5
+        },
+        {
+          "title": "reduced motion and visible keyboard focus are respected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:20.142Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-bb4eb7b4ff2d3b3a2134",
+          "file": "home.spec.ts",
+          "line": 452,
+          "column": 5
+        },
+        {
+          "title": "unknown routes return a Persian accessible 404 with a working home link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:22.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-f4db3e9e59c92dcccec9",
+          "file": "home.spec.ts",
+          "line": 474,
+          "column": 5
+        },
+        {
+          "title": "responsive layout at 320px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:25.216Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-a44fb5a313d8f271447b",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 375px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:27.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-b39fc5e384779fd06c1b",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 430px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:33.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-7b066e13adae28cc6fb3",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 768px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:35.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-f4bff9a49627c16d175c",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 1024px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:44.838Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-25b34a6f2c62122eb460",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 1280px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:45.953Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-1d3efd8b746d301738ef",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 1440px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9093,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:55.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-6be62dafb2cb7570b08f",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        },
+        {
+          "title": "responsive layout at 1920px has no overflow and saves full-page evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9912,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:55:57.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d318381359a9b96acb1e-1de5d1d441bf119f0a1a",
+          "file": "home.spec.ts",
+          "line": 491,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "pages.spec.ts",
+      "file": "pages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "services: semantics, metadata, active menu, links, images and console",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14862,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:04.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-1ec9958e77de54ea0d03",
+          "file": "pages.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "services: desktop and mobile pass automated WCAG 2.2 AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22689,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:07.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-746263c7f5737ea4c621",
+          "file": "pages.spec.ts",
+          "line": 98,
+          "column": 7
+        },
+        {
+          "title": "services: responsive 320px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:19.794Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-5c365d6e6e28e188b526",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 375px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:24.416Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-fdc2a578806d3fa44178",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 430px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6596,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:29.977Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-99490c48122bbde9b80f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 768px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7756,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:30.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-062954bac22332859c3f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 1024px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:36.613Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-de251c982e58a1aeef8f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 1280px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:38.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-98e14926d16da8d62ec1",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 1440px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:44.699Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-5bab57351e2c2381ddd3",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: responsive 1920px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:48.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-f857eff06bccbe53328c",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: semantics, metadata, active menu, links, images and console",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:56:50.876Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-0dc197c3249021b4d67b",
+          "file": "pages.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "portfolio: desktop and mobile pass automated WCAG 2.2 AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:00.241Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-b0d76c25cb77d3f817f4",
+          "file": "pages.spec.ts",
+          "line": 98,
+          "column": 7
+        },
+        {
+          "title": "portfolio: responsive 320px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:05.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-e4fb3ea48b837deb7c2a",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 375px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:10.514Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-0421d78d321742257a0e",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 430px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:17.327Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-4fea872f77515179d414",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 768px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7508,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:24.573Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-0abb0227480b37d74136",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 1024px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5659,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:32.124Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-a9ca145d4f06d6911b4b",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 1280px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:33.172Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-602126da1bf31958b52f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 1440px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:37.822Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-f3ef0c4c5d4b54ad9cbe",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "portfolio: responsive 1920px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8233,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:39.207Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-2fea702c8443a985a11e",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: semantics, metadata, active menu, links, images and console",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:44.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-e31d6b4fb999d6df3688",
+          "file": "pages.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "about: desktop and mobile pass automated WCAG 2.2 AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:47.476Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-b2ab98028f933bfc6bc6",
+          "file": "pages.spec.ts",
+          "line": 98,
+          "column": 7
+        },
+        {
+          "title": "about: responsive 320px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:57:56.316Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-93845f0c3099118bf6f3",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 375px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:03.178Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-647bca52a400ebf231f1",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 430px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:13.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-367a498a60725fd2efed",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 768px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6862,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:17.342Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-d2c4f8d039a17aff8f87",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 1024px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:22.594Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-2c78f2622de8ccf92343",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 1280px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:24.232Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-c727f7a528d745be1a4f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 1440px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6349,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:29.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-180713d95794b7809913",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "about: responsive 1920px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:31.558Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-06798cb7db17f5bda08f",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: semantics, metadata, active menu, links, images and console",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:36.075Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-794f3d0e6c023762ff26",
+          "file": "pages.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "blog: desktop and mobile pass automated WCAG 2.2 AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:41.354Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-02881d9470fc261a02d2",
+          "file": "pages.spec.ts",
+          "line": 98,
+          "column": 7
+        },
+        {
+          "title": "blog: responsive 320px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:45.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-137b15f2f952d38ce238",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 375px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4568,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:50.622Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-f0c4ce9d7d44d527bfad",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 430px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:55.218Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-58c3801d9ae0d254b152",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 768px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6094,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:58:59.548Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-cc763ee54c91484d65d2",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 1024px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:00.242Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-db1c9989a38c19448b4a",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 1280px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:05.435Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-ae3a6aa1228f93020c03",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 1440px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:05.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-43379ba25da69c66d99c",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "blog: responsive 1920px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:10.487Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-f36124d5f46de628236e",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: semantics, metadata, active menu, links, images and console",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10554,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:11.297Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-3cd17643c5bc65510b12",
+          "file": "pages.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "contact: desktop and mobile pass automated WCAG 2.2 AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 25585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:16.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-8981550764b659380f1c",
+          "file": "pages.spec.ts",
+          "line": 98,
+          "column": 7
+        },
+        {
+          "title": "contact: responsive 320px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:21.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-8af77cb4a5ad83e25b4a",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 375px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5731,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:28.383Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-16dc996f57dfbc801a65",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 430px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:34.145Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-d106769ff4a0db4318d2",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 768px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7206,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:41.950Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-ccb6ace082ba9907c4e4",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 1024px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:42.912Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-9d15a405dcb6e16ef9b5",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 1280px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8112,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:49.202Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-40d0f55618c6c04a9eab",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 1440px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7561,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:50.482Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-6ac9942201641a560e22",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "contact: responsive 1920px and full-page screenshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7112,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:57.355Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-275cd5f2022bf80e17aa",
+          "file": "pages.spec.ts",
+          "line": 122,
+          "column": 9
+        },
+        {
+          "title": "services: all approved service pages preserve selected service in project requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T12:59:58.095Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-9cca45144ddd12dc2858",
+          "file": "pages.spec.ts",
+          "line": 200,
+          "column": 5
+        },
+        {
+          "title": "catalogs preserve URL search state, empty results and real pagination after reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:03.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-4b117150267bf9ec1054",
+          "file": "pages.spec.ts",
+          "line": 223,
+          "column": 5
+        },
+        {
+          "title": "contact validates fields and sends one accepted request; FAQ supports mouse and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:04.516Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-41bf860bfe4b4abe38a2",
+          "file": "pages.spec.ts",
+          "line": 252,
+          "column": 5
+        },
+        {
+          "title": "newsletter validates email and clearly reports that subscription is not connected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6880,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:13.419Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-df90a44db3659e99ad61",
+          "file": "pages.spec.ts",
+          "line": 300,
+          "column": 5
+        },
+        {
+          "title": "offline forms cannot serialize visitor data before hydration or with JavaScript disabled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16614,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.newsletter form').getByRole('button')\nExpected: disabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('.newsletter form').getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.newsletter form').getByRole('button')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.newsletter form').getByRole('button')\nExpected: disabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('.newsletter form').getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.newsletter form').getByRole('button')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\pages.spec.ts:342:46",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\pages.spec.ts",
+                      "column": 46,
+                      "line": 342
+                    },
+                    "snippet": "  340 |         .all())\n  341 |         await expect(control).toBeDisabled();\n> 342 |       await expect(form.getByRole(\"button\")).toBeDisabled();\n      |                                              ^\n  343 |       const data = await form.evaluate((element) => {\n  344 |         const input = element.querySelector(\"input\");\n  345 |         if (input) input.value = \"PRIVATE_TEST_VALUE\";"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\pages.spec.ts",
+                        "column": 46,
+                        "line": 342
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.newsletter form').getByRole('button')\nExpected: disabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('.newsletter form').getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.newsletter form').getByRole('button')\u001b[22m\n\n\n  340 |         .all())\n  341 |         await expect(control).toBeDisabled();\n> 342 |       await expect(form.getByRole(\"button\")).toBeDisabled();\n      |                                              ^\n  343 |       const data = await form.evaluate((element) => {\n  344 |         const input = element.querySelector(\"input\");\n  345 |         if (input) input.value = \"PRIVATE_TEST_VALUE\";\n    at E:\\brm-web\\tests\\e2e\\pages.spec.ts:342:46"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:17.752Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\pages-offline-forms-cannot-48f8e-or-with-JavaScript-disabled-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\pages-offline-forms-cannot-48f8e-or-with-JavaScript-disabled-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\pages-offline-forms-cannot-48f8e-or-with-JavaScript-disabled-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\pages.spec.ts",
+                    "column": 46,
+                    "line": 342
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-9aeeca2cd68aca4ad4a8",
+          "file": "pages.spec.ts",
+          "line": 313,
+          "column": 5
+        },
+        {
+          "title": "mobile navigation reaches every page, updates active state and restores toggle focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11783,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:20.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9bb6bb2ed574bebb3c58-e748b3a154673b65e45d",
+          "file": "pages.spec.ts",
+          "line": 356,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "resume.spec.ts",
+      "file": "resume.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "resume: home uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8004,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    },
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:00:32.165Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-home-uses-th-b597c-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-home-uses-th-b597c-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-9e174434d02c858119fc",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: services uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13504,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:01:12.737Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-services-use-502db-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-services-use-502db-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-services-use-502db-tacts-on-desktop-and-mobile-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-cc901796e4b07b9007aa",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: portfolio uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 21222,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:01:34.597Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-portfolio-us-72736-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-portfolio-us-72736-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-portfolio-us-72736-tacts-on-desktop-and-mobile-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-46ea8b317fc619c7135c",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: about uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14172,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:02:16.365Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-about-uses-t-88241-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-about-uses-t-88241-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-about-uses-t-88241-tacts-on-desktop-and-mobile-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-b11f80f35b92eb3235b4",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: blog uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7214,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:02:53.070Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-blog-uses-th-0516c-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-blog-uses-th-0516c-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-blog-uses-th-0516c-tacts-on-desktop-and-mobile-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-fea050b201b5ee7509dd",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: contact uses the official brand and contacts on desktop and mobile",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13547,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka locator('#contact').getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka locator('#contact').getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                      "column": 9,
+                      "line": 33
+                    },
+                    "snippet": "  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                        "column": 9,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\nExpected substring: \u001b[32m\"03142291150\"\u001b[39m\nError: strict mode violation: locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') resolved to 2 elements:\n    1) <a href=\"tel:+983142291150\">…</a> aka locator('#contact').getByRole('link', { name: '03142291150' })\n    2) <a href=\"tel:+983142291150\" class=\"button button--secondary \">…</a> aka getByRole('link', { name: 'تماس برای مشاوره رایگان' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.site-footer').locator('a[href=\"tel:+983142291150\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-footer').locator('a[href=\"tel:+983142291150\"]')\u001b[22m\n\n\n  31 |       await expect(\n  32 |         footer.locator(`a[href=\"${companyContact.phoneHref}\"]`),\n> 33 |       ).toContainText(companyContact.phone);\n     |         ^\n  34 |       await expect(\n  35 |         footer.locator(`a[href=\"${companyContact.mobileHref}\"]`),\n  36 |       ).toContainText(companyContact.mobile);\n    at E:\\brm-web\\tests\\e2e\\resume.spec.ts:33:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:03:23.008Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-contact-uses-738fc-tacts-on-desktop-and-mobile-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-contact-uses-738fc-tacts-on-desktop-and-mobile-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\resume-resume-contact-uses-738fc-tacts-on-desktop-and-mobile-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\resume.spec.ts",
+                    "column": 9,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-66d69debe6e5106008df",
+          "file": "resume.spec.ts",
+          "line": 10,
+          "column": 7
+        },
+        {
+          "title": "resume: actual portfolio counts, origin filters, Persian search and pagination remain synchronized",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8278,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:03:35.693Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-0b6dac579e446b31a49d",
+          "file": "resume.spec.ts",
+          "line": 85,
+          "column": 5
+        },
+        {
+          "title": "resume: every approved project and every service has a substantive accessible local detail route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 27557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:03:46.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-be9fab89d2617f34352b",
+          "file": "resume.spec.ts",
+          "line": 129,
+          "column": 5
+        },
+        {
+          "title": "resume: official favicon, manifest and share image load; old service URLs redirect without advertising unsupported services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:04:20.207Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2352191a150b5313c38a-9a7ec0c5d8f7055fd5d6",
+          "file": "resume.spec.ts",
+          "line": 179,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "sales.spec.ts",
+      "file": "sales.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sales: project totals are derived consistently and new completed projects expose verified safe website links",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 15778,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected substring: \u001b[32m\"لاله‌زار\"\u001b[39m\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>نمونه‌کارهای بارمانا</h1> aka getByRole('heading', { name: 'نمونه‌کارهای بارمانا' })\n    2) <h1>لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی</h1> aka locator('h1').filter({ hasText: 'لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected substring: \u001b[32m\"لاله‌زار\"\u001b[39m\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>نمونه‌کارهای بارمانا</h1> aka getByRole('heading', { name: 'نمونه‌کارهای بارمانا' })\n    2) <h1>لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی</h1> aka locator('h1').filter({ hasText: 'لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:65:38",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                      "column": 38,
+                      "line": 65
+                    },
+                    "snippet": "  63 |   ]) {\n  64 |     await page.goto(`/portfolio/${id}`);\n> 65 |     await expect(page.locator(\"h1\")).toContainText(title);\n     |                                      ^\n  66 |     await expect(\n  67 |       page.locator(\".project-detail-cover figcaption\"),\n  68 |     ).toContainText(\"نمای واقعی\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                        "column": 38,
+                        "line": 65
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected substring: \u001b[32m\"لاله‌زار\"\u001b[39m\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>نمونه‌کارهای بارمانا</h1> aka getByRole('heading', { name: 'نمونه‌کارهای بارمانا' })\n    2) <h1>لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی</h1> aka locator('h1').filter({ hasText: 'لاله‌زار پارسه؛ فروشگاه تجهیزات روشنایی' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('h1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\n\n  63 |   ]) {\n  64 |     await page.goto(`/portfolio/${id}`);\n> 65 |     await expect(page.locator(\"h1\")).toContainText(title);\n     |                                      ^\n  66 |     await expect(\n  67 |       page.locator(\".project-detail-cover figcaption\"),\n  68 |     ).toContainText(\"نمای واقعی\");\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:65:38"
+                    },
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:04:14.430Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-project-totals-f9177-verified-safe-website-links-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-project-totals-f9177-verified-safe-website-links-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                    "column": 38,
+                    "line": 65
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-b7c74fcca492bcd79f54",
+          "file": "sales.spec.ts",
+          "line": 41,
+          "column": 5
+        },
+        {
+          "title": "sales: direct consultation has a telephone link and never opens the project form, including mobile navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:04:33.905Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-9945f8c4cff8a4c41387",
+          "file": "sales.spec.ts",
+          "line": 84,
+          "column": 5
+        },
+        {
+          "title": "sales: calculator enforces relevant methods, expands dependencies and preserves compatible choices on return",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3930,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"نوع پروژه\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"field-error\">نوع پروژه را انتخاب کنید.</p> aka getByText('نوع پروژه را انتخاب کنید.')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"نوع پروژه\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"field-error\">نوع پروژه را انتخاب کنید.</p> aka getByText('نوع پروژه را انتخاب کنید.')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:124:41",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                      "column": 41,
+                      "line": 124
+                    },
+                    "snippet": "  122 |   await page.goto(\"/pricing-calculator\");\n  123 |   await next(page);\n> 124 |   await expect(page.getByRole(\"alert\")).toContainText(\"نوع پروژه\");\n      |                                         ^\n  125 |   await page.getByRole(\"radio\", { name: /اپلیکیشن موبایل/ }).check();\n  126 |   await next(page);\n  127 |   await expect(page.getByRole(\"radio\", { name: /وردپرس/ })).toHaveCount(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                        "column": 41,
+                        "line": 124
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"نوع پروژه\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"field-error\">نوع پروژه را انتخاب کنید.</p> aka getByText('نوع پروژه را انتخاب کنید.')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\n\n  122 |   await page.goto(\"/pricing-calculator\");\n  123 |   await next(page);\n> 124 |   await expect(page.getByRole(\"alert\")).toContainText(\"نوع پروژه\");\n      |                                         ^\n  125 |   await page.getByRole(\"radio\", { name: /اپلیکیشن موبایل/ }).check();\n  126 |   await next(page);\n  127 |   await expect(page.getByRole(\"radio\", { name: /وردپرس/ })).toHaveCount(0);\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:124:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:04:40.748Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-enf-b0b71-ompatible-choices-on-return-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-enf-b0b71-ompatible-choices-on-return-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-enf-b0b71-ompatible-choices-on-return-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                    "column": 41,
+                    "line": 124
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-8b80ab9788f912d714e1",
+          "file": "sales.spec.ts",
+          "line": 119,
+          "column": 5
+        },
+        {
+          "title": "sales: calculator summary is attached only with explicit consent and a single accepted request",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10069,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n\n    at menuEstimate (E:\\brm-web\\tests\\e2e\\sales.spec.ts:22:5)\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:168:3",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                      "column": 5,
+                      "line": 22
+                    },
+                    "snippet": "  20 |   await expect(\n  21 |     page.getByRole(\"checkbox\", { name: /قابلیت‌های هوش مصنوعی/ }),\n> 22 |   ).toBeChecked();\n     |     ^\n  23 |   await next(page);\n  24 |   await page.getByRole(\"radio\", { name: /متوسط/ }).check();\n  25 |   await page"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                        "column": 5,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n\n\n  20 |   await expect(\n  21 |     page.getByRole(\"checkbox\", { name: /قابلیت‌های هوش مصنوعی/ }),\n> 22 |   ).toBeChecked();\n     |     ^\n  23 |   await next(page);\n  24 |   await page.getByRole(\"radio\", { name: /متوسط/ }).check();\n  25 |   await page\n    at menuEstimate (E:\\brm-web\\tests\\e2e\\sales.spec.ts:22:5)\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:168:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:05:20.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-sum-504a4-d-a-single-accepted-request-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-sum-504a4-d-a-single-accepted-request-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-calculator-sum-504a4-d-a-single-accepted-request-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                    "column": 5,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-7f470c8468c9f7d51b85",
+          "file": "sales.spec.ts",
+          "line": 165,
+          "column": 5
+        },
+        {
+          "title": "sales: a request without consent omits selections and an interrupted network preserves the form",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5612,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n\n    at menuEstimate (E:\\brm-web\\tests\\e2e\\sales.spec.ts:22:5)\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:215:3",
+                    "location": {
+                      "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                      "column": 5,
+                      "line": 22
+                    },
+                    "snippet": "  20 |   await expect(\n  21 |     page.getByRole(\"checkbox\", { name: /قابلیت‌های هوش مصنوعی/ }),\n> 22 |   ).toBeChecked();\n     |     ^\n  23 |   await next(page);\n  24 |   await page.getByRole(\"radio\", { name: /متوسط/ }).check();\n  25 |   await page"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                        "column": 5,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\nExpected: checked\nError: strict mode violation: getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) resolved to 2 elements:\n    1) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'قابلیت‌های هوش مصنوعی نوع مدل، داده و هزینه استفاده نیازمند بررسی است' })\n    2) <input type=\"checkbox\"/> aka getByRole('checkbox', { name: 'اتصال به چت‌بات هوشمند منابع پاسخ و حدود دسترسی باید مشخص شوند پیش‌نیاز: قابلیت‌' })\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: /قابلیت‌های هوش مصنوعی/ })\u001b[22m\n\n\n  20 |   await expect(\n  21 |     page.getByRole(\"checkbox\", { name: /قابلیت‌های هوش مصنوعی/ }),\n> 22 |   ).toBeChecked();\n     |     ^\n  23 |   await next(page);\n  24 |   await page.getByRole(\"radio\", { name: /متوسط/ }).check();\n  25 |   await page\n    at menuEstimate (E:\\brm-web\\tests\\e2e\\sales.spec.ts:22:5)\n    at E:\\brm-web\\tests\\e2e\\sales.spec.ts:215:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:05:24.703Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-a-request-with-820a5--network-preserves-the-form-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-a-request-with-820a5--network-preserves-the-form-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\brm-web\\test-results\\sales-sales-a-request-with-820a5--network-preserves-the-form-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\brm-web\\tests\\e2e\\sales.spec.ts",
+                    "column": 5,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-5e577155bbc3fc1bbe5e",
+          "file": "sales.spec.ts",
+          "line": 212,
+          "column": 5
+        },
+        {
+          "title": "sales: digital menu offers a starting price, honest interactive preview, FAQ and the existing request flow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4762,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:10.826Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-8766e69a628ce9c0a10e",
+          "file": "sales.spec.ts",
+          "line": 236,
+          "column": 5
+        },
+        {
+          "title": "sales: public article empty state, company identity and SEO routes remain truthful",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6762,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:21.640Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-78377e3820ef9880948d",
+          "file": "sales.spec.ts",
+          "line": 265,
+          "column": 5
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:18.389Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-dbe57454e523fac68cc9",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:21.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-0410ecf8616caadf9d9a",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 430px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2692,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:32.462Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-4712f13026a5c8fc6558",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3815,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:35.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-807b7accd22a8b6358c4",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 1024px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:35.185Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-254b48b8d0afdc7f72cd",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:38.937Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-014649d9e28ce643d2cf",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:39.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-6805e811cb511d2d7a35",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /pricing-calculator at 1920px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3115,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:43.784Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-4e73158ebd21ef7a9d80",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:45.633Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-b9d27cc1c4357146a41c",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9319,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:46.932Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-a16e67b088dbba04570d",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 430px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:48.621Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-e77d3aba8d6ee1547c2b",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:52.540Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-825f386650fc8bf04e7f",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 1024px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:56.282Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-1068e9113443c8d508b2",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3900,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:06:56.676Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-70386f51115a67fbaf97",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13566,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:07:00.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-405a0666d12ff89efe10",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        },
+        {
+          "title": "sales responsive: /services/digital-menu at 1920px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T13:07:00.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9732fc60f5589579a1d1-23097e25733329eb8233",
+          "file": "sales.spec.ts",
+          "line": 298,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-02T12:51:03.478Z",
+    "duration": 986948.932,
+    "expected": 110,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

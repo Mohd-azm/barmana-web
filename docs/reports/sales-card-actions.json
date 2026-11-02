@@ -1,0 +1,150 @@
+{
+  "testedAt": "2026-11-02T14:22:44.824Z",
+  "results": [
+    {
+      "width": 320,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 320,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 375,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 375,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 430,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 430,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 768,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 768,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1024,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1024,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1280,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1280,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1440,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1440,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1920,
+      "href": "https://kthpart.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    },
+    {
+      "width": 1920,
+      "href": "https://lalezar-parse.ir/",
+      "inside": true,
+      "hit": true,
+      "height": 44,
+      "active": true,
+      "outline": "solid"
+    }
+  ],
+  "pass": true
+}

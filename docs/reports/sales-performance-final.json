@@ -1,0 +1,128 @@
+{
+  "testedAt": "2026-11-02T14:48:03.229Z",
+  "environment": "Windows; native standalone Production; Node 24.18.0; Lighthouse 13.5.0; Chromium 156.0.8078.4; localhost; sequential measurements with no concurrent Playwright test suite.",
+  "buildCommit": "84aa3b8057776f04e4b460d47fe19f587462ed32",
+  "initialFailure": "Home mobile first attempt TARGET_CRASHED and initial menu attempt stalled; original evidence retained and bounded independent retries used.",
+  "results": [
+    {
+      "page": "home",
+      "mode": "desktop",
+      "measurementValid": true,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 869.698,
+      "cls": 0,
+      "tbtMs": 70.99999999999994,
+      "performanceGoal": "PASS",
+      "lcpGoal": "PASS",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/sales-performance-summary.json"
+    },
+    {
+      "page": "home",
+      "mode": "mobile",
+      "measurementValid": true,
+      "scores": {
+        "performance": 63,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 3717.7569999999996,
+      "cls": 0,
+      "tbtMs": 1438.9999999999998,
+      "performanceGoal": "FAIL",
+      "lcpGoal": "FAIL",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/sales-performance-summary.json"
+    },
+    {
+      "page": "calculator",
+      "mode": "desktop",
+      "measurementValid": true,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 761.536,
+      "cls": 0,
+      "tbtMs": 59.5,
+      "performanceGoal": "PASS",
+      "lcpGoal": "PASS",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/salescalculator-performance-summary.json"
+    },
+    {
+      "page": "calculator",
+      "mode": "mobile",
+      "measurementValid": true,
+      "scores": {
+        "performance": 74,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 2874.8809999999994,
+      "cls": 0,
+      "tbtMs": 965.0594999999998,
+      "performanceGoal": "FAIL",
+      "lcpGoal": "FAIL",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/salescalculator-performance-summary.json"
+    },
+    {
+      "page": "digital-menu",
+      "mode": "desktop",
+      "measurementValid": true,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 790.989,
+      "cls": 0,
+      "tbtMs": 86,
+      "performanceGoal": "PASS",
+      "lcpGoal": "PASS",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/salesmenu-performance-summary.json"
+    },
+    {
+      "page": "digital-menu",
+      "mode": "mobile",
+      "measurementValid": true,
+      "scores": {
+        "performance": 68,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 3060.812,
+      "cls": 0,
+      "tbtMs": 1504.094,
+      "performanceGoal": "FAIL",
+      "lcpGoal": "FAIL",
+      "clsGoal": "PASS",
+      "inpGoal": "BLOCKED",
+      "inpReason": "Field INP was not measured; laboratory TBT is not field INP.",
+      "source": "docs/reports/pages/salesmenu-performance-summary.json"
+    }
+  ]
+}

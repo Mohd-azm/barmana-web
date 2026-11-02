@@ -1,0 +1,48 @@
+
+> barmana-web@1.0.0 test:unit
+> tsx --test tests/unit/*.test.ts
+
+✔ Persian search normalizes Arabic letters, diacritics, digits and joiners (5.1079ms)
+✔ pagination calculates from real counts, clamps pages and handles zero records (238.3974ms)
+✔ URL query validation rejects unknown filters, unavailable sort and excessive input (1.0903ms)
+✔ contact validation accepts Persian/Arabic digits and rejects invalid or oversized input (3.6729ms)
+✔ only source-approved project records are published; no articles, people or history are invented (4.3633ms)
+✔ canonical URLs require a configured HTTPS origin (2.8775ms)
+✔ contact: server validates, normalizes Persian digits and sends only once for the same request (891.0007ms)
+✔ contact: duplicate concurrent submission cannot create a second email (265.8466ms)
+✔ contact: missing mail configuration returns a real unavailable state without sending (6.6979ms)
+✔ contact: delivery errors never become success or trigger an automatic duplicate (233.9064ms)
+✔ contact: origins, content types, malformed JSON and oversized bodies are rejected (7.0345ms)
+✔ contact: honeypots, forged headers, unknown fields and invalid form values never reach mail (13.4059ms)
+✔ contact: contact topics are validated independently from service IDs (5.0518ms)
+✔ contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling (247.4778ms)
+✔ contact: HTML emails use a readable RTL table and escape all visitor-controlled text (6.5739ms)
+✔ portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants (17222.8869ms)
+✔ pricing: public starting prices share the engine's validity rules (11.5139ms)
+✔ pricing: absent company tariffs never become invented prices; the menu amount is starting-only (1.6046ms)
+✔ pricing: approved ranges and complexity factors calculate the exact minimum and maximum (4.6595ms)
+✔ pricing: duplicates and included features are not billed twice (0.9199ms)
+✔ pricing: prerequisites are normalized and removing them removes dependent choices (2.2059ms)
+✔ pricing: incompatible methods, unrelated features and client-injected prices are rejected (0.7096ms)
+✔ pricing: expired, future, invalid and overflowing configuration fails closed (1.6657ms)
+✔ pricing: enterprise and advisory selections always require a scoped proposal (0.9237ms)
+✔ pricing: expired tariffs cannot leak stale line, method or recurring prices (1.299ms)
+✔ pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint (1050.6249ms)
+✔ all 32 profile entries are represented exactly once and preserve attribution and status (258.4999ms)
+✔ published statistics are consistent and never convert team history into company founding or contracts (2.6472ms)
+✔ all nine resume service groups and the approved sales service have source coverage (2.8107ms)
+✔ the exact verified contact channels are centralized without an invented address or map (0.9161ms)
+✔ the logo source is byte-identical and all icon derivatives preserve its complete square image (1381.4096ms)
+✔ sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records (6.0643ms)
+✔ sales content: new projects preserve exactly the company-confirmed facts and verified destinations (240.1004ms)
+✔ sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification (1.2806ms)
+✔ articles: unpublished, draft, future and invalid records are excluded without inventing production articles (1.0505ms)
+✔ articles: reading time, update dates and heading anchors are deterministic and safe (2.0845ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30085.9305

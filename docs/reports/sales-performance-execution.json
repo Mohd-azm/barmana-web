@@ -1,0 +1,24 @@
+{
+  "initialMenuRun": "Stopped after Lighthouse stopped producing results for more than six minutes; no menu metric claimed from that attempt.",
+  "maximumAttemptMs": 180000,
+  "runs": [
+    {
+      "id": "home-mobile-retry",
+      "startedAt": "2026-11-02T14:39:14.127Z",
+      "finishedAt": "2026-11-02T14:41:14.970Z",
+      "exitCode": 0
+    },
+    {
+      "id": "menu-desktop",
+      "startedAt": "2026-11-02T14:41:14.977Z",
+      "finishedAt": "2026-11-02T14:42:52.655Z",
+      "exitCode": 0
+    },
+    {
+      "id": "menu-mobile",
+      "startedAt": "2026-11-02T14:42:52.656Z",
+      "finishedAt": "2026-11-02T14:44:39.425Z",
+      "exitCode": 0
+    }
+  ]
+}
