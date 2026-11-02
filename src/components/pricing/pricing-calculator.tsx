@@ -253,6 +253,24 @@ export function PricingCalculator({
                     : "نیازمند استعلام"}
                 </span>
               </li>
+              <li>
+                <span>هزینه مرتبط با روش توسعه</span>
+                <span>
+                  {estimate.methodRange
+                    ? formatPriceRange(estimate.methodRange)
+                    : "نیازمند استعلام"}
+                </span>
+              </li>
+              <li>
+                <span>ضریب پیچیدگی</span>
+                <span>
+                  {estimate.complexityMultiplier !== null
+                    ? new Intl.NumberFormat("fa-IR").format(
+                        estimate.complexityMultiplier,
+                      )
+                    : "پس از بررسی و تأیید تعرفه"}
+                </span>
+              </li>
               {estimate.lines.map((line) => (
                 <li key={line.id}>
                   <span>{line.title}</span>
@@ -275,7 +293,7 @@ export function PricingCalculator({
                       <span>{fee.title}</span>
                       <span>
                         {fee.range
-                          ? formatPriceRange(fee.range)
+                          ? `${formatPriceRange(fee.range)}، ${fee.period === "monthly" ? "ماهانه" : "سالانه"}`
                           : "مبلغ و دوره طبق توافق"}
                       </span>
                     </li>

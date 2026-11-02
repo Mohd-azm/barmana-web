@@ -23,6 +23,8 @@ export interface PricingEstimate {
   range: PriceRange | null;
   startingFrom: number | null;
   base: PriceRange | null;
+  methodRange: PriceRange | null;
+  complexityMultiplier: number | null;
   lines: {
     id: string;
     title: string;
@@ -191,7 +193,17 @@ export function estimateProject(
     status: range ? "estimated" : "quote-required",
     range,
     base: valid ? base : null,
-    lines,
+    lines: valid
+      ? lines
+      : lines.map((line) => ({ ...line, range: null, included: false })),
+    methodRange: valid && validRange(method) ? method : null,
+    complexityMultiplier:
+      valid &&
+      multiplier != null &&
+      Number.isFinite(multiplier) &&
+      multiplier > 0
+        ? multiplier
+        : null,
     startingFrom:
       valid && Number.isSafeInteger(starting) && starting! >= 0
         ? starting!
@@ -203,9 +215,14 @@ export function estimateProject(
         : range
           ? "بازه تقریبی بر اساس تعرفه‌های تنظیم‌شده؛ قیمت نهایی پس از نیازسنجی مشخص می‌شود."
           : "تعرفه کامل این ترکیب هنوز تعیین نشده است؛ نیازمند بررسی و استعلام.",
-    recurring: tariffs.recurring.filter(
-      (fee) => !fee.featureId || selection.features.includes(fee.featureId),
-    ),
+    recurring: tariffs.recurring
+      .filter(
+        (fee) => !fee.featureId || selection.features.includes(fee.featureId),
+      )
+      .map((fee) => ({
+        ...fee,
+        range: valid && validRange(fee.range) ? fee.range : null,
+      })),
     tariffVersion: tariffs.version,
   };
 }

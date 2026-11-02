@@ -175,6 +175,35 @@ test("pricing: enterprise and advisory selections always require a scoped propos
     null,
   );
 });
+test("pricing: expired tariffs cannot leak stale line, method or recurring prices", () => {
+  const tariffs = fixture();
+  tariffs.validUntil = "2026-10-31";
+  tariffs.includedFeatures.corporate = ["ux"];
+  tariffs.recurring = [
+    {
+      id: "hosting",
+      title: "داده آزمون",
+      range: { minimum: 10, maximum: 20 },
+      period: "yearly",
+    },
+  ];
+  const result = estimateProject(
+    { ...selection, features: ["ux", "admin"] },
+    tariffs,
+    now,
+  );
+  assert.equal(result.range, null);
+  assert.equal(result.base, null);
+  assert.equal(result.methodRange, null);
+  assert.equal(result.complexityMultiplier, null);
+  assert.ok(
+    result.lines.every((line) => line.range === null && !line.included),
+  );
+  assert.equal(result.recurring[0].range, null);
+  tariffs.validFrom = "2026-02-30";
+  tariffs.validUntil = null;
+  assert.equal(estimateProject(selection, tariffs, now).range, null);
+});
 function request(data: object) {
   return new Request("https://bog.co.ir/api/contact", {
     method: "POST",

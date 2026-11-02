@@ -61,7 +61,10 @@ export function renderContactEmail(input: ContactEmail): {
   };
   const tableRows = rows
     .map(([label, value], index) => {
-      const direction = [2, 3, 6, 7].includes(index) || label.endsWith("نسخه تعرفه") ? "ltr" : "rtl";
+      const direction =
+        [2, 3, 6, 7].includes(index) || label.endsWith("نسخه تعرفه")
+          ? "ltr"
+          : "rtl";
       return `<tr><th scope="row" style="width:32%;padding:16px;text-align:right;vertical-align:top;border-bottom:1px solid ${theme.border};background:${theme.background};font-weight:600">${escapeEmailHtml(label)}</th><td dir="${direction}" style="padding:16px;text-align:right;vertical-align:top;border-bottom:1px solid ${theme.border};word-break:break-word;overflow-wrap:anywhere">${escapeEmailHtml(value).replace(/\r?\n/g, "<br>")}</td></tr>`;
     })
     .join("");

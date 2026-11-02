@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import { companyContact } from "../../src/content/company-profile";
+import { featuredProjectIds, portfolio } from "../../src/content/portfolio";
 
 async function ready(page: Page) {
   await page.goto("/");
@@ -21,7 +22,7 @@ test("home has Persian semantics, complete sections and honest company content",
   await expect(page.locator("#project-gallery .portfolio-card")).toHaveCount(3);
   await expect(
     page.locator("#project-gallery .project-cover-label"),
-  ).toHaveCount(3);
+  ).toHaveCount(1);
   await expect(page.locator(".stat-card")).toHaveCount(4);
   await expect(page.locator(".company-stats")).not.toContainText(
     /۳۰۰|۱۰ سال|۲۴\/۷|۹۹٪/,
@@ -160,8 +161,8 @@ test("each service opens meaningful details and passes selection to the contact 
   await expect(page.getByLabel("زمینه همکاری")).toHaveValue("virtual-try-on");
 });
 
-for (const id of ["niva-safe", "flysos", "gomrok"]) {
-  test(`featured resume project ${id} opens its real detail with accurate status and illustrated cover`, async ({
+for (const id of featuredProjectIds) {
+  test(`featured approved project ${id} opens its real detail with accurate status and disclosed image`, async ({
     page,
   }) => {
     test.setTimeout(60_000);
@@ -169,16 +170,24 @@ for (const id of ["niva-safe", "flysos", "gomrok"]) {
     await page.locator(`#project-gallery a[href="/portfolio/${id}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/portfolio/${id}$`));
     await expect(page.locator("h1")).toHaveCount(1);
+    const project = portfolio.find((item) => item.id === id)!;
     await expect(
       page.locator(".project-detail-cover figcaption"),
-    ).toContainText("تصویر واقعی رابط کاربری پروژه نیست");
-    if (id === "gomrok")
+    ).toContainText(
+      project.coverKind === "screenshot"
+        ? "نمای واقعی وب‌سایت"
+        : "تصویر واقعی رابط کاربری پروژه نیست",
+    );
+    if (project.status === "in-development")
       await expect(page.locator(".source-disclosure")).toContainText(
         "در حال توسعه",
       );
-    await expect(
-      page.getByRole("link", { name: "مشاهده وب‌سایت پروژه" }),
-    ).toHaveCount(0);
+    const website = page
+      .locator(".article-actions")
+      .getByRole("link", { name: /^مشاهده وب‌سایت/ });
+    await expect(website).toHaveCount(project.publicUrl ? 1 : 0);
+    if (project.publicUrl)
+      await expect(website).toHaveAttribute("href", project.publicUrl);
   });
 }
 

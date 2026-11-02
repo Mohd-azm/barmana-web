@@ -1,3 +1,10 @@
+.portfolio-preview {
+  min-width: 0;
+}
+.portfolio-preview > .project-website-link {
+  min-height: var(--touch-target);
+  margin-block-start: var(--space-2);
+}
 .sales-entry-points,
 .sales-benefit-grid,
 .menu-feature-columns,

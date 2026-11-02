@@ -28,9 +28,10 @@ export const metadata = pageMetadata(
 );
 
 export default function HomePage() {
-  const approvedProjects = featuredProjectIds
-    .map((id) => portfolio.find((project) => project.id === id)!)
-    .filter((project) => project.publicationApproved);
+  const approvedProjects = featuredProjectIds.flatMap((id) => {
+    const project = portfolio.find((item) => item.id === id);
+    return project?.publicationApproved ? [project] : [];
+  });
   return (
     <>
       <main id="main-content">

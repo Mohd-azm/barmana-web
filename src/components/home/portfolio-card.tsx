@@ -49,31 +49,34 @@ export function PortfolioCard({
       </article>
     );
   return (
-    <Link
-      href={`/portfolio/${encodeURIComponent(project.id)}`}
-      className="portfolio-card"
-    >
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        width={820}
-        height={530}
-        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-      />
-      {project.coverKind === "illustration" && (
-        <small className="project-cover-label">کاور مفهومی</small>
-      )}
-      <span className="portfolio-card__content">
-        <span className="portfolio-card__tag">
-          {project.status ? projectStatusLabel(project) : project.category}
+    <div className="portfolio-preview">
+      <Link
+        href={`/portfolio/${encodeURIComponent(project.id)}`}
+        className="portfolio-card"
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          width={820}
+          height={530}
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+        />
+        {project.coverKind === "illustration" && (
+          <small className="project-cover-label">کاور مفهومی</small>
+        )}
+        <span className="portfolio-card__content">
+          <span className="portfolio-card__tag">
+            {project.status ? projectStatusLabel(project) : project.category}
+          </span>
+          <strong>{project.title}</strong>
+          <span>{project.description}</span>
         </span>
-        <strong>{project.title}</strong>
-        <span>{project.description}</span>
-      </span>
-      <span className="portfolio-card__arrow">
-        <ArrowLeft size={20} aria-hidden="true" />
-      </span>
-    </Link>
+        <span className="portfolio-card__arrow">
+          <ArrowLeft size={20} aria-hidden="true" />
+        </span>
+      </Link>
+      <ProjectWebsiteLink project={project} />
+    </div>
   );
 }

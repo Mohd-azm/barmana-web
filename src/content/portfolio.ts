@@ -770,4 +770,5 @@ export const portfolio: readonly PortfolioProject[] = [
   }),
 ];
 
-export const featuredProjectIds = ["niva-safe", "flysos", "gomrok"] as const;
+// Prioritize completed company projects with real website captures; all other records retain their detail routes.
+export const featuredProjectIds = ["kth", "lalezar", "niva-safe"] as const;
