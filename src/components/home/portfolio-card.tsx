@@ -16,7 +16,10 @@ export function PortfolioCard({
   if (variant === "listing")
     return (
       <article className="project-listing-card">
-        <Link href={`/portfolio/${encodeURIComponent(project.id)}`}>
+        <Link
+          href={`/portfolio/${encodeURIComponent(project.id)}`}
+          className="project-listing-card__link"
+        >
           <div className="project-listing-card__image">
             <Image
               src={project.image}

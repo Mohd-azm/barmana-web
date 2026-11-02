@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { expectProjectWebsiteActionsInsideCards } from "./portfolio-assertions";
 import { mkdir } from "node:fs/promises";
 import {
   companyContact,
@@ -80,6 +81,7 @@ test("sales: project totals are derived consistently and new completed projects 
   await expect(
     page.locator(".project-listing-card>.project-website-link"),
   ).toHaveCount(2);
+  await expectProjectWebsiteActionsInsideCards(page);
 });
 test("sales: direct consultation has a telephone link and never opens the project form, including mobile navigation", async ({
   page,
@@ -198,17 +200,35 @@ test("sales: calculator summary is attached only with explicit consent and a sin
   await dialog
     .getByRole("button", { name: "ارسال درخواست", exact: true })
     .click();
-  await expect(dialog.locator("fieldset")).toBeDisabled();
-  await expect.poll(() => requests.length).toBe(1);
-  expect(requests[0].estimateConsent).toBe(true);
-  expect(requests[0].estimate).toMatchObject({
-    projectType: "digital-menu",
-    method: "custom",
-    features: ["ai", "chatbot"],
-    complexity: "medium",
-  });
-  expect(requests[0].service).toBe("digital-menu");
-  release();
+  try {
+    const fields = dialog.locator("fieldset");
+    await expect(fields).toHaveJSProperty("disabled", true);
+    await expect(fields).toHaveAttribute("aria-busy", "true");
+    for (const control of await fields
+      .locator("input, select, textarea, button")
+      .all())
+      await expect(control).toBeDisabled();
+    await expect.poll(() => requests.length).toBe(1);
+    // Even a repeated submit event cannot bypass the in-flight guard.
+    await dialog
+      .locator("form")
+      .evaluate((form) =>
+        form.dispatchEvent(
+          new Event("submit", { bubbles: true, cancelable: true }),
+        ),
+      );
+    expect(requests).toHaveLength(1);
+    expect(requests[0].estimateConsent).toBe(true);
+    expect(requests[0].estimate).toMatchObject({
+      projectType: "digital-menu",
+      method: "custom",
+      features: ["ai", "chatbot"],
+      complexity: "medium",
+    });
+    expect(requests[0].service).toBe("digital-menu");
+  } finally {
+    release();
+  }
   await expect(dialog.getByRole("status")).toContainText("پذیرفته شد");
 });
 test("sales: a request without consent omits selections and an interrupted network preserves the form", async ({

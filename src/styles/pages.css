@@ -498,11 +498,20 @@
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
-.project-listing-card > a,
+.project-listing-card {
+  display: flex;
+  flex-direction: column;
+}
+.project-listing-card > .project-listing-card__link,
 .blog-card > a {
   display: flex;
-  height: 100%;
   flex-direction: column;
+}
+.project-listing-card__link {
+  flex: 1;
+}
+.blog-card > a {
+  height: 100%;
 }
 .project-listing-card__image,
 .blog-card__image {

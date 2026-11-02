@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { expectProjectWebsiteActionsInsideCards } from "./portfolio-assertions";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 test.setTimeout(60_000);
@@ -166,6 +167,8 @@ for (const target of pages) {
             })),
         );
       expect(escaped).toEqual([]);
+      if (target.path === "portfolio" || target.path === "about")
+        await expectProjectWebsiteActionsInsideCards(page);
       if (target.path === "about") {
         const label = await page
           .locator(".story-visual figcaption")

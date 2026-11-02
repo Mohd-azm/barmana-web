@@ -65,7 +65,7 @@
   margin: 0;
 }
 .project-listing-card > .project-website-link {
-  margin: 0 var(--space-6) var(--space-5);
+  margin: 0 var(--space-5) var(--space-4);
   min-height: var(--touch-target);
 }
 .project-listing-card__image {
