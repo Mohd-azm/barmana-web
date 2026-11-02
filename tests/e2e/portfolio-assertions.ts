@@ -27,5 +27,11 @@ export async function expectProjectWebsiteActionsInsideCards(page: Page) {
       usable,
       "The complete website action must fit inside its card and be hit-testable",
     ).toBe(true);
+    const detailLink = link
+      .locator("..")
+      .locator(".project-listing-card__link");
+    await detailLink.press("Tab");
+    await expect(link).toBeFocused();
+    await link.evaluate((element) => (element as HTMLElement).blur());
   }
 }

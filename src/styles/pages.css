@@ -498,6 +498,12 @@
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
+.project-listing-card:focus-within,
+.blog-card:focus-within,
+.team-card:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
 .project-listing-card {
   display: flex;
   flex-direction: column;
