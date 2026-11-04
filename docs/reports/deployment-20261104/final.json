@@ -1,0 +1,8 @@
+{
+  "service": "active",
+  "release": "/srv/barmana/bog.co.ir/releases/20261104104809Z-8a5527f",
+  "sourceCommit": "8a5527f0ff9bb8041d74b9b3499d6b088e87122a",
+  "candidateStopped": true,
+  "previousReleaseRetained": true,
+  "noNginxOrDnsChanges": true
+}

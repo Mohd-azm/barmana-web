@@ -1,0 +1,303 @@
+npm WARN deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+npm WARN deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 490 packages in 35s
+
+> barmana-web@1.0.0 test:unit
+> tsx --test tests/unit/*.test.ts
+
+TAP version 13
+# Subtest: Persian search normalizes Arabic letters, diacritics, digits and joiners
+ok 1 - Persian search normalizes Arabic letters, diacritics, digits and joiners
+  ---
+  duration_ms: 3.988073
+  type: 'test'
+  ...
+# Subtest: pagination calculates from real counts, clamps pages and handles zero records
+ok 2 - pagination calculates from real counts, clamps pages and handles zero records
+  ---
+  duration_ms: 3.645302
+  type: 'test'
+  ...
+# Subtest: URL query validation rejects unknown filters, unavailable sort and excessive input
+ok 3 - URL query validation rejects unknown filters, unavailable sort and excessive input
+  ---
+  duration_ms: 1.186828
+  type: 'test'
+  ...
+# Subtest: contact validation accepts Persian/Arabic digits and rejects invalid or oversized input
+ok 4 - contact validation accepts Persian/Arabic digits and rejects invalid or oversized input
+  ---
+  duration_ms: 2.139489
+  type: 'test'
+  ...
+# Subtest: only source-approved project records are published; no articles, people or history are invented
+ok 5 - only source-approved project records are published; no articles, people or history are invented
+  ---
+  duration_ms: 0.866105
+  type: 'test'
+  ...
+# Subtest: canonical URLs require a configured HTTPS origin
+ok 6 - canonical URLs require a configured HTTPS origin
+  ---
+  duration_ms: 1.984854
+  type: 'test'
+  ...
+# Subtest: contact: server validates, normalizes Persian digits and sends only once for the same request
+ok 7 - contact: server validates, normalizes Persian digits and sends only once for the same request
+  ---
+  duration_ms: 111.44516
+  type: 'test'
+  ...
+# Subtest: contact: duplicate concurrent submission cannot create a second email
+ok 8 - contact: duplicate concurrent submission cannot create a second email
+  ---
+  duration_ms: 24.907244
+  type: 'test'
+  ...
+# Subtest: contact: missing mail configuration returns a real unavailable state without sending
+ok 9 - contact: missing mail configuration returns a real unavailable state without sending
+  ---
+  duration_ms: 2.205021
+  type: 'test'
+  ...
+# Subtest: contact: delivery errors never become success or trigger an automatic duplicate
+ok 10 - contact: delivery errors never become success or trigger an automatic duplicate
+  ---
+  duration_ms: 4.633872
+  type: 'test'
+  ...
+# Subtest: contact: origins, content types, malformed JSON and oversized bodies are rejected
+ok 11 - contact: origins, content types, malformed JSON and oversized bodies are rejected
+  ---
+  duration_ms: 5.644091
+  type: 'test'
+  ...
+# Subtest: contact: honeypots, forged headers, unknown fields and invalid form values never reach mail
+ok 12 - contact: honeypots, forged headers, unknown fields and invalid form values never reach mail
+  ---
+  duration_ms: 9.468165
+  type: 'test'
+  ...
+# Subtest: contact: contact topics are validated independently from service IDs
+ok 13 - contact: contact topics are validated independently from service IDs
+  ---
+  duration_ms: 7.263894
+  type: 'test'
+  ...
+# Subtest: contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling
+ok 14 - contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling
+  ---
+  duration_ms: 6.731149
+  type: 'test'
+  ...
+# Subtest: contact: HTML emails use a readable RTL table and escape all visitor-controlled text
+ok 15 - contact: HTML emails use a readable RTL table and escape all visitor-controlled text
+  ---
+  duration_ms: 2.730919
+  type: 'test'
+  ...
+# Subtest: portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants
+ok 16 - portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants
+  ---
+  duration_ms: 188.711827
+  type: 'test'
+  ...
+# Subtest: pricing: public starting prices share the engine's validity rules
+ok 17 - pricing: public starting prices share the engine's validity rules
+  ---
+  duration_ms: 5.946654
+  type: 'test'
+  ...
+# Subtest: pricing: absent company tariffs never become invented prices; the menu amount is starting-only
+ok 18 - pricing: absent company tariffs never become invented prices; the menu amount is starting-only
+  ---
+  duration_ms: 1.646512
+  type: 'test'
+  ...
+# Subtest: pricing: approved ranges and complexity factors calculate the exact minimum and maximum
+ok 19 - pricing: approved ranges and complexity factors calculate the exact minimum and maximum
+  ---
+  duration_ms: 4.206242
+  type: 'test'
+  ...
+# Subtest: pricing: duplicates and included features are not billed twice
+ok 20 - pricing: duplicates and included features are not billed twice
+  ---
+  duration_ms: 0.693678
+  type: 'test'
+  ...
+# Subtest: pricing: prerequisites are normalized and removing them removes dependent choices
+ok 21 - pricing: prerequisites are normalized and removing them removes dependent choices
+  ---
+  duration_ms: 1.573569
+  type: 'test'
+  ...
+# Subtest: pricing: incompatible methods, unrelated features and client-injected prices are rejected
+ok 22 - pricing: incompatible methods, unrelated features and client-injected prices are rejected
+  ---
+  duration_ms: 0.564527
+  type: 'test'
+  ...
+# Subtest: pricing: expired, future, invalid and overflowing configuration fails closed
+ok 23 - pricing: expired, future, invalid and overflowing configuration fails closed
+  ---
+  duration_ms: 1.793622
+  type: 'test'
+  ...
+# Subtest: pricing: enterprise and advisory selections always require a scoped proposal
+ok 24 - pricing: enterprise and advisory selections always require a scoped proposal
+  ---
+  duration_ms: 1.066239
+  type: 'test'
+  ...
+# Subtest: pricing: expired tariffs cannot leak stale line, method or recurring prices
+ok 25 - pricing: expired tariffs cannot leak stale line, method or recurring prices
+  ---
+  duration_ms: 1.404996
+  type: 'test'
+  ...
+# Subtest: pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint
+ok 26 - pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint
+  ---
+  duration_ms: 114.280986
+  type: 'test'
+  ...
+# Subtest: all 32 profile entries are represented exactly once and preserve attribution and status
+ok 27 - all 32 profile entries are represented exactly once and preserve attribution and status
+  ---
+  duration_ms: 5.888563
+  type: 'test'
+  ...
+# Subtest: published statistics are consistent and never convert team history into company founding or contracts
+ok 28 - published statistics are consistent and never convert team history into company founding or contracts
+  ---
+  duration_ms: 0.686108
+  type: 'test'
+  ...
+# Subtest: all nine resume service groups and the approved sales service have source coverage
+ok 29 - all nine resume service groups and the approved sales service have source coverage
+  ---
+  duration_ms: 1.002983
+  type: 'test'
+  ...
+# Subtest: the exact verified contact channels are centralized without an invented address or map
+ok 30 - the exact verified contact channels are centralized without an invented address or map
+  ---
+  duration_ms: 0.426573
+  type: 'test'
+  ...
+# Subtest: the logo source is byte-identical and all icon derivatives preserve its complete square image
+ok 31 - the logo source is byte-identical and all icon derivatives preserve its complete square image
+  ---
+  duration_ms: 105.363533
+  type: 'test'
+  ...
+# Subtest: sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records
+ok 32 - sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records
+  ---
+  duration_ms: 4.968156
+  type: 'test'
+  ...
+# Subtest: sales content: new projects preserve exactly the company-confirmed facts and verified destinations
+ok 33 - sales content: new projects preserve exactly the company-confirmed facts and verified destinations
+  ---
+  duration_ms: 1.948712
+  type: 'test'
+  ...
+# Subtest: sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification
+ok 34 - sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification
+  ---
+  duration_ms: 0.741699
+  type: 'test'
+  ...
+# Subtest: articles: unpublished, draft, future and invalid records are excluded without inventing production articles
+ok 35 - articles: unpublished, draft, future and invalid records are excluded without inventing production articles
+  ---
+  duration_ms: 0.679981
+  type: 'test'
+  ...
+# Subtest: articles: reading time, update dates and heading anchors are deterministic and safe
+ok 36 - articles: reading time, update dates and heading anchors are deterministic and safe
+  ---
+  duration_ms: 1.130177
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5146.13702
+
+> barmana-web@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> barmana-web@1.0.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 66ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 11.9s
+  Running TypeScript ...
+  Finished TypeScript in 12.0s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/59) ...
+  Generating static pages using 7 workers (14/59) 
+  Generating static pages using 7 workers (29/59) 
+  Generating static pages using 7 workers (44/59) 
+✓ Generating static pages using 7 workers (59/59) in 3.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ƒ /blog
+├ ● /blog/[slug]
+├ ƒ /contact
+├ ○ /manifest.webmanifest
+├ ƒ /portfolio
+├   /portfolio/[slug]
+│ ├ ● /portfolio/kth
+│ ├ ● /portfolio/lalezar
+│ ├ ● /portfolio/gomrok
+│ └ ● [+31 more paths]
+├ ƒ /pricing-calculator
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website
+│ ├ ● /services/backend
+│ ├ ● /services/portal
+│ └ ● [+9 more paths]
+├ ○ /services/digital-menu
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> barmana-web@1.0.0 package:runtime
+> node scripts/package-runtime.mjs
+
+{
+  "runtime": "/srv/barmana/bog.co.ir/builds/20261104104809Z-8a5527f/.next/standalone",
+  "application": "barmana-web",
+  "domain": "bog.co.ir",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v22.22.1",
+  "commit": null,
+  "linuxArtifact": true,
+  "note": "Built natively on Linux."
+}

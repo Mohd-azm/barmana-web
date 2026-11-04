@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "pages": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200,
+    "/pricing-calculator": 200,
+    "/services/digital-menu": 200,
+    "/portfolio/kth": 200,
+    "/portfolio/lalezar": 200
+  },
+  "api": {
+    "crossOrigin": 403,
+    "invalidFields": 422,
+    "unconsentedEstimate": 422
+  },
+  "realMailSent": false
+}

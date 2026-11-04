@@ -1,0 +1,22 @@
+{
+  "activatedAt": "2026-11-04T11:00:48.338436+00:00",
+  "commit": "8a5527f0ff9bb8041d74b9b3499d6b088e87122a",
+  "release": "/srv/barmana/bog.co.ir/releases/20261104104809Z-8a5527f",
+  "previousRelease": "/srv/barmana/bog.co.ir/releases/20261027204023Z-e04a547",
+  "publicPages": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200,
+    "/pricing-calculator": 200,
+    "/services/digital-menu": 200,
+    "/portfolio/kth": 200,
+    "/portfolio/lalezar": 200
+  },
+  "service": "active",
+  "nginxModified": false,
+  "existingServiceConfigurationModified": false,
+  "rollbackAvailable": true
+}

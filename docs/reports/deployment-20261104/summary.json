@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "requestedDate": "2026-11-04",
+  "url": "https://bog.co.ir/",
+  "sourceCommit": "8a5527f0ff9bb8041d74b9b3499d6b088e87122a",
+  "release": "/srv/barmana/bog.co.ir/releases/20261104104809Z-8a5527f",
+  "sourceArchiveSha256": "32f212363e5b3f372e0e251e033ee0276351194545a462d5c0ac4c3cda763d2f",
+  "sourceArchiveScope": "Tracked application, assets, tests and build configuration; documentation screenshots excluded",
+  "nativeLinuxBuild": true,
+  "node": "v22.22.1",
+  "linuxUnitTests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "linuxLint": "PASS",
+  "linuxBuild": "PASS",
+  "liveBrowser": {
+    "startTime": "2026-11-04T11:03:59.703Z",
+    "duration": 125188.742,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "passed": 16
+  },
+  "publicRoutes": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200,
+    "/pricing-calculator": 200,
+    "/services/digital-menu": 200,
+    "/portfolio/kth": 200,
+    "/portfolio/lalezar": 200
+  },
+  "smtp": {
+    "smtpAuthenticated": true,
+    "tlsVerified": true,
+    "realMailSent": false
+  },
+  "productionVulnerabilities": 0,
+  "isolation": {
+    "nginxFiles": 38,
+    "unitFiles": 98,
+    "otherDomains": 49,
+    "changedNginx": [],
+    "changedExistingUnits": [],
+    "changedDomainStatuses": [],
+    "unexpectedStoppedServices": {}
+  },
+  "rollbackAvailable": true,
+  "candidateStopped": true,
+  "sourcePushed": false,
+  "performanceRemeasured": false,
+  "screenshots": "docs/screenshots/deployment-20261104"
+}
