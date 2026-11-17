@@ -1,0 +1,271 @@
+{
+  "at": "2026-11-17T15:20:42.987Z",
+  "article": {
+    "id": "2683870a-2a01-408e-a5c2-99ec706e4faf",
+    "title": "تحول دیجیتال کسب‌وکار چیست و از کجا باید شروع کرد؟",
+    "url": "https://bog.co.ir/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A7%D8%B2-%DA%A9%D8%AC%D8%A7-%D8%B4%D8%B1%D9%88%D8%B9-%DA%A9%D9%86%DB%8C%D9%85",
+    "publishedAt": "2026-11-17T15:14:31.295Z",
+    "language": "fa",
+    "words": 2199,
+    "sections": 5,
+    "images": 7,
+    "sourceCount": 4
+  },
+  "cms": {
+    "publishedArticles": 1,
+    "mediaCount": 7,
+    "anonymousAdminStatus": 401,
+    "mustChangePassword": false,
+    "passwordChangeInvoked": false
+  },
+  "queue": {
+    "ownerTopics": 60,
+    "published": 1,
+    "remaining": 59,
+    "nextFaDay": "2026-11-18",
+    "nextEnDay": "2026-11-18"
+  },
+  "images": [
+    {
+      "id": "833dd7a6-7172-47fe-a8ed-30c650fa2be9",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 25550
+    },
+    {
+      "id": "833dd7a6-7172-47fe-a8ed-30c650fa2be9",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 67826
+    },
+    {
+      "id": "833dd7a6-7172-47fe-a8ed-30c650fa2be9",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 143804
+    },
+    {
+      "id": "cf48746e-0acb-4a79-93df-26cc379bc5c4",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 22192
+    },
+    {
+      "id": "cf48746e-0acb-4a79-93df-26cc379bc5c4",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 64804
+    },
+    {
+      "id": "cf48746e-0acb-4a79-93df-26cc379bc5c4",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 158612
+    },
+    {
+      "id": "e25f735f-f6b4-4342-ad83-2bf3dfd2a7d0",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 22222
+    },
+    {
+      "id": "e25f735f-f6b4-4342-ad83-2bf3dfd2a7d0",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 54086
+    },
+    {
+      "id": "e25f735f-f6b4-4342-ad83-2bf3dfd2a7d0",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 107660
+    },
+    {
+      "id": "4f2cc2f6-2488-446d-a306-a252bbae184b",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 24766
+    },
+    {
+      "id": "4f2cc2f6-2488-446d-a306-a252bbae184b",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 59624
+    },
+    {
+      "id": "4f2cc2f6-2488-446d-a306-a252bbae184b",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 124166
+    },
+    {
+      "id": "e0e78c59-1222-4707-8704-5222d2408d99",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 21072
+    },
+    {
+      "id": "e0e78c59-1222-4707-8704-5222d2408d99",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 50566
+    },
+    {
+      "id": "e0e78c59-1222-4707-8704-5222d2408d99",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 102892
+    },
+    {
+      "id": "291ddd70-6d70-4f66-85f1-9ac4889a23a0",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 200,
+      "bytes": 21456
+    },
+    {
+      "id": "291ddd70-6d70-4f66-85f1-9ac4889a23a0",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 400,
+      "bytes": 58524
+    },
+    {
+      "id": "291ddd70-6d70-4f66-85f1-9ac4889a23a0",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 667,
+      "bytes": 126576
+    },
+    {
+      "id": "d1f43e48-6f77-4041-a9c5-8b209e06f3d3",
+      "size": 480,
+      "status": 200,
+      "width": 480,
+      "height": 270,
+      "bytes": 29516
+    },
+    {
+      "id": "d1f43e48-6f77-4041-a9c5-8b209e06f3d3",
+      "size": 960,
+      "status": 200,
+      "width": 960,
+      "height": 540,
+      "bytes": 74744
+    },
+    {
+      "id": "d1f43e48-6f77-4041-a9c5-8b209e06f3d3",
+      "size": 1600,
+      "status": 200,
+      "width": 1600,
+      "height": 900,
+      "bytes": 155512
+    }
+  ],
+  "internal": [
+    {
+      "path": "/blog",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "status": 200
+    },
+    {
+      "path": "/services/backend",
+      "status": 200
+    },
+    {
+      "path": "/pricing-calculator",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "status": 200
+    }
+  ],
+  "provenance": [
+    {
+      "role": "cover",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/cover.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "دو مدیر کسب‌وکار در حال بررسی سفارش‌های کاغذی و سامانه دیجیتال روی لپ‌تاپ"
+    },
+    {
+      "role": "banner",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/banner.png",
+      "width": 1942,
+      "height": 809,
+      "alt": "محیط یک کسب‌وکار توزیعی با لپ‌تاپ و آماده‌سازی مرسوله‌ها"
+    },
+    {
+      "role": "section-1",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/section-1.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "اسکنر، فرم کاغذی، تلفن و لپ‌تاپ روی میز کار"
+    },
+    {
+      "role": "section-2",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/section-2.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "همکاران در حال ترسیم مسیر انجام کار روی کاغذ و یادداشت‌ها"
+    },
+    {
+      "role": "section-3",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/section-3.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "کارمند در حال آزمایش ثبت مرسوله با اسکنر و تبلت"
+    },
+    {
+      "role": "section-4",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/section-4.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "میز برنامه‌ریزی با تقویم، یادداشت‌ها و برگه‌های مرحله‌بندی"
+    },
+    {
+      "role": "section-5",
+      "file": "E:/brm-web/.local/editorial/2026-11-17/fa/images/section-5.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "دو همکار در حال مقایسه گزارش روی نمایشگر و یادداشت‌های کاری"
+    }
+  ]
+}

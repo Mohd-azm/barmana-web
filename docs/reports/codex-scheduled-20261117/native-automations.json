@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-17T15:35:17.274Z",
+  "tasks": [
+    {
+      "id": "codex",
+      "name": "آماده‌سازی مقالات بارمانا با Codex",
+      "kind": "heartbeat",
+      "status": "ACTIVE",
+      "target_thread_id": "01a17c47-1fa3-79d2-9c64-f85144f1f187"
+    },
+    {
+      "id": "automation-2",
+      "name": "انتشار فارسی بارمانا در ۱۲ تهران",
+      "kind": "heartbeat",
+      "status": "ACTIVE",
+      "target_thread_id": "01a17c47-1fa3-79d2-9c64-f85144f1f187"
+    },
+    {
+      "id": "automation-3",
+      "name": "انتشار انگلیسی بارمانا در ۱۲ لندن",
+      "kind": "heartbeat",
+      "status": "ACTIVE",
+      "target_thread_id": "01a17c47-1fa3-79d2-9c64-f85144f1f187"
+    },
+    {
+      "id": "automation",
+      "name": "انتشار محتوای یک‌ماههٔ ایتای بارمانا",
+      "kind": "heartbeat",
+      "status": "PAUSED",
+      "target_thread_id": "01a17c72-e878-77d1-b086-16c286eb38ce"
+    }
+  ]
+}

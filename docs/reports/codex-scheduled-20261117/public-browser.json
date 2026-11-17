@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-17T15:15:39.766Z",
+  "results": [
+    {
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "images": 7,
+      "mainSections": 5,
+      "overflow": false,
+      "formCount": 1,
+      "canonical": "https://bog.co.ir/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A7%D8%B2-%DA%A9%D8%AC%D8%A7-%D8%B4%D8%B1%D9%88%D8%B9-%DA%A9%D9%86%DB%8C%D9%85",
+      "language": "fa"
+    },
+    {
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "images": 7,
+      "mainSections": 5,
+      "overflow": false,
+      "formCount": 1,
+      "canonical": "https://bog.co.ir/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A7%D8%B2-%DA%A9%D8%AC%D8%A7-%D8%B4%D8%B1%D9%88%D8%B9-%DA%A9%D9%86%DB%8C%D9%85",
+      "language": "fa"
+    },
+    {
+      "width": 375,
+      "status": 200,
+      "h1": 1,
+      "images": 7,
+      "mainSections": 5,
+      "overflow": false,
+      "formCount": 1,
+      "canonical": "https://bog.co.ir/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A7%D8%B2-%DA%A9%D8%AC%D8%A7-%D8%B4%D8%B1%D9%88%D8%B9-%DA%A9%D9%86%DB%8C%D9%85",
+      "language": "fa"
+    }
+  ],
+  "failures": []
+}

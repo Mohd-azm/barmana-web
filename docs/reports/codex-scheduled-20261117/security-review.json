@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-17T15:35:17.724Z",
+  "filesScanned": 18,
+  "knownCredentialMatches": [],
+  "privateCredentialOutsideRepository": true,
+  "csrfAndHttpsOriginPreserved": true,
+  "scriptShell": false,
+  "pathAndMediaLimitsReviewed": true,
+  "immutableCmsVersionAndPackageHash": true,
+  "exclusiveRunnerMutex": true
+}
