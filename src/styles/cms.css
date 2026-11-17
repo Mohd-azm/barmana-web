@@ -24,6 +24,7 @@
   margin: var(--space-8) 0;
 }
 .cms-prose figure img {
+  display: inline-block;
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-card);

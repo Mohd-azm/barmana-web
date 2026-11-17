@@ -46,6 +46,7 @@ import { normalizeSlug, validSlug } from "../../src/lib/cms/slug";
 import { seoChecklist } from "../../src/lib/cms/seo";
 import { cmsRedirectOrigin } from "../../src/server/cms/config";
 import { emptySeo, type CmsArticle } from "../../src/lib/cms/types";
+import { POST } from "../../src/app/api/admin/[...path]/route";
 const dir = mkdtempSync(join(tmpdir(), "barmana-cms-"));
 process.env.CMS_DATA_DIR = dir;
 let userId: string,
@@ -127,6 +128,46 @@ test("CMS: origin checks reject missing, foreign and cross-site origins", () => 
       headers: { origin: "https://bog.co.ir" },
     }),
   );
+});
+
+test("CMS: login API rejects non-string credentials before hashing or sessions", async () => {
+  for (const credentials of [
+    { username: { toString: null }, password: "invalid" },
+    { username: "administrator", password: ["invalid"] },
+  ]) {
+    const response = await POST(
+      new Request("https://bog.co.ir/api/admin/login", {
+        method: "POST",
+        headers: {
+          origin: "https://bog.co.ir",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(credentials),
+      }),
+      { params: Promise.resolve({ path: ["login"] }) },
+    );
+    assert.equal(response.status, 422);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+});
+
+test("CMS: login API enforces a small streaming payload limit", async () => {
+  const response = await POST(
+    new Request("https://bog.co.ir/api/admin/login", {
+      method: "POST",
+      headers: {
+        origin: "https://bog.co.ir",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        username: "administrator",
+        password: "x".repeat(4096),
+      }),
+    }),
+    { params: Promise.resolve({ path: ["login"] }) },
+  );
+  assert.equal(response.status, 413);
+  assert.equal(response.headers.get("set-cookie"), null);
 });
 test("CMS: redirects use the configured official origin and only explicit loopback development overrides", () => {
   const oldOrigin = process.env.CMS_ORIGIN,

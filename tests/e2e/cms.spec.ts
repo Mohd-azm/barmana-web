@@ -17,11 +17,11 @@ async function saved(page: Page) {
       .first(),
   ).toBeVisible({ timeout: 25000 });
 }
-async function media(page: Page, place: string) {
+async function media(page: Page, place: string, width = 1280) {
   await page.getByRole("button", { name: place, exact: true }).click();
   const dialog = page.getByRole("dialog");
   const buffer = await sharp({
-    create: { width: 1280, height: 800, channels: 3, background: "#052847" },
+    create: { width, height: 800, channels: 3, background: "#052847" },
   })
     .png()
     .toBuffer();
@@ -129,7 +129,17 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
   await saved(page);
   await page.getByRole("textbox", { name: "متن مقاله", exact: true }).click();
   await page.keyboard.press("Control+End");
-  await media(page, "افزودن تصویر");
+  await media(page, "افزودن تصویر", 320);
+  await page.locator(".cms-tiptap figure img").click();
+  await page.getByRole("button", { name: "وسط‌چین", exact: true }).click();
+  await expect(page.locator(".cms-tiptap figure")).toHaveCSS(
+    "text-align",
+    "center",
+  );
+  await expect(page.locator(".cms-tiptap figure img")).toHaveCSS(
+    "display",
+    "inline-block",
+  );
   await saved(page);
   await page.locator(".cms-block-outline summary").click();
   expect(
@@ -161,6 +171,17 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
   await saved(page);
   await page.getByRole("button", { name: "پیش‌نمایش", exact: true }).click();
   await expect(page.locator(".cms-preview-notice")).toBeVisible();
+  const figure = page.locator(".cms-prose figure");
+  await expect(figure).toHaveCSS("text-align", "center");
+  const figureBox = await figure.boundingBox(),
+    imageBox = await figure.locator("img").boundingBox();
+  expect(figureBox).not.toBeNull();
+  expect(imageBox).not.toBeNull();
+  expect(
+    Math.abs(
+      imageBox!.x + imageBox!.width / 2 - figureBox!.x - figureBox!.width / 2,
+    ),
+  ).toBeLessThan(2);
   await expect(
     page.getByRole("heading", { level: 1, name: titleFa }),
   ).toBeVisible();
@@ -173,6 +194,7 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
   expect(response.status()).toBe(200);
   let html = await response.text();
   expect(html).toContain(contentFa);
+  expect(html).toContain('<figure style="text-align:center">');
   expect(html).toContain('"@type":"BlogPosting"');
   expect(html).toContain('"@type":"BreadcrumbList"');
   expect(html).toContain('name="twitter:card"');
@@ -217,9 +239,9 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
     maxRedirects: 0,
   });
   expect(response.status()).toBe(301);
-  expect(new URL(response.headers().location).origin).toBe(
-    "http://127.0.0.1:3316",
-  );
+  expect(
+    new URL(response.headers().location, "http://127.0.0.1:3316").origin,
+  ).toBe("http://127.0.0.1:3316");
   const poisoned = await request.get(`/${encodeURIComponent(slugFa)}`, {
     maxRedirects: 0,
     headers: {
@@ -228,9 +250,9 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
     },
   });
   expect(poisoned.status()).toBe(301);
-  expect(new URL(poisoned.headers().location).origin).toBe(
-    "http://127.0.0.1:3316",
-  );
+  expect(
+    new URL(poisoned.headers().location, "http://127.0.0.1:3316").origin,
+  ).toBe("http://127.0.0.1:3316");
   expect(decodeURIComponent(response.headers().location)).toContain(
     "نامک-جدید-آزمون-فارسی",
   );

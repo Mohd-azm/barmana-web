@@ -50,11 +50,13 @@ async function handle(
       request.method === "POST"
     ) {
       checkOrigin(request);
-      const data = await jsonBody(request);
-      const session = await login(
-        String(data.username || "").toLowerCase(),
-        String(data.password || ""),
-      );
+      const data = await jsonBody(request, 4096);
+      if (
+        typeof data.username !== "string" ||
+        typeof data.password !== "string"
+      )
+        throw new CmsValidationError("نام کاربری و رمز عبور را وارد کنید.");
+      const session = await login(data.username.toLowerCase(), data.password);
       await setSessionCookie(session.token);
       return cmsJson({ ok: true });
     }
@@ -77,7 +79,7 @@ async function handle(
       path.length === 1 &&
       request.method === "POST"
     ) {
-      const body = await jsonBody(request);
+      const body = await jsonBody(request, 4096);
       const next = await changePassword(
         session.user.id,
         body.current as string,

@@ -20,10 +20,18 @@ const CmsImage = Image.extend({
       textAlign: { default: null },
     };
   },
-  renderHTML({ HTMLAttributes }) {
+  renderHTML({ node, HTMLAttributes }) {
+    const alignment = ["left", "right", "center", "justify"].includes(
+      node.attrs.textAlign,
+    )
+      ? node.attrs.textAlign
+      : null;
     return [
       "figure",
-      { "data-media-id": HTMLAttributes.mediaId },
+      {
+        "data-media-id": HTMLAttributes.mediaId,
+        ...(alignment ? { style: `text-align: ${alignment}` } : {}),
+      },
       [
         "img",
         {

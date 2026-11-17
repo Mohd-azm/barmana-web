@@ -266,6 +266,7 @@
   padding-inline: var(--space-4);
 }
 .cms-tiptap img {
+  display: inline-block;
   width: auto;
   max-width: 100%;
   height: auto;

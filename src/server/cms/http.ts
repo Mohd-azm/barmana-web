@@ -29,11 +29,14 @@ export async function boundedBody(
 }
 export async function jsonBody(
   request: Request,
+  limit?: number,
 ): Promise<Record<string, unknown>> {
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     throw new CmsValidationError("نوع درخواست معتبر نیست.", 415);
   try {
-    const value = JSON.parse((await boundedBody(request)).toString("utf8"));
+    const value = JSON.parse(
+      (await boundedBody(request, limit)).toString("utf8"),
+    );
     if (!value || typeof value !== "object" || Array.isArray(value))
       throw new Error();
     return value;
