@@ -4,6 +4,7 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  testIgnore: "cms.spec.ts",
   globalSetup: "./tests/global-setup.ts",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
@@ -17,6 +18,7 @@ export default defineConfig({
     ["json", { outputFile: "docs/reports/playwright-results.json" }],
   ],
   use: {
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
     baseURL,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

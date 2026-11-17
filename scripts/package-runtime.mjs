@@ -13,6 +13,15 @@ await cp(resolve(workspace, "public"), resolve(runtime, "public"), {
 await cp(resolve(workspace, ".next/static"), resolve(runtime, ".next/static"), {
   recursive: true,
 });
+// Native image libraries load adjacent DLL/SO files dynamically; tracing the .node
+// entry alone is insufficient on Windows and some Linux distributions.
+await cp(
+  resolve(workspace, "node_modules/@img"),
+  resolve(runtime, "node_modules/@img"),
+  // A fresh build creates a fresh standalone tree. On subsequent starts do not
+  // overwrite an already loaded DLL when another local verification server runs.
+  { recursive: true, force: false },
+);
 await mkdir(resolve(runtime, ".next/cache"), { recursive: true });
 let commit = null;
 try {

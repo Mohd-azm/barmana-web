@@ -6,6 +6,9 @@ import { approvedArticles, articleCategories } from "@/content/publications";
 import { readCatalogState } from "@/lib/catalog-state";
 import { pageMetadata } from "@/lib/metadata";
 import { validViewCount } from "@/lib/articles";
+import { allPublicArticles, asBlogPost } from "@/server/cms/public";
+import { taxonomy } from "@/server/cms/articles";
+export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
   "وبلاگ",
   "دانش طراحی سایت، توسعه وب، سئو و فناوری؛ یادداشت‌ها و تجربه‌های قابل انتشار بارمانا.",
@@ -17,22 +20,37 @@ export default async function BlogPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
+  const published = [
+    ...approvedArticles,
+    ...allPublicArticles().map(asBlogPost),
+  ];
+  const categories = [
+    ...articleCategories,
+    ...taxonomy()
+      .filter(
+        (t) =>
+          t.kind === "category" &&
+          !articleCategories.some((c) => c.id === t.id),
+      )
+      .map((t) => ({ id: t.id, title: t.name })),
+  ];
   const query = new URLSearchParams(
     Object.entries(params).filter(
       (entry): entry is [string, string] => typeof entry[1] === "string",
     ),
   );
   const allowPopular =
-    approvedArticles.length > 0 &&
-    approvedArticles.every((a) => validViewCount(a.verifiedViews));
+    published.length > 0 &&
+    published.every((a) => validViewCount(a.verifiedViews));
   return (
     <main id="main-content" className="inner-page">
       <PageHero content={pageContent.blog} />
       <BlogCatalog
-        articles={approvedArticles}
+        articles={published}
+        categories={categories}
         initial={readCatalogState(
           query,
-          articleCategories.map((c) => c.id),
+          categories.map((c) => c.id),
           allowPopular,
         )}
       />

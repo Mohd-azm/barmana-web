@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ContactButton } from "@/components/providers/site-interactions";
 import { navigation } from "@/content/site";
+import { isCmsArticlePath } from "@/lib/cms/slug";
 
 function NavigationItems({
   active,
@@ -70,7 +71,7 @@ export function SiteHeader() {
       item.href === "/"
         ? pathname === "/"
         : pathname === item.href || pathname.startsWith(`${item.href}/`),
-    )?.href ?? "";
+    )?.href ?? (isCmsArticlePath(pathname) ? "/blog" : "");
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);

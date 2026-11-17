@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "cms": "tsx scripts/cms.ts",
+    "cms:bundle": "node scripts/build-cms-cli.mjs",
+    "test:cms": "playwright test --config playwright.cms.config.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "check:project-links": "tsx scripts/check-project-websites.ts",
     "dev": "next dev --hostname 127.0.0.1",
@@ -21,11 +24,19 @@
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "5.3.0",
+    "@node-rs/argon2": "2.2.2",
+    "@tiptap/extension-image": "3.34.0",
+    "@tiptap/extension-table": "3.34.0",
+    "@tiptap/extension-text-align": "3.34.0",
+    "@tiptap/pm": "3.34.0",
+    "@tiptap/react": "3.34.0",
+    "@tiptap/starter-kit": "3.34.0",
     "lucide-react": "^0.577.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "nodemailer": "10.2.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
@@ -36,11 +47,10 @@
     "@types/react-dom": "^19.2.0",
     "esbuild": "0.28.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "lighthouse": "^13.0.0",
     "postcss": "^8.5.6",
     "prettier": "3.9.10",
-    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "^5.9.3"

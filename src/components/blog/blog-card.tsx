@@ -14,8 +14,12 @@ export function BlogCard({
   if (!isArticlePublished(article)) return null;
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <article className="blog-card">
-      <Link href={`/blog/${encodeURIComponent(article.slug)}`}>
+    <article
+      className="blog-card"
+      lang={article.language}
+      dir={article.language === "en" ? "ltr" : "rtl"}
+    >
+      <Link href={article.href || `/blog/${encodeURIComponent(article.slug)}`}>
         <div className="blog-card__image">
           <OptimizedImage
             src={article.image}
@@ -24,12 +28,23 @@ export function BlogCard({
             height={530}
           />
           <span>
-            {articleCategories.find((c) => c.id === article.categoryId)?.title}
+            {article.categoryTitle ||
+              articleCategories.find((c) => c.id === article.categoryId)?.title}
           </span>
         </div>
         <div className="blog-card__body">
           <Heading>{article.title}</Heading>
           <p>{article.excerpt}</p>
+          {article.author && (
+            <p className="cms-card-author">{article.author}</p>
+          )}
+          {!!article.tags?.length && (
+            <div className="cms-tags">
+              {article.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          )}
           <div className="article-date">
             <CalendarDays size={15} aria-hidden="true" />
             <time dateTime={article.publishedAt}>

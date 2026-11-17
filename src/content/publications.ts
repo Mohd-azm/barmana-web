@@ -34,6 +34,10 @@ export type ArticleBlock =
   | { type: "list"; items: readonly string[] }
   | { type: "image"; src: string; alt: string; width: number; height: number };
 export interface BlogPost {
+  href?: string;
+  language?: "fa" | "en";
+  categoryTitle?: string;
+  tags?: readonly string[];
   slug: string;
   title: string;
   excerpt: string;

@@ -1,0 +1,7 @@
+# Install ONLY for barmana-bog.service after creating this private, persistent
+# directory owned by barmana-bog with mode 0700. Preserve existing mail settings.
+[Service]
+Environment=CMS_DATA_DIR=/srv/barmana/bog.co.ir/shared/cms
+Environment=CMS_ORIGIN=https://bog.co.ir
+Environment=CMS_ALLOW_LOCAL_HTTP=false
+ReadWritePaths=/srv/barmana/bog.co.ir/shared/cms

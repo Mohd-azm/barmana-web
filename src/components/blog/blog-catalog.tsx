@@ -1,6 +1,10 @@
 "use client";
 import { SiteLink as Link } from "@/components/ui/site-link";
-import { articleCategories, type BlogPost } from "@/content/publications";
+import {
+  articleCategories,
+  type BlogPost,
+  type Category,
+} from "@/content/publications";
 import { FilterTabs, SearchField } from "@/components/ui/catalog-controls";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
@@ -11,21 +15,23 @@ import {
   useCatalogState,
   type CatalogState,
 } from "@/components/catalog/use-catalog-state";
-const categoryIds = articleCategories.map((item) => item.id);
 export function BlogCatalog({
   articles,
   initial,
+  categories = articleCategories,
 }: {
   articles: readonly BlogPost[];
   initial: CatalogState;
+  categories?: readonly Category[];
 }) {
+  const categoryIds = categories.map((item) => item.id);
   const approved = articles.filter((article) => isArticlePublished(article));
   const allowPopular =
     approved.length > 0 &&
     approved.every((article) => validViewCount(article.verifiedViews));
   const [state, update] = useCatalogState(initial, categoryIds, allowPopular);
   const counts = Object.fromEntries(
-    articleCategories.map((c) => [
+    categories.map((c) => [
       c.id,
       approved.filter((a) => c.id === "all" || a.categoryId === c.id).length,
     ]),
@@ -189,7 +195,7 @@ export function BlogCatalog({
           <h2>دسته‌بندی‌ها</h2>
           <FilterTabs
             vertical
-            categories={articleCategories}
+            categories={categories}
             active={state.category}
             onChange={(category) => update({ category })}
             counts={counts}
@@ -203,7 +209,7 @@ export function BlogCatalog({
                 <Link
                   className="popular-article"
                   key={a.slug}
-                  href={`/blog/${a.slug}`}
+                  href={a.href || `/blog/${a.slug}`}
                 >
                   {a.title}
                 </Link>

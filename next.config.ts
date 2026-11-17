@@ -15,6 +15,20 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const config: NextConfig = {
+  serverExternalPackages: ["@node-rs/argon2", "sharp"],
+  outputFileTracingExcludes: {
+    "/*": [
+      "./.cache/**/*",
+      "./.local/**/*",
+      "./.git/**/*",
+      "./docs/**/*",
+      "./tests/**/*",
+      "./assets/**/*",
+      "./Barmana-UIUX-References/**/*",
+      "./.env*",
+      "./**/*.sqlite*",
+    ],
+  },
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
@@ -32,6 +46,13 @@ const config: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+        ],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];

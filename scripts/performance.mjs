@@ -20,6 +20,7 @@ async function launchMeasurementBrowser() {
     reservation.close((error) => (error ? reject(error) : resolve())),
   );
   const browser = await chromium.launch({
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
     headless: true,
     args: [
       `--remote-debugging-port=${port}`,
