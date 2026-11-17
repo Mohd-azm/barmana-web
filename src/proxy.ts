@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { publicResolution } from "@/server/cms/articles";
 import { reservedSlugs, articlePath } from "@/lib/cms/slug";
+import { cmsRedirectOrigin } from "@/server/cms/config";
 export function proxy(request: NextRequest) {
   let path: string;
   try {
@@ -30,7 +31,7 @@ export function proxy(request: NextRequest) {
     });
   if (resolution.redirect || (legacy && resolution.article))
     return NextResponse.redirect(
-      new URL(articlePath(resolution.redirect || slug), request.url),
+      new URL(articlePath(resolution.redirect || slug), cmsRedirectOrigin()),
       301,
     );
   return NextResponse.next();

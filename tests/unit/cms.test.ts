@@ -44,6 +44,7 @@ import {
 } from "../../src/lib/cms/document";
 import { normalizeSlug, validSlug } from "../../src/lib/cms/slug";
 import { seoChecklist } from "../../src/lib/cms/seo";
+import { cmsRedirectOrigin } from "../../src/server/cms/config";
 import { emptySeo, type CmsArticle } from "../../src/lib/cms/types";
 const dir = mkdtempSync(join(tmpdir(), "barmana-cms-"));
 process.env.CMS_DATA_DIR = dir;
@@ -126,6 +127,25 @@ test("CMS: origin checks reject missing, foreign and cross-site origins", () => 
       headers: { origin: "https://bog.co.ir" },
     }),
   );
+});
+test("CMS: redirects use the configured official origin and only explicit loopback development overrides", () => {
+  const oldOrigin = process.env.CMS_ORIGIN,
+    oldFlag = process.env.CMS_ALLOW_LOCAL_HTTP;
+  try {
+    process.env.CMS_ORIGIN = "https://attacker.example";
+    process.env.CMS_ALLOW_LOCAL_HTTP = "false";
+    assert.equal(cmsRedirectOrigin(), "https://bog.co.ir/");
+    process.env.CMS_ORIGIN = "http://127.0.0.1:3316";
+    process.env.CMS_ALLOW_LOCAL_HTTP = "true";
+    assert.equal(cmsRedirectOrigin(), "http://127.0.0.1:3316");
+    process.env.CMS_ORIGIN = "http://attacker.example:3316";
+    assert.equal(cmsRedirectOrigin(), "https://bog.co.ir/");
+  } finally {
+    if (oldOrigin === undefined) delete process.env.CMS_ORIGIN;
+    else process.env.CMS_ORIGIN = oldOrigin;
+    if (oldFlag === undefined) delete process.env.CMS_ALLOW_LOCAL_HTTP;
+    else process.env.CMS_ALLOW_LOCAL_HTTP = oldFlag;
+  }
 });
 test("CMS: Persian and English slug normalization preserves their languages and reserved routes", () => {
   assert.equal(

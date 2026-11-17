@@ -3,6 +3,7 @@ import { verify } from "@node-rs/argon2";
 import { passwordHash } from "./credentials";
 export { passwordHash, createAdministrator } from "./credentials";
 import { cookies } from "next/headers";
+import { localCmsOrigin } from "./config";
 import { database, securityEvent, transaction } from "./database";
 import { CmsValidationError } from "@/lib/cms/document";
 import type { CmsUser } from "@/lib/cms/types";
@@ -12,12 +13,7 @@ export const sessionCookie = "barmana_admin";
 const digest = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 export function secureCookie() {
-  // Plain HTTP is an explicit loopback-only development option, never inferred from forwarded headers.
-  const origin = process.env.CMS_ORIGIN || "";
-  return !(
-    process.env.CMS_ALLOW_LOCAL_HTTP === "true" &&
-    /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin)
-  );
+  return localCmsOrigin() === null;
 }
 export function checkOrigin(request: Request) {
   const allowed =

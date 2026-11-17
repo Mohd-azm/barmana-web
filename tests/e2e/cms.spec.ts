@@ -217,6 +217,20 @@ test("CMS real editorial lifecycle: login, rotation, taxonomy, Persian and Engli
     maxRedirects: 0,
   });
   expect(response.status()).toBe(301);
+  expect(new URL(response.headers().location).origin).toBe(
+    "http://127.0.0.1:3316",
+  );
+  const poisoned = await request.get(`/${encodeURIComponent(slugFa)}`, {
+    maxRedirects: 0,
+    headers: {
+      "X-Forwarded-Host": "attacker.example",
+      "X-Forwarded-Proto": "http",
+    },
+  });
+  expect(poisoned.status()).toBe(301);
+  expect(new URL(poisoned.headers().location).origin).toBe(
+    "http://127.0.0.1:3316",
+  );
   expect(decodeURIComponent(response.headers().location)).toContain(
     "نامک-جدید-آزمون-فارسی",
   );
