@@ -1,0 +1,26 @@
+[
+  {
+    "Resolver": "45.139.10.212",
+    "Verified": true,
+    "Values": "google-site-verification=brqO54Hd0DcbiTVlRwNBzIL8STCdnRxjlb0u3sHA6DA | v=spf1 a mx a:mail.mizbanfalocal.com a:mailgw.mizbanfalocal.com ip4:45.139.10.212 ~all",
+    "TTL": "3600,3600"
+  },
+  {
+    "Resolver": "8.8.8.8",
+    "Verified": false,
+    "Values": "v=spf1 a mx a:mail.mizbanfalocal.com a:mailgw.mizbanfalocal.com ip4:45.139.10.212 ~all",
+    "TTL": "3212"
+  },
+  {
+    "Resolver": "8.8.4.4",
+    "Verified": true,
+    "Values": "v=spf1 a mx a:mail.mizbanfalocal.com a:mailgw.mizbanfalocal.com ip4:45.139.10.212 ~all | google-site-verification=brqO54Hd0DcbiTVlRwNBzIL8STCdnRxjlb0u3sHA6DA",
+    "TTL": "3600,3600"
+  },
+  {
+    "Resolver": "1.1.1.1",
+    "Verified": true,
+    "Values": "v=spf1 a mx a:mail.mizbanfalocal.com a:mailgw.mizbanfalocal.com ip4:45.139.10.212 ~all | google-site-verification=brqO54Hd0DcbiTVlRwNBzIL8STCdnRxjlb0u3sHA6DA",
+    "TTL": "3600,3600"
+  }
+]

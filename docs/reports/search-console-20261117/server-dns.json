@@ -1,0 +1,16 @@
+{
+  "status": "applied",
+  "domain": "bog.co.ir",
+  "recordType": "TXT",
+  "host": "@",
+  "value": "google-site-verification=brqO54Hd0DcbiTVlRwNBzIL8STCdnRxjlb0u3sHA6DA",
+  "oldSerial": 2026102610,
+  "newSerial": 2026111701,
+  "ttl": 3600,
+  "backup": "/root/barmana-google-verification-20261117T152537Z",
+  "validation": "zone bog.co.ir/IN: loaded serial 2026111701\nOK",
+  "reload": "zone reload queued",
+  "authoritative": "bog.co.ir.\t\t3600\tIN\tTXT\t\"google-site-verification=brqO54Hd0DcbiTVlRwNBzIL8STCdnRxjlb0u3sHA6DA\"\nbog.co.ir.\t\t3600\tIN\tTXT\t\"v=spf1 a mx a:mail.mizbanfalocal.com a:mailgw.mizbanfalocal.com ip4:45.139.10.212 ~all\"",
+  "otherDnsFilesUnchanged": 21,
+  "dnsProcessUnchanged": true
+}
