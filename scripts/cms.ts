@@ -9,7 +9,10 @@ import {
   securityEvent,
   transaction,
 } from "../src/server/cms/database";
-import { createAdministrator, passwordHash } from "../src/server/cms/auth";
+import {
+  createAdministrator,
+  passwordHash,
+} from "../src/server/cms/credentials";
 
 async function main() {
   const [command, outputPath] = process.argv.slice(2);

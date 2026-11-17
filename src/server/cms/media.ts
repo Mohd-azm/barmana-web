@@ -44,7 +44,10 @@ export async function uploadMedia(data: Buffer): Promise<CmsMedia> {
       }),
       metadata = await image.metadata();
     if (
-      !["jpeg", "png", "webp", "avif"].includes(metadata.format || "") ||
+      !(
+        ["jpeg", "png", "webp", "avif"].includes(metadata.format || "") ||
+        (metadata.format === "heif" && metadata.compression === "av1")
+      ) ||
       !metadata.width ||
       !metadata.height ||
       (metadata.pages || 1) > 1

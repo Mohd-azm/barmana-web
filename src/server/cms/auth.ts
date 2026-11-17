@@ -1,10 +1,7 @@
-import {
-  randomBytes,
-  randomUUID,
-  createHash,
-  timingSafeEqual,
-} from "node:crypto";
-import { hash, verify } from "@node-rs/argon2";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
+import { verify } from "@node-rs/argon2";
+import { passwordHash } from "./credentials";
+export { passwordHash, createAdministrator } from "./credentials";
 import { cookies } from "next/headers";
 import { database, securityEvent, transaction } from "./database";
 import { CmsValidationError } from "@/lib/cms/document";
@@ -14,14 +11,6 @@ const lifetime = 8 * 60 * 60;
 export const sessionCookie = "barmana_admin";
 const digest = (token: string) =>
   createHash("sha256").update(token).digest("hex");
-export const passwordHash = (password: string) =>
-  hash(password, {
-    algorithm: 2,
-    memoryCost: 65536,
-    timeCost: 3,
-    parallelism: 1,
-    outputLen: 32,
-  });
 export function secureCookie() {
   // Plain HTTP is an explicit loopback-only development option, never inferred from forwarded headers.
   const origin = process.env.CMS_ORIGIN || "";
@@ -46,36 +35,6 @@ export function equalSecret(a: string, b: string) {
   const x = Buffer.from(a),
     y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
-}
-export async function createAdministrator(
-  username: string,
-  displayName: string,
-  password: string,
-) {
-  if (
-    !/^[a-z0-9._-]{3,50}$/.test(username) ||
-    password.length < 20 ||
-    password.length > 128 ||
-    !displayName.trim()
-  )
-    throw new Error("Invalid administrator input");
-  if (database().prepare("SELECT id FROM users LIMIT 1").get())
-    throw new Error(
-      "An administrator already exists; use the recovery command.",
-    );
-  const passwordDigest = await passwordHash(password),
-    id = randomUUID();
-  database()
-    .prepare("INSERT INTO users VALUES(?,?,?,?,1,?)")
-    .run(
-      id,
-      username,
-      displayName.slice(0, 100),
-      passwordDigest,
-      new Date().toISOString(),
-    );
-  securityEvent("administrator_created", id);
-  return id;
 }
 function rateLimit(key: string, limit: number) {
   const db = database(),

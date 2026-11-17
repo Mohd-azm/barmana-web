@@ -270,6 +270,21 @@ const input = (title: string, slug: string, language = "fa") => ({
   translationGroup: null,
   intent: "save",
 });
+test("CMS: JPEG, WebP and AVIF content is decoded regardless of filename or reported MIME", async () => {
+  for (const format of ["jpeg", "webp", "avif"] as const) {
+    const bytes = await sharp({
+      create: { width: 64, height: 64, channels: 3, background: "#052847" },
+    })
+      .toFormat(format)
+      .toBuffer();
+    const image = await uploadMedia(bytes);
+    assert.equal(image.width, 64);
+    assert.equal(
+      (await sharp(await readMedia(image.id, 480)).metadata()).format,
+      "webp",
+    );
+  }
+});
 test("CMS: draft privacy, explicit publication, stable snapshots and optimistic concurrency", () => {
   fa = saveArticle(input("مقاله آزمایشی فارسی", "مقاله-آزمایشی-فارسی"), userId);
   assert.equal(publicResolution(fa.slug).article, null);
