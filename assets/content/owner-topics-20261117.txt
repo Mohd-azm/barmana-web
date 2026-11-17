@@ -1,0 +1,119 @@
+روز 1
+فارسی: تحول دیجیتال کسب‌وکار چیست و از کجا باید شروع کرد؟
+English: How to Assess AI Readiness Before Investing in New Tools
+
+روز 2
+فارسی: ۸ نشانه که کسب‌وکار سنتی شما به نوسازی فناوری نیاز دارد
+English: Legacy Software Modernization: Rebuild, Refactor, or Replace?
+
+روز 3
+فارسی: دیجیتالی‌سازی، اتوماسیون و هوشمندسازی چه تفاوتی دارند؟
+English: How to Map Business Processes Before Automating Them
+
+روز 4
+فارسی: چرا مدیریت کسب‌وکار با اکسل دیگر کافی نیست؟
+English: The Hidden Costs of Manual Workflows and How to Measure Them
+
+روز 5
+فارسی: نقشه راه ۹۰ روزه برای مدرن‌سازی یک کسب‌وکار سنتی
+English: Digital Maturity Models: Five Stages of Business Modernization
+
+روز 6
+فارسی: هوش مصنوعی در کسب‌وکار چه کاربردهایی دارد؟ ۱۲ مثال عملی
+English: AI Adoption Strategy: Where to Start for Measurable Business Impact
+
+روز 7
+فارسی: چگونه بدون تیم فنی بزرگ از هوش مصنوعی در شرکت استفاده کنیم؟
+English: How to Prioritize AI Use Cases by Business Value and Feasibility
+
+روز 8
+فارسی: چت‌بات هوش مصنوعی برای پشتیبانی مشتری؛ مزایا، هزینه و محدودیت‌ها
+English: AI Agents vs Chatbots: Which One Does Your Business Need?
+
+روز 9
+فارسی: کاربرد هوش مصنوعی در فروش؛ از شناسایی مشتری تا پیگیری سرنخ
+English: How to Build an AI-Assisted Sales Workflow with Human Oversight
+
+روز 10
+فارسی: پاسخگویی خودکار به مشتریان؛ کدام بخش‌ها را می‌توان هوشمند کرد؟
+English: Customer Support Automation: When AI Should Escalate to a Human
+
+روز 11
+فارسی: چگونه اطلاعات پراکنده شرکت را به یک پایگاه دانش هوشمند تبدیل کنیم؟
+English: RAG for Business: Connecting AI to Internal Documents
+
+روز 12
+فارسی: تولید محتوا با هوش مصنوعی بدون افت کیفیت و اعتبار برند
+English: Building a Human-in-the-Loop AI Content Workflow
+
+روز 13
+فارسی: چگونه با تحلیل داده‌های فروش، تصمیم‌های مدیریتی بهتری بگیریم؟
+English: Predictive Analytics for Small Businesses: Data Requirements and Examples
+
+روز 14
+فارسی: داشبورد مدیریتی چیست و چه شاخص‌هایی باید نمایش دهد؟
+English: How to Design KPI Dashboards That Teams Actually Use
+
+روز 15
+فارسی: نرم‌افزار CRM چیست و چه زمانی کسب‌وکار به آن نیاز دارد؟
+English: CRM vs ERP: Which System Should a Growing Business Implement First?
+
+روز 16
+فارسی: چرا وب‌سایت قدیمی باعث از دست رفتن مشتریان می‌شود؟
+English: Website Redesign vs Replatforming: A Decision Framework
+
+روز 17
+فارسی: چک‌لیست طراحی مجدد سایت شرکتی بدون افت رتبه گوگل
+English: Website Migration SEO Checklist: Redirects, Canonicals, and Monitoring
+
+روز 18
+فارسی: سایت آماده یا طراحی اختصاصی؟ مقایسه هزینه، امنیت و توسعه‌پذیری
+English: Custom Web Applications vs SaaS: Evaluating Total Cost of Ownership
+
+روز 19
+فارسی: سرعت سایت چه تأثیری بر تجربه کاربری و افزایش فروش دارد؟
+English: Core Web Vitals for Business Websites: Diagnosis and Fixes
+
+روز 20
+فارسی: سئو تکنیکال چیست؟ ۱۰ بررسی ضروری برای سایت‌های شرکتی
+English: Multilingual SEO: Hreflang, Localized URLs, and Indexing
+
+روز 21
+فارسی: چرا یکپارچه‌سازی حسابداری، فروش و انبار برای شرکت‌ها ضروری است؟
+English: API-First Integration: Connecting Legacy Business Systems Safely
+
+روز 22
+فارسی: از فرم کاغذی تا گردش‌کار آنلاین؛ راهنمای اتوماسیون اداری
+English: Workflow Automation with Approvals: Practical Design Patterns
+
+روز 23
+فارسی: طراحی پنل مشتریان چه زمانی برای کسب‌وکار ارزش اقتصادی دارد؟
+English: Self-Service Customer Portals: Features That Reduce Support Workload
+
+روز 24
+فارسی: امنیت اطلاعات مشتریان در دیجیتالی‌سازی؛ از کجا باید شروع کرد؟
+English: AI Data Privacy for Businesses: Access Controls, Policies, and Risks
+
+روز 25
+فارسی: چرا پروژه‌های نرم‌افزاری شکست می‌خورند و چگونه پیشگیری کنیم؟
+English: How to Evaluate a Software Development Vendor: A Practical Checklist
+
+روز 26
+فارسی: چگونه بازگشت سرمایه استفاده از هوش مصنوعی را محاسبه کنیم؟
+English: AI ROI Calculation: Costs, Time Savings, and Break-Even Analysis
+
+روز 27
+فارسی: نرم‌افزار آماده یا توسعه اختصاصی؛ کدام انتخاب برای شرکت بهتر است؟
+English: How to Write an Effective RFP for AI and Software Projects
+
+روز 28
+فارسی: ERP چیست و چه مشکلاتی را در کسب‌وکارهای سنتی حل می‌کند؟
+English: Data Migration from Spreadsheets to ERP: A Step-by-Step Guide
+
+روز 29
+فارسی: چگونه کارکنان شرکت را برای استفاده از هوش مصنوعی آماده کنیم؟
+English: AI Governance for SMEs: Ownership, Review, and Audit Trails
+
+روز 30
+فارسی: چطور اولین پروژه آزمایشی هوش مصنوعی را با بودجه محدود اجرا کنیم؟
+English: Scaling AI from Pilot to Production: A Practical Business Checklist

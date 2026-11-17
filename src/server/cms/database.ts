@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, chmodSync } from "node:fs";
 import { resolve, join, sep } from "node:path";
+import { automationSchema } from "../content-automation/migration";
 
 export const cmsDataDirectory = () => {
   const directory = resolve(
@@ -41,18 +42,31 @@ export function migrate(db: DatabaseSync) {
   db.exec(
     "CREATE TABLE IF NOT EXISTS cms_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)",
   );
-  if (db.prepare("SELECT version FROM cms_migrations WHERE version=1").get())
-    return;
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    db.exec(schema);
-    db.prepare("INSERT INTO cms_migrations VALUES(1,?)").run(
-      new Date().toISOString(),
-    );
-    db.exec("COMMIT");
-  } catch (error) {
-    db.exec("ROLLBACK");
-    throw error;
+  if (!db.prepare("SELECT version FROM cms_migrations WHERE version=1").get()) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      db.exec(schema);
+      db.prepare("INSERT INTO cms_migrations VALUES(1,?)").run(
+        new Date().toISOString(),
+      );
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+  if (!db.prepare("SELECT version FROM cms_migrations WHERE version=2").get()) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      db.exec(automationSchema);
+      db.prepare("INSERT INTO cms_migrations VALUES(2,?)").run(
+        new Date().toISOString(),
+      );
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
   }
 }
 export function database(): DatabaseSync {
@@ -69,8 +83,22 @@ export function database(): DatabaseSync {
   instance = db;
   return db;
 }
+let savepointSequence = 0;
 export function transaction<T>(work: () => T): T {
   const db = database();
+  if (db.isTransaction) {
+    const point = `cms_nested_${++savepointSequence}`;
+    db.exec(`SAVEPOINT ${point}`);
+    try {
+      const result = work();
+      db.exec(`RELEASE ${point}`);
+      return result;
+    } catch (error) {
+      db.exec(`ROLLBACK TO ${point}`);
+      db.exec(`RELEASE ${point}`);
+      throw error;
+    }
+  }
   db.exec("BEGIN IMMEDIATE");
   try {
     const result = work();

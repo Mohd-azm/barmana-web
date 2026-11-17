@@ -17,6 +17,10 @@ import { ArticleEditor } from "@/components/admin/article-editor";
 import { MediaLibrary } from "@/components/admin/media-library";
 import { CmsArticleView } from "@/components/blog/cms-article";
 import { SiteLink } from "@/components/ui/site-link";
+import { AutomationManager } from "@/components/admin/automation-manager";
+import { LeadsManager } from "@/components/admin/leads-manager";
+import { automationDashboard } from "@/server/content-automation/dashboard";
+import { listLeads } from "@/server/content-automation/leads";
 export const runtime = "nodejs";
 export default async function AdminPage({
   params,
@@ -44,9 +48,15 @@ export default async function AdminPage({
     return <CmsArticleView article={a} preview />;
   }
   if (
-    !["dashboard", "articles", "media", "taxonomy", "password"].includes(
-      section,
-    ) ||
+    ![
+      "dashboard",
+      "articles",
+      "media",
+      "taxonomy",
+      "password",
+      "automation",
+      "leads",
+    ].includes(section) ||
     path.length > 2
   )
     notFound();
@@ -86,6 +96,16 @@ export default async function AdminPage({
           { key: "dashboard", href: "/admin", label: "داشبورد" },
           { key: "articles", href: "/admin/articles", label: "مقالات" },
           { key: "media", href: "/admin/media", label: "رسانه" },
+          {
+            key: "automation",
+            href: "/admin/automation",
+            label: "انتشار خودکار",
+          },
+          {
+            key: "leads",
+            href: "/admin/leads",
+            label: `درخواست‌ها (${Number(database().prepare("SELECT COUNT(*) AS n FROM article_leads WHERE status='new'").get()!.n)} جدید)`,
+          },
           {
             key: "taxonomy",
             href: "/admin/taxonomy",
@@ -180,6 +200,20 @@ export default async function AdminPage({
       )}
       {section === "taxonomy" && (
         <TaxonomyManager initial={taxonomy()} csrf={session.csrfToken} />
+      )}
+      {section === "automation" && (
+        <AutomationManager
+          initial={automationDashboard()}
+          authors={authors()}
+          csrf={session.csrfToken}
+        />
+      )}
+      {section === "leads" && (
+        <LeadsManager
+          initial={listLeads(new URLSearchParams())}
+          authors={authors()}
+          csrf={session.csrfToken}
+        />
       )}
     </main>
   );

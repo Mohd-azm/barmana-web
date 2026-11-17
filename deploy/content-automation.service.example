@@ -1,0 +1,35 @@
+# Install only for the bog.co.ir application. Does not modify other domains.
+[Unit]
+Description=Barmana bog.co.ir editorial scheduler and durable workers
+After=network-online.target barmana-bog.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=barmana-bog
+Group=barmana-bog
+WorkingDirectory=/srv/barmana/bog.co.ir/current
+Environment=NODE_ENV=production
+Environment=SITE_URL=https://bog.co.ir
+Environment=CMS_DATA_DIR=/srv/barmana/bog.co.ir/shared/cms
+Environment=CMS_ORIGIN=https://bog.co.ir
+Environment=CMS_ALLOW_LOCAL_HTTP=false
+EnvironmentFile=/etc/barmana-bog/contact-mail.env
+EnvironmentFile=-/etc/barmana-bog/content-automation.env
+ExecStart=/usr/bin/node --max-old-space-size=512 automation.cjs worker
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/barmana/bog.co.ir/shared/cms
+UMask=0077
+MemoryMax=768M
+CPUQuota=100%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

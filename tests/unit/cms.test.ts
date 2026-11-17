@@ -66,7 +66,7 @@ test("CMS: migrations are idempotent and foreign keys are enabled", () => {
   migrate(db);
   assert.equal(
     db.prepare("SELECT COUNT(*) AS n FROM cms_migrations").get()!.n,
-    1,
+    2,
   );
   assert.equal(db.prepare("PRAGMA foreign_keys").get()!.foreign_keys, 1);
 });

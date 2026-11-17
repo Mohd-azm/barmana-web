@@ -10,6 +10,7 @@ import { articleMedia, asBlogPost } from "@/server/cms/public";
 import type { CmsArticle } from "@/lib/cms/types";
 import { configuredSiteUrl } from "@/lib/metadata";
 import { companyProfile } from "@/content/company-profile";
+import { ArticleLeadForm } from "./article-lead-form";
 export function CmsArticleView({
   article,
   related = [],
@@ -52,7 +53,13 @@ export function CmsArticleView({
               inLanguage: article.language,
               datePublished: article.publishedAt,
               dateModified: article.updatedAt,
-              author: { "@type": "Person", name: article.authorName },
+              author: {
+                "@type":
+                  article.authorName === companyProfile.name
+                    ? "Organization"
+                    : "Person",
+                name: article.authorName,
+              },
               publisher: {
                 "@type": "Organization",
                 name: companyProfile.name,
@@ -169,12 +176,15 @@ export function CmsArticleView({
           </ul>
         )}
         <div className="article-actions">
-          <ShareButton title={article.title} />
+          <ShareButton title={article.title} language={article.language} />
           <SiteLink href="/blog" className="text-link">
             {en ? "Back to articles" : "بازگشت به مقالات"}
           </SiteLink>
         </div>
       </article>
+      {!preview && (
+        <ArticleLeadForm articleId={article.id} language={article.language} />
+      )}
       {!!related.length && (
         <section className="container page-section">
           <h2>{en ? "Related articles" : "مقالات مرتبط"}</h2>

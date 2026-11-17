@@ -12,6 +12,7 @@ export interface ContactEmail {
   sourcePath: string;
   requestId: string;
   estimate?: PricingEstimate;
+  extraRows?: readonly (readonly [string, string])[];
 }
 export function escapeEmailHtml(value: string): string {
   return value.replace(
@@ -42,6 +43,7 @@ export function renderContactEmail(input: ContactEmail): {
     ["متن درخواست", values.message],
     ["صفحه مبدأ", sourcePath],
     ["شناسه درخواست", requestId],
+    ...(input.extraRows || []).map(([label, value]) => [label, value]),
     ...(input.estimate
       ? estimateSummaryRows(input.estimate).map(([label, value]) => [
           `برآورد · ${label}`,

@@ -155,6 +155,15 @@ export function isMediaPublic(id: string): boolean {
   });
 }
 export async function deleteMedia(id: string) {
+  if (
+    database()
+      .prepare("SELECT media_id FROM generated_images WHERE media_id=?")
+      .get(id)
+  )
+    throw new CmsValidationError(
+      "تصویر در چرخه تولید مقاله استفاده شده است و از کتابخانه قابل حذف نیست.",
+      409,
+    );
   if (!mediaRecord(id)) throw new CmsValidationError("تصویر پیدا نشد.", 404);
   if (mediaUsage(id).length)
     throw new CmsValidationError(

@@ -1,0 +1,3 @@
+[Service]
+# The same private configuration is visible only to this website and its worker.
+EnvironmentFile=-/etc/barmana-bog/content-automation.env

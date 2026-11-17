@@ -88,3 +88,95 @@
   text-decoration: underline;
   margin-inline-start: var(--space-4);
 }
+.article-lead-section {
+  margin-block: var(--space-12);
+  padding-block: var(--space-8);
+}
+.article-lead-intro {
+  max-width: 860px;
+  margin-block-end: var(--space-6);
+}
+.article-lead-intro h2 {
+  font-size: var(--text-section);
+  line-height: 1.7;
+}
+.article-lead-intro p {
+  color: var(--color-muted);
+  line-height: 2;
+}
+.article-lead-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+.article-lead-form fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.article-lead-fields {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+.article-lead-fields label {
+  display: block;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-small);
+}
+.article-lead-form input:not([type="checkbox"]),
+.article-lead-form select,
+.article-lead-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-ink);
+  min-height: var(--touch-target);
+}
+.article-lead-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  line-height: 1.9;
+}
+.article-lead-consent input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-block-start: 5px;
+  accent-color: var(--color-teal-ink);
+}
+.article-lead-consent a {
+  color: var(--color-teal-ink);
+  text-decoration: underline;
+}
+.article-lead-privacy {
+  margin-block: var(--space-4);
+  font-size: var(--text-small);
+  line-height: 1.9;
+}
+.article-lead-privacy summary {
+  cursor: pointer;
+  color: var(--color-teal-ink);
+  padding-block: var(--space-3);
+}
+.article-lead-form .contact-honeypot {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (min-width: 768px) {
+  .article-lead-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .article-lead-wide {
+    grid-column: 1/-1;
+  }
+}

@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "cms": "tsx scripts/cms.ts",
+    "automation": "tsx scripts/automation.ts",
     "cms:bundle": "node scripts/build-cms-cli.mjs",
     "test:cms": "playwright test --config playwright.cms.config.ts",
+    "test:automation": "playwright test --config playwright.automation.config.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "check:project-links": "tsx scripts/check-project-websites.ts",
     "dev": "next dev --hostname 127.0.0.1",
