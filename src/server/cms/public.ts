@@ -24,7 +24,6 @@ export const resolveArticle = cache((segment: string) => {
   }
 });
 export const allPublicArticles = cache(publishedArticles);
-export const allPublicNews = cache(() => publishedArticles("news"));
 export function articleMedia(article: CmsArticle): Record<string, CmsMedia> {
   const ids = [
     ...documentMediaIds(article.document),
