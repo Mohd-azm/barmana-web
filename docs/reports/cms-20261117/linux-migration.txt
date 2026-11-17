@@ -1,0 +1,6 @@
+CMS migration 1 applied or already current.
+(node:2002454) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Consistent SQLite backup created. Back up the media directory separately.
+(node:2002484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

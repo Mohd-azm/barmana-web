@@ -1,0 +1,65 @@
+
+> barmana-web@1.0.0 test:unit
+> tsx --test tests/unit/*.test.ts
+
+✔ Persian search normalizes Arabic letters, diacritics, digits and joiners (4.458ms)
+✔ pagination calculates from real counts, clamps pages and handles zero records (3.2879ms)
+✔ URL query validation rejects unknown filters, unavailable sort and excessive input (0.9607ms)
+✔ contact validation accepts Persian/Arabic digits and rejects invalid or oversized input (2.8475ms)
+✔ only source-approved project records are published; no articles, people or history are invented (1.3506ms)
+✔ canonical URLs require a configured HTTPS origin (12.2617ms)
+✔ CMS: migrations are idempotent and foreign keys are enabled (50.3346ms)
+✔ CMS: malformed nested document structures are rejected before rendering (2.4592ms)
+✔ CMS: Argon2id, opaque expiring sessions and mandatory password rotation (952.5086ms)
+✔ CMS: origin checks reject missing, foreign and cross-site origins (7.8969ms)
+✔ CMS: login API rejects non-string credentials before hashing or sessions (22.2487ms)
+✔ CMS: login API enforces a small streaming payload limit (2.4668ms)
+✔ CMS: redirects use the configured official origin and only explicit loopback development overrides (9.145ms)
+✔ CMS: Persian and English slug normalization preserves their languages and reserved routes (3.3059ms)
+✔ CMS: structured content rejects executable nodes, arbitrary images, unsafe links and resource abuse (3.9859ms)
+✔ CMS: uploads decode real images and produce three WebP derivatives without accepting SVG or forged files (520.3948ms)
+✔ CMS: JPEG, WebP and AVIF content is decoded regardless of filename or reported MIME (179.1079ms)
+✔ CMS: draft privacy, explicit publication, stable snapshots and optimistic concurrency (23.4299ms)
+✔ CMS: unique URL claims, real bilingual records and publication-controlled redirects (26.5448ms)
+✔ CMS: used media is protected, revisions restore as drafts, disabled and deleted articles are private (23.9995ms)
+✔ CMS: canonical rejects foreign or nonexistent pages and follows the article's own slug (8.7283ms)
+✔ CMS: SEO checks inspect headings, alternative text, metadata length and internal links (1.8851ms)
+✔ CMS: persisted login throttling prevents unlimited password attempts (2049.4114ms)
+✔ contact: server validates, normalizes Persian digits and sends only once for the same request (129.6138ms)
+✔ contact: duplicate concurrent submission cannot create a second email (110.3615ms)
+✔ contact: missing mail configuration returns a real unavailable state without sending (5.7815ms)
+✔ contact: delivery errors never become success or trigger an automatic duplicate (16.4712ms)
+✔ contact: origins, content types, malformed JSON and oversized bodies are rejected (4.9413ms)
+✔ contact: honeypots, forged headers, unknown fields and invalid form values never reach mail (16.5775ms)
+✔ contact: contact topics are validated independently from service IDs (3.2797ms)
+✔ contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling (6.1774ms)
+✔ contact: HTML emails use a readable RTL table and escape all visitor-controlled text (2.6548ms)
+✔ portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants (287.4871ms)
+✔ pricing: public starting prices share the engine's validity rules (22.8817ms)
+✔ pricing: absent company tariffs never become invented prices; the menu amount is starting-only (1.1447ms)
+✔ pricing: approved ranges and complexity factors calculate the exact minimum and maximum (5.0803ms)
+✔ pricing: duplicates and included features are not billed twice (1.1166ms)
+✔ pricing: prerequisites are normalized and removing them removes dependent choices (2.4863ms)
+✔ pricing: incompatible methods, unrelated features and client-injected prices are rejected (0.6337ms)
+✔ pricing: expired, future, invalid and overflowing configuration fails closed (1.5308ms)
+✔ pricing: enterprise and advisory selections always require a scoped proposal (0.945ms)
+✔ pricing: expired tariffs cannot leak stale line, method or recurring prices (1.424ms)
+✔ pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint (231.0303ms)
+✔ all 32 profile entries are represented exactly once and preserve attribution and status (6.9724ms)
+✔ published statistics are consistent and never convert team history into company founding or contracts (0.9813ms)
+✔ all nine resume service groups and the approved sales service have source coverage (1.8451ms)
+✔ the exact verified contact channels are centralized without an invented address or map (0.6718ms)
+✔ the logo source is byte-identical and all icon derivatives preserve its complete square image (236.1718ms)
+✔ sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records (7.3498ms)
+✔ sales content: new projects preserve exactly the company-confirmed facts and verified destinations (36.0779ms)
+✔ sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification (1.7394ms)
+✔ articles: unpublished, draft, future and invalid records are excluded without inventing production articles (1.0111ms)
+✔ articles: reading time, update dates and heading anchors are deterministic and safe (1.9569ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6118.889

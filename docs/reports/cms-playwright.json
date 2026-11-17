@@ -111,7 +111,7 @@
       "reuseExistingServer": false,
       "timeout": 90000,
       "env": {
-        "CMS_DATA_DIR": "E:\\brm-web\\.cache\\cms-e2e-1794906154590",
+        "CMS_DATA_DIR": "E:\\brm-web\\.cache\\cms-e2e-1794910902488",
         "CMS_ORIGIN": "http://127.0.0.1:3316",
         "CMS_ALLOW_LOCAL_HTTP": "true"
       }
@@ -149,12 +149,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2892,
+                  "duration": 2953,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-17T09:02:43.395Z",
+                  "startTime": "2026-11-17T10:21:50.517Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -201,12 +201,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 54657,
+                  "duration": 56058,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-17T09:02:47.183Z",
+                  "startTime": "2026-11-17T10:21:54.763Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -253,12 +253,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 36573,
+                  "duration": 42782,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-17T09:03:41.886Z",
+                  "startTime": "2026-11-17T10:22:50.861Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -277,7 +277,7 @@
           ],
           "id": "141c55ad4ce3f16be8fe-3dd5ba1dcf9747a166b4",
           "file": "cms.spec.ts",
-          "line": 359,
+          "line": 395,
           "column": 5
         },
         {
@@ -305,12 +305,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5529,
+                  "duration": 6198,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-17T09:04:18.490Z",
+                  "startTime": "2026-11-17T10:23:33.678Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -329,7 +329,7 @@
           ],
           "id": "141c55ad4ce3f16be8fe-936c39cc206fc0085d96",
           "file": "cms.spec.ts",
-          "line": 411,
+          "line": 447,
           "column": 5
         }
       ]
@@ -337,8 +337,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-17T09:02:34.602Z",
-    "duration": 110955.058,
+    "startTime": "2026-11-17T10:21:42.499Z",
+    "duration": 120486.133,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,

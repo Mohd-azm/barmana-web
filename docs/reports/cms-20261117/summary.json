@@ -1,0 +1,527 @@
+{
+  "checkedAt": "2026-11-17T10:40:42.756Z",
+  "functionalStatus": "PASS",
+  "deploymentStatus": "PASS",
+  "performanceTargetStatus": "FAIL",
+  "fieldInpStatus": "BLOCKED",
+  "domain": "https://bog.co.ir",
+  "blog": "https://bog.co.ir/blog",
+  "login": "https://bog.co.ir/admin/login",
+  "administrator": "administrator",
+  "passwordHandoff": "Owner-only local file outside the repository; value is never recorded in this report.",
+  "mustChangePasswordOnFirstLogin": true,
+  "branch": "codex/blog-cms-20261116",
+  "sourceCommit": "6d07c02770d126044d580146cff5f3eedc908870",
+  "checkpoint": "checkpoint/pre-blog-cms-20261116",
+  "pushed": false,
+  "release": "/srv/barmana/bog.co.ir/releases/20261117-cms-refinement-6d07c02",
+  "previousRelease": "/srv/barmana/bog.co.ir/releases/20261117-cms-final-d6bb1f9",
+  "activatedAt": "2026-11-17T10:34:51.659341+00:00",
+  "sourceSha256": "5c718620b77f54f3e587b4a8dbed0d7109d9418a9dc3a0000252eb8dd911d0d0",
+  "linuxArtifactSha256": "12504cd6acc174641abde1f0891ed2e3c01fefa64304c3827090e475e6f96798",
+  "backend": {
+    "database": "SQLite with WAL",
+    "schema": 1,
+    "integrity": "ok",
+    "privatePersistentStorage": true,
+    "existingAdministratorPreserved": true,
+    "productionTestArticlesCreated": 0,
+    "countsAtVerification": {
+      "users": 1,
+      "articles": 0,
+      "media": 0,
+      "sessions": 0
+    },
+    "consistentBackupRetained": true
+  },
+  "verification": {
+    "unit": {
+      "status": "PASS",
+      "passed": 53,
+      "failed": 0,
+      "platforms": [
+        "Windows Node 24.18.0",
+        "Linux Node 22.22.1"
+      ]
+    },
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "productionBuild": {
+      "windows": "PASS",
+      "nativeLinux": "PASS"
+    },
+    "cmsBrowser": {
+      "status": "PASS",
+      "startTime": "2026-11-17T10:21:42.499Z",
+      "duration": 120486.133,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "regressionBrowser": {
+      "status": "PASS",
+      "startTime": "2026-11-17T10:26:08.103Z",
+      "duration": 486088.95200000005,
+      "expected": 121,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "liveBrowser": {
+      "status": "PASS",
+      "url": "https://bog.co.ir",
+      "checkedAt": "2026-11-17T10:36:01.463Z",
+      "publicBlog": true,
+      "adminLogin": true,
+      "realLoginAndLogout": true,
+      "secureHttpOnlySameSiteCookie": true,
+      "firstLoginPasswordChangeEnforced": true,
+      "contentApiBlockedUntilPasswordChange": 403,
+      "anonymousApi": 401,
+      "productionTestArticlesCreated": 0,
+      "initialPasswordUnchanged": true,
+      "desktopAndMobileScreenshots": true,
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "accessibility": {
+      "status": "PASS",
+      "tool": "Axe WCAG 2.2 AA",
+      "violations": 0,
+      "scope": "CMS dashboard/editor/public fa/en/blog at 375/768/1440; automated coverage, not a full human audit."
+    },
+    "security": {
+      "affectedCodeAndTrustBoundariesReviewed": true,
+      "sourceBoundaryScan": "PASS",
+      "knownCredentialsScan": "PASS",
+      "dependencyVulnerabilities": 0,
+      "temporaryServerPasswordFileRemoved": true
+    }
+  },
+  "protectedInfrastructure": {
+    "nginxFilesUnchanged": 40,
+    "existingServiceFilesUnchanged": 112,
+    "otherDomainsUnchanged": 51,
+    "runningServicesChecked": 42,
+    "dnsChanged": false,
+    "globalNodeChanged": false,
+    "smtpConfigurationChanged": false
+  },
+  "performance": {
+    "environment": "Local production build, Lighthouse 13.5, desktop RTT40ms and mobile RTT150ms/CPUx4; measured before the final alignment/login-only fix.",
+    "home": [
+      {
+        "mode": "mobile",
+        "url": "http://127.0.0.1:3100",
+        "fetchedAt": "2026-11-17T09:15:06.997Z",
+        "lighthouseVersion": "13.5.0",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "measurementValid": true,
+        "runtimeError": null,
+        "scores": {
+          "performance": 71,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 1430.0965,
+            "display": "1.4 s"
+          },
+          "largest-contentful-paint": {
+            "value": 3732.33775,
+            "display": "3.7 s"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          },
+          "total-blocking-time": {
+            "value": 751,
+            "display": "750 ms"
+          },
+          "speed-index": {
+            "value": 2133.7552661914183,
+            "display": "2.1 s"
+          }
+        },
+        "failedAudits": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.57
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.39
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.07
+          },
+          {
+            "id": "interactive",
+            "title": "Time to Interactive",
+            "score": 0.87
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "title": "Minimize main-thread work",
+            "score": 0
+          },
+          {
+            "id": "bootup-time",
+            "title": "Reduce JavaScript execution time",
+            "score": 0
+          },
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0
+          },
+          {
+            "id": "bf-cache",
+            "title": "Page prevented back/forward cache restoration",
+            "score": 0
+          },
+          {
+            "id": "forced-reflow-insight",
+            "title": "Forced reflow",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0.5
+          }
+        ],
+        "inp": "Not measured: requires representative real-user interaction data; lab TBT is reported separately."
+      },
+      {
+        "mode": "desktop",
+        "url": "http://127.0.0.1:3100",
+        "fetchedAt": "2026-11-17T09:23:48.810Z",
+        "lighthouseVersion": "13.5.0",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "measurementValid": true,
+        "runtimeError": null,
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 321.27889999999996,
+            "display": "0.3 s"
+          },
+          "largest-contentful-paint": {
+            "value": 835.8367,
+            "display": "0.8 s"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          },
+          "total-blocking-time": {
+            "value": 58.5,
+            "display": "60 ms"
+          },
+          "speed-index": {
+            "value": 605.5011307978621,
+            "display": "0.6 s"
+          }
+        },
+        "failedAudits": [
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0
+          },
+          {
+            "id": "bf-cache",
+            "title": "Page prevented back/forward cache restoration",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0.5
+          }
+        ],
+        "inp": "Not measured: requires representative real-user interaction data; lab TBT is reported separately."
+      }
+    ],
+    "article": [
+      {
+        "mode": "desktop",
+        "url": "http://127.0.0.1:3316/english-cms-acceptance-article",
+        "fetchedAt": "2026-11-17T09:17:44.483Z",
+        "lighthouseVersion": "13.5.0",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "measurementValid": true,
+        "runtimeError": null,
+        "scores": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 483.8185,
+            "display": "0.5 s"
+          },
+          "largest-contentful-paint": {
+            "value": 935.72775,
+            "display": "0.9 s"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          },
+          "total-blocking-time": {
+            "value": 55,
+            "display": "60 ms"
+          },
+          "speed-index": {
+            "value": 1349.201261662773,
+            "display": "1.3 s"
+          }
+        },
+        "failedAudits": [
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.88
+          },
+          {
+            "id": "server-response-time",
+            "title": "Reduce initial server response time",
+            "score": 0
+          },
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0
+          },
+          {
+            "id": "bf-cache",
+            "title": "Page prevented back/forward cache restoration",
+            "score": 0
+          },
+          {
+            "id": "cache-insight",
+            "title": "Use efficient cache lifetimes",
+            "score": 0.5
+          },
+          {
+            "id": "document-latency-insight",
+            "title": "Document request latency",
+            "score": 0
+          },
+          {
+            "id": "forced-reflow-insight",
+            "title": "Forced reflow",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0
+          }
+        ],
+        "inp": "Not measured: requires representative real-user interaction data; lab TBT is reported separately."
+      },
+      {
+        "mode": "mobile",
+        "url": "http://127.0.0.1:3316/english-cms-acceptance-article",
+        "fetchedAt": "2026-11-17T09:25:05.673Z",
+        "lighthouseVersion": "13.5.0",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "measurementValid": true,
+        "runtimeError": null,
+        "scores": {
+          "performance": 80,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": {
+            "value": 1094.82,
+            "display": "1.1 s"
+          },
+          "largest-contentful-paint": {
+            "value": 1883.64,
+            "display": "1.9 s"
+          },
+          "cumulative-layout-shift": {
+            "value": 0,
+            "display": "0"
+          },
+          "total-blocking-time": {
+            "value": 841.5,
+            "display": "840 ms"
+          },
+          "speed-index": {
+            "value": 1597.7376771050992,
+            "display": "1.6 s"
+          }
+        },
+        "failedAudits": [
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.34
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.05
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "title": "Minimize main-thread work",
+            "score": 0
+          },
+          {
+            "id": "bootup-time",
+            "title": "Reduce JavaScript execution time",
+            "score": 0
+          },
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "bf-cache",
+            "title": "Page prevented back/forward cache restoration",
+            "score": 0
+          },
+          {
+            "id": "cache-insight",
+            "title": "Use efficient cache lifetimes",
+            "score": 0.5
+          },
+          {
+            "id": "forced-reflow-insight",
+            "title": "Forced reflow",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0.5
+          }
+        ],
+        "inp": "Not measured: requires representative real-user interaction data; lab TBT is reported separately."
+      }
+    ],
+    "mobileScoreAbove90": false,
+    "fieldInpMeasured": false
+  },
+  "localTestArticles": [
+    "http://127.0.0.1:3316/نامک-جدید-آزمون-فارسی",
+    "http://127.0.0.1:3316/english-cms-acceptance-article"
+  ],
+  "limitations": [
+    "Mobile Lighthouse score is 71 for home and 80 for article; >90 target not achieved.",
+    "Field INP is not measured.",
+    "Node 22 SQLite API emits its experimental warning.",
+    "Current list/storage ceilings are documented; database-level pagination is needed before exceeding them.",
+    "No periodic external backup schedule was added; verified pre-deployment backup and CLI are provided.",
+    "No fabricated or acceptance-test content was published to production."
+  ],
+  "guide": "docs/BARMANA-CMS.md",
+  "report": "docs/BARMANA-CMS-IMPLEMENTATION-REPORT.md",
+  "changedFiles": "docs/reports/cms-20261117/changed-files.txt"
+}

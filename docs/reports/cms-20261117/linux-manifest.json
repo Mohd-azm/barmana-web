@@ -1,0 +1,12 @@
+{
+  "application": "barmana-web",
+  "domain": "bog.co.ir",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v22.22.1",
+  "commit": "6d07c02770d126044d580146cff5f3eedc908870",
+  "linuxArtifact": true,
+  "note": "Built natively on Linux.",
+  "sourceSha256": "5c718620b77f54f3e587b4a8dbed0d7109d9418a9dc3a0000252eb8dd911d0d0",
+  "cmsSchema": 1
+}

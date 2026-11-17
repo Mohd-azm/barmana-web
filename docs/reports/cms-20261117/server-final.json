@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-17T10:36:59.124369+00:00",
+  "commit": "6d07c02770d126044d580146cff5f3eedc908870",
+  "databaseIntegrity": "ok",
+  "schemaVersion": 1,
+  "persistentStoragePrivate": true,
+  "databaseMode": "0600",
+  "dataDirectoryMode": "0700",
+  "counts": {
+    "users": 1,
+    "articles": 0,
+    "media": 0,
+    "sessions": 0
+  },
+  "mustChangePassword": true,
+  "initialPasswordAbsentFromClientArtifacts": true,
+  "temporaryServerPasswordFileRemoved": true,
+  "candidateStopped": true,
+  "previousReleaseRetained": true,
+  "consistentPreActivationBackupRetained": true,
+  "serviceProperties": {
+    "ActiveState": "active",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+  }
+}
