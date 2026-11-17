@@ -1,0 +1,17 @@
+
+> barmana-web@1.0.0 test:automation
+> playwright test --config playwright.automation.config.ts
+
+[WebServer] (node:44336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:39644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\automation.spec.ts:16:5 › automation public forms: Persian and English requests require consent, persist in the real backend and keep attribution private (16.2s)
+  ok 2 [chromium] › tests\e2e\automation.spec.ts:113:5 › automation admin leads: search, status, assignment, note history and spreadsheet-safe export use real records (7.1s)
+  ok 3 [chromium] › tests\e2e\automation.spec.ts:167:5 › automation dashboard: owner topics, independent clocks, no unconfigured activation, order, removal and import deduplication (12.5s)
+  ok 4 [chromium] › tests\e2e\automation.spec.ts:247:5 › automation responsive and accessibility: bilingual forms and private dashboards at 375, 768 and 1440 pixels (1.3m)
+
+  4 passed (2.3m)

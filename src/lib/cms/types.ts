@@ -1,4 +1,6 @@
+import type { NewsMetadata } from "@/lib/news/types";
 export type ArticleLanguage = "fa" | "en";
+export type ContentKind = "article" | "news";
 export type ArticleStatus = "draft" | "published" | "disabled" | "archived";
 export interface ContentNode {
   type: string;
@@ -17,6 +19,8 @@ export interface ArticleSeo {
   noindex: boolean;
 }
 export interface CmsArticle {
+  kind: ContentKind;
+  news: NewsMetadata | null;
   id: string;
   title: string;
   slug: string;

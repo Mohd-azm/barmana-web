@@ -51,6 +51,7 @@ import {
 import { parseTopics } from "../../src/lib/content-automation/topics";
 import { localDate, zonedTime } from "../../src/lib/content-automation/time";
 import { rollbackEmptyAutomation } from "../../src/server/content-automation/migration";
+import { rollbackEmptyNews } from "../../src/server/news/migration";
 import { publicAddress } from "../../src/server/content-automation/research";
 import { qualityGate } from "../../src/server/content-automation/quality";
 import {
@@ -158,7 +159,6 @@ test("automation: owner file preserves all 30 Persian and 30 English titles; CSV
 });
 test("automation: additive migration, nested rollback and a safe empty rollback preserve existing CMS records", async (t) => {
   const { user } = await fixture(t);
-  rollbackEmptyAutomation(database());
   const old = saveArticle(
     {
       title: "پیش‌نویس معتبر پیش از مهاجرت",
@@ -191,6 +191,9 @@ test("automation: additive migration, nested rollback and a safe empty rollback 
   const hash = database()
     .prepare("SELECT password_hash FROM users WHERE id=?")
     .get(user)!.password_hash;
+  assert.throws(() => rollbackEmptyAutomation(database()));
+  rollbackEmptyNews(database());
+  rollbackEmptyAutomation(database());
   migrate(database());
   assert.equal(getArticle(old.id)!.version, old.version);
   assert.equal(
@@ -200,12 +203,12 @@ test("automation: additive migration, nested rollback and a safe empty rollback 
   );
   assert.equal(
     database().prepare("SELECT MAX(version) AS n FROM cms_migrations").get()!.n,
-    2,
+    3,
   );
   migrate(database());
   assert.equal(
     database().prepare("SELECT COUNT(*) AS n FROM cms_migrations").get()!.n,
-    2,
+    3,
   );
   assert.throws(() =>
     transaction(() => {

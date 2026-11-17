@@ -1,0 +1,17 @@
+✔ news: RSS and Atom preserve real dates, decode source links, normalize tracking, and reject unsafe XML (26.9475ms)
+✔ news: source ingestion is persistent, conditional, ten-minute based and isolated from source failures (564.1054ms)
+✔ news: exclusive claims fence expired owners and preserve other queued events (504.9176ms)
+✔ news: two reviewed language versions publish atomically and idempotently without a daily count ceiling (1565.1364ms)
+✔ news: publication rolls back both languages on a second-record failure and blocks edits after review (1063.2377ms)
+✔ news: pausing a source or campaign prevents in-flight publication and rollback never deletes configured data (1020.3991ms)
+✔ news: dates are timezone-stable, metadata blocks missing sources and the feed fetcher rejects private destinations (56.1184ms)
+✔ news media: explicit storage quotas and invalid reserve settings fail safely without deleting existing assets (746.3387ms)
+✔ news media: asynchronous capacity checks do not bypass the existing two-upload concurrency limit (792.5767ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7431.9548

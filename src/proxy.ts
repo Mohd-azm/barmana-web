@@ -11,10 +11,11 @@ export function proxy(request: NextRequest) {
   }
   const parts = path.split("/").filter(Boolean),
     legacy = parts.length === 2 && parts[0] === "blog",
-    slug = legacy ? parts[1] : parts[0];
+    news = parts.length === 2 && parts[0] === "news",
+    slug = legacy || news ? parts[1] : parts[0];
   if (
     !slug ||
-    (!legacy && reservedSlugs.has(slug)) ||
+    (!legacy && !news && reservedSlugs.has(slug)) ||
     slug.includes(".") ||
     slug.length > 160
   )
@@ -29,11 +30,18 @@ export function proxy(request: NextRequest) {
         "Cache-Control": "no-store",
       },
     });
-  if (resolution.redirect || (legacy && resolution.article))
+  if (
+    resolution.redirect ||
+    (legacy && resolution.article) ||
+    (!news && resolution.article?.kind === "news")
+  )
     return NextResponse.redirect(
-      new URL(articlePath(resolution.redirect || slug), cmsRedirectOrigin()),
+      new URL(
+        articlePath(resolution.redirect || slug, resolution.article?.kind),
+        cmsRedirectOrigin(),
+      ),
       301,
     );
   return NextResponse.next();
 }
-export const config = { matcher: ["/:slug", "/blog/:slug"] };
+export const config = { matcher: ["/:slug", "/blog/:slug", "/news/:slug"] };

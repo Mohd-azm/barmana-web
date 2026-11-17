@@ -1,10 +1,12 @@
 import { database } from "@/server/cms/database";
+import { runNewsPoll } from "@/server/news/ingestion";
 import {
   mailIsConfigured,
   sendContactEmail,
 } from "@/server/contact/mail-transport";
 import { leadKinds } from "@/lib/content-automation/types";
 import { articlePath } from "@/lib/cms/slug";
+import { getArticle } from "@/server/cms/articles";
 import {
   claimJob,
   failJob,
@@ -69,7 +71,10 @@ async function notifyLead(job: ClaimedJob, deps: WorkerDependencies) {
         message: lead.message,
       },
       kind: lead.kind === "consultation" ? "consultation" : "project",
-      sourcePath: articlePath(lead.articleSlug),
+      sourcePath: articlePath(
+        lead.articleSlug,
+        getArticle(lead.articleId)?.kind,
+      ),
       requestId: lead.id,
       extraRows: [
         ["عنوان مقاله", lead.articleTitle],
@@ -99,12 +104,24 @@ async function notifyLead(job: ClaimedJob, deps: WorkerDependencies) {
   }
 }
 export async function runWorkerTick(
-  role: "scheduler" | "generator" | "maintenance",
+  role: "scheduler" | "generator" | "maintenance" | "news",
   deps: WorkerDependencies = {},
 ) {
   const now = deps.now?.() ?? Date.now();
   let job: ClaimedJob | null = null;
   try {
+    if (role === "news") {
+      const result = await runNewsPoll({ now });
+      heartbeat(
+        "news",
+        result.handled && result.errorCount
+          ? "برخی منابع خبر در دسترس نبودند."
+          : null,
+        now,
+        result.handled && result.errorCount === 0,
+      );
+      return { ...result, ok: !result.handled || result.errorCount === 0 };
+    }
     if (role === "scheduler") reconcileMissed(now);
     if (
       role === "maintenance" &&
@@ -181,7 +198,7 @@ export async function runWorkerTick(
 }
 export async function runWorkers(signal: AbortSignal) {
   const loop = async (
-    role: "scheduler" | "generator" | "maintenance",
+    role: "scheduler" | "generator" | "maintenance" | "news",
     delay: number,
   ) => {
     while (!signal.aborted) {
@@ -204,6 +221,7 @@ export async function runWorkers(signal: AbortSignal) {
     loop("scheduler", 1000),
     loop("generator", 5000),
     loop("maintenance", 10000),
+    loop("news", 15000),
   ]);
 }
 export function workerHealth(now = Date.now()) {

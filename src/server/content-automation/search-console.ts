@@ -29,9 +29,7 @@ async function token() {
     !state.configured ||
     !state.enabled ||
     !isAbsolute(file) ||
-    resolve(/* turbopackIgnore: true */ file).startsWith(
-      process.cwd() + sep,
-    )
+    resolve(/* turbopackIgnore: true */ file).startsWith(process.cwd() + sep)
   )
     throw new AutomationError(
       "search_console_unavailable",
@@ -123,7 +121,7 @@ export async function inspectArticle(id: string) {
   if (!article)
     throw new AutomationError("article_not_public", "مقاله عمومی نیست.");
   const origin = configuredSiteUrl()!,
-    url = new URL(articlePath(article.slug), origin).href,
+    url = new URL(articlePath(article.slug, article.kind), origin).href,
     property = process.env.SEARCH_CONSOLE_PROPERTY;
   if (![origin.href, `sc-domain:${origin.hostname}`].includes(property || ""))
     throw new AutomationError(

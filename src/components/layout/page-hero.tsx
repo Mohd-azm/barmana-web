@@ -7,15 +7,20 @@ import type { pageContent } from "@/content/pages";
 export function Breadcrumb({
   current,
   parent,
+  language = "fa",
 }: {
   current: string;
   parent?: { title: string; href: string };
+  language?: "fa" | "en";
 }) {
   return (
-    <nav className="breadcrumb" aria-label="مسیر راهنما">
+    <nav
+      className="breadcrumb"
+      aria-label={language === "en" ? "Breadcrumb" : "مسیر راهنما"}
+    >
       <ol>
         <li>
-          <Link href="/">خانه</Link>
+          <Link href="/">{language === "en" ? "Home" : "خانه"}</Link>
         </li>
         {parent && (
           <li>
@@ -50,8 +55,20 @@ export function WorkspaceImage({
     </figure>
   );
 }
-type HeroContent = (typeof pageContent)[keyof typeof pageContent];
-export function PageHero({ content }: { content: HeroContent }) {
+type HeroContent = {
+  breadcrumb: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  visual: (typeof pageContent)[keyof typeof pageContent]["visual"];
+};
+export function PageHero({
+  content,
+  language = "fa",
+}: {
+  content: HeroContent;
+  language?: "fa" | "en";
+}) {
   return (
     <section
       className={`page-hero page-hero--${content.visual}`}
@@ -59,7 +76,7 @@ export function PageHero({ content }: { content: HeroContent }) {
     >
       <div className="container page-hero__inner">
         <div className="page-hero__copy">
-          <Breadcrumb current={content.breadcrumb} />
+          <Breadcrumb current={content.breadcrumb} language={language} />
           <h1 id="page-title">{content.title}</h1>
           <p className="page-hero__subtitle">{content.subtitle}</p>
           <p>{content.description}</p>

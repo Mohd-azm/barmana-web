@@ -7,12 +7,17 @@ import { articleReadingMinutes, isArticlePublished } from "@/lib/articles";
 export function BlogCard({
   article,
   headingLevel = 2,
+  dateTime,
+  dateLabel,
 }: {
   article: BlogPost;
   headingLevel?: 2 | 3;
+  dateTime?: string;
+  dateLabel?: string;
 }) {
   if (!isArticlePublished(article)) return null;
   const Heading = headingLevel === 3 ? "h3" : "h2";
+  const en = article.language === "en";
   return (
     <article
       className="blog-card"
@@ -47,19 +52,24 @@ export function BlogCard({
           )}
           <div className="article-date">
             <CalendarDays size={15} aria-hidden="true" />
-            <time dateTime={article.publishedAt}>
-              {formatDate(article.publishedAt)}
+            {dateLabel && <span>{dateLabel}</span>}
+            <time dateTime={dateTime || article.publishedAt}>
+              {en
+                ? new Intl.DateTimeFormat("en-GB", {
+                    dateStyle: "medium",
+                  }).format(new Date(dateTime || article.publishedAt))
+                : formatDate(dateTime || article.publishedAt)}
             </time>
             <span>
-              حدود{" "}
-              {new Intl.NumberFormat("fa-IR").format(
+              {en ? "" : "حدود "}
+              {new Intl.NumberFormat(en ? "en-GB" : "fa-IR").format(
                 articleReadingMinutes(article),
               )}{" "}
-              دقیقه مطالعه
+              {en ? "min read" : "دقیقه مطالعه"}
             </span>
           </div>
           <span className="text-link">
-            مطالعه بیشتر
+            {en ? "Read more" : "مطالعه بیشتر"}
             <ArrowLeft size={16} aria-hidden="true" />
           </span>
         </div>

@@ -1,0 +1,65 @@
+
+> barmana-web@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 142ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.2s
+  Running TypeScript ...
+  Finished TypeScript in 6.8s ...
+  Collecting page data using 23 workers ...
+  Generating static pages using 23 workers (0/57) ...
+  Generating static pages using 23 workers (14/57) 
+  Generating static pages using 23 workers (28/57) 
+  Generating static pages using 23 workers (42/57) 
+✓ Generating static pages using 23 workers (57/57) in 1851ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[slug]
+├ ○ /about
+├ ƒ /admin/[[...path]]
+├ ƒ /api/admin/[...path]
+├ ƒ /api/admin/automation
+├ ƒ /api/admin/leads
+├ ƒ /api/admin/news
+├ ƒ /api/article-leads
+├ ƒ /api/contact
+├ ƒ /blog
+├ ● /blog/[slug]
+├ ƒ /contact
+├ ○ /manifest.webmanifest
+├ ƒ /media/[id]/[size]
+├ ƒ /news
+├ ƒ /news/[slug]
+├ ƒ /news/feed.xml
+├ ƒ /news/sitemap.xml
+├ ƒ /news/sitemaps/[kind]/[chunk]
+├ ƒ /portfolio
+├   /portfolio/[slug]
+│ ├ ● /portfolio/kth
+│ ├ ● /portfolio/lalezar
+│ ├ ● /portfolio/gomrok
+│ └ ● [+31 more paths]
+├ ƒ /pricing-calculator
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website
+│ ├ ● /services/backend
+│ ├ ● /services/portal
+│ └ ● [+9 more paths]
+├ ○ /services/digital-menu
+└ ƒ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,8 +1,7 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import sharp from "sharp";
 import {
@@ -47,7 +46,9 @@ import { seoChecklist } from "../../src/lib/cms/seo";
 import { cmsRedirectOrigin } from "../../src/server/cms/config";
 import { emptySeo, type CmsArticle } from "../../src/lib/cms/types";
 import { POST } from "../../src/app/api/admin/[...path]/route";
-const dir = mkdtempSync(join(tmpdir(), "barmana-cms-"));
+const testBase = resolve(".cache");
+mkdirSync(testBase, { recursive: true });
+const dir = mkdtempSync(join(testBase, "barmana-cms-"));
 process.env.CMS_DATA_DIR = dir;
 let userId: string,
   categoryId: string,
@@ -57,7 +58,7 @@ let userId: string,
 const originalPassword = randomBytes(28).toString("base64url");
 after(() => {
   closeDatabase();
-  if (!resolve(dir).startsWith(resolve(tmpdir()) + sep + "barmana-cms-"))
+  if (!resolve(dir).startsWith(testBase + sep + "barmana-cms-"))
     throw new Error("Unsafe test cleanup");
   rmSync(dir, { recursive: true, force: true });
 });
@@ -66,7 +67,7 @@ test("CMS: migrations are idempotent and foreign keys are enabled", () => {
   migrate(db);
   assert.equal(
     db.prepare("SELECT COUNT(*) AS n FROM cms_migrations").get()!.n,
-    2,
+    3,
   );
   assert.equal(db.prepare("PRAGMA foreign_keys").get()!.foreign_keys, 1);
 });

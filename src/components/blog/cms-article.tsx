@@ -23,6 +23,8 @@ export function CmsArticleView({
   const media = articleMedia(article),
     featured = article.featuredMediaId ? media[article.featuredMediaId] : null;
   const en = article.language === "en",
+    isNews = article.kind === "news",
+    indexHref = isNews ? (en ? "/news?lang=en" : "/news") : "/blog",
     origin = configuredSiteUrl()!.href,
     canonical = articleCanonical(article, origin),
     description = seoDefaults(article).description;
@@ -34,6 +36,12 @@ export function CmsArticleView({
   const date = (value: string) =>
     new Intl.DateTimeFormat(en ? "en-US" : "fa-IR", {
       dateStyle: "long",
+      ...(isNews
+        ? {
+            timeStyle: "short" as const,
+            timeZone: en ? "Europe/London" : "Asia/Tehran",
+          }
+        : {}),
     }).format(new Date(value));
   return (
     <main
@@ -47,12 +55,25 @@ export function CmsArticleView({
           <StructuredData
             value={{
               "@context": "https://schema.org",
-              "@type": "BlogPosting",
+              "@type": isNews ? "NewsArticle" : "BlogPosting",
               headline: article.title,
               description: article.seo.description || description,
               inLanguage: article.language,
               datePublished: article.publishedAt,
               dateModified: article.updatedAt,
+              keywords: article.tags.map((t) => t.name).join(", "),
+              articleSection: article.categoryName,
+              ...(isNews && article.news
+                ? {
+                    isAccessibleForFree: true,
+                    citation: article.news.sources.map((s) => ({
+                      "@type": "CreativeWork",
+                      name: s.title,
+                      url: s.url,
+                      publisher: { "@type": "Organization", name: s.publisher },
+                    })),
+                  }
+                : {}),
               author: {
                 "@type":
                   article.authorName === companyProfile.name
@@ -85,8 +106,8 @@ export function CmsArticleView({
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: "مقالات",
-                  item: new URL("/blog", origin).href,
+                  name: isNews ? (en ? "News" : "اخبار") : "مقالات",
+                  item: new URL(indexHref, origin).href,
                 },
                 {
                   "@type": "ListItem",
@@ -102,7 +123,9 @@ export function CmsArticleView({
       {preview && (
         <div className="cms-preview-notice" dir="rtl">
           پیش‌نمایش خصوصی؛ این نسخه منتشر نشده است.{" "}
-          <SiteLink href={`/admin/articles/${article.id}`}>
+          <SiteLink
+            href={`/admin/${article.kind === "news" ? "news" : "articles"}/${article.id}`}
+          >
             بازگشت به ویرایشگر
           </SiteLink>
         </div>
@@ -110,15 +133,20 @@ export function CmsArticleView({
       <header className="detail-hero">
         <div className="container">
           <nav aria-label={en ? "Breadcrumb" : "مسیر راهنما"}>
-            <SiteLink href="/blog">{en ? "Articles" : "مقالات"}</SiteLink> /{" "}
-            {article.categoryName}
+            <SiteLink href={indexHref}>
+              {isNews ? (en ? "News" : "اخبار") : en ? "Articles" : "مقالات"}
+            </SiteLink>{" "}
+            / {article.categoryName}
           </nav>
           <h1>{article.title}</h1>
           <p>
             {article.authorName} ·{" "}
             {article.publishedAt ? (
               <time dateTime={article.publishedAt}>
+                {isNews &&
+                  (en ? "Published by Barmana: " : "انتشار در بارمانا: ")}
                 {date(article.publishedAt)}
+                {isNews && (en ? " (London)" : " (تهران)")}
               </time>
             ) : en ? (
               "Draft"
@@ -147,11 +175,51 @@ export function CmsArticleView({
             sizes="(max-width: 767px) 100vw, 860px"
             width={featured.width}
             height={featured.height}
-            alt={featured.alt}
+            alt={article.news?.featuredAlt || featured.alt}
             priority
           />
         )}
+        {isNews && article.news?.imageIsIllustration && (
+          <p className="news-image-caption">
+            {en
+              ? "Conceptual illustration created for this report; not a documentary photograph of the event."
+              : "تصویر مفهومی برای این گزارش؛ عکس مستند از رویداد نیست."}
+          </p>
+        )}
         <p className="cms-article-lead">{article.excerpt}</p>
+        {isNews && article.news && (
+          <aside
+            className="news-source-panel"
+            aria-label={
+              en ? "Sources and verification" : "منابع و راستی‌آزمایی"
+            }
+          >
+            <strong>
+              {en ? "Sources and reporting" : "منابع و گزارش خبر"}
+            </strong>
+            <p>
+              {en ? "Original source publication: " : "تاریخ انتشار در منبع: "}
+              <time dateTime={article.news.sourcePublishedAt}>
+                {date(article.news.sourcePublishedAt)}
+              </time>
+            </p>
+            <ul>
+              {article.news.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.title}
+                  </a>
+                  <span> — {s.publisher}</span>
+                </li>
+              ))}
+            </ul>
+            <small>
+              {en
+                ? "An independently written report with source attribution. Product claims are attributed to their publishers."
+                : "گزارشی مستقل با ارجاع به منابع؛ ادعاهای محصول به ناشر آن‌ها نسبت داده می‌شوند."}
+            </small>
+          </aside>
+        )}
         {headings.length >= 3 && (
           <nav
             className="article-toc"
@@ -177,8 +245,14 @@ export function CmsArticleView({
         )}
         <div className="article-actions">
           <ShareButton title={article.title} language={article.language} />
-          <SiteLink href="/blog" className="text-link">
-            {en ? "Back to articles" : "بازگشت به مقالات"}
+          <SiteLink href={indexHref} className="text-link">
+            {isNews
+              ? en
+                ? "Back to news"
+                : "بازگشت به اخبار"
+              : en
+                ? "Back to articles"
+                : "بازگشت به مقالات"}
           </SiteLink>
         </div>
       </article>
@@ -187,7 +261,15 @@ export function CmsArticleView({
       )}
       {!!related.length && (
         <section className="container page-section">
-          <h2>{en ? "Related articles" : "مقالات مرتبط"}</h2>
+          <h2>
+            {isNews
+              ? en
+                ? "Related news"
+                : "اخبار مرتبط"
+              : en
+                ? "Related articles"
+                : "مقالات مرتبط"}
+          </h2>
           <div className="blog-grid">
             {related.map((a) => (
               <BlogCard key={a.id} article={asBlogPost(a)} headingLevel={3} />

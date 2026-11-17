@@ -89,6 +89,7 @@ export const navigation = [
   { label: "نمونه‌کارها", href: "/portfolio" },
   { label: "درباره ما", href: "/about" },
   { label: "بلاگ", href: "/blog" },
+  { label: "اخبار", href: "/news" },
   { label: "تماس با ما", href: "/contact" },
 ] as const;
 

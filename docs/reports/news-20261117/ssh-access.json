@@ -1,0 +1,17 @@
+{
+  "server": "45.139.10.212",
+  "port": 22,
+  "initialReadOnlyConnection": "PASS",
+  "initialSchema": 2,
+  "subsequentConnections": "BLOCKED before authentication",
+  "tools": [
+    "Paramiko",
+    "OpenSSH"
+  ],
+  "error": "SSH banner exchange timeout / EOF",
+  "maximumBannerWaitSeconds": 100,
+  "productionBackupCreated": false,
+  "productionSchemaChanged": false,
+  "productionDeployment": false,
+  "scheduledNews": "automation-4 PAUSED pending deployment"
+}

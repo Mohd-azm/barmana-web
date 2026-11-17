@@ -1,0 +1,100 @@
+{
+  "result": {
+    "handled": true,
+    "runId": "2d6809b8-7769-46ac-92c6-bb6856c2cd1c",
+    "sourceCount": 10,
+    "newCount": 78,
+    "errorCount": 0
+  },
+  "sources": [
+    {
+      "id": "finextra",
+      "lastSuccessAt": 1794936118609,
+      "lastError": "9 مورد بدون نشانی یا تاریخ معتبر کنار گذاشته شد."
+    },
+    {
+      "id": "google-ai",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "deepmind",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "openai",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "stripe",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "techcrunch",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "verge",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "boe",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "ecb",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    },
+    {
+      "id": "fed",
+      "lastSuccessAt": 1794936118609,
+      "lastError": null
+    }
+  ],
+  "counts": [
+    {
+      "status": "queued",
+      "count": 78
+    }
+  ],
+  "events": [
+    {
+      "id": "8f0a564b-c0e1-4057-950e-b4e6d965e5db",
+      "title": "AI models can be tricked into identifying civilians as military targets by telling them it’s a game",
+      "date": "2026-11-17T17:20:41.000Z",
+      "source": "https://techcrunch.com/2026/11/17/ai-models-can-be-tricked-into-identifying-civilians-as-military-targets-by-telling-them-its-a-game/"
+    },
+    {
+      "id": "30a7917c-cd29-4f7b-b7b3-7bfdb4152a43",
+      "title": "Put Gemini to work for you",
+      "date": "2026-11-17T17:00:00.000Z",
+      "source": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/"
+    },
+    {
+      "id": "45d67f2e-c756-403f-bd4b-e83675f6bb84",
+      "title": "Inside Microsoft’s giant Outlook outage",
+      "date": "2026-11-17T17:00:00.000Z",
+      "source": "https://www.theverge.com/tech/1035364/microsoft-outlook-outage-notepad"
+    },
+    {
+      "id": "94df6b4b-743a-4f7f-afa5-75f31dfb272f",
+      "title": "Jensen Huang says he would be ‘honored’ if allowed to return as Nvidia CEO",
+      "date": "2026-11-17T16:44:15.000Z",
+      "source": "https://techcrunch.com/2026/11/17/jensen-huang-says-he-would-be-honored-if-allowed-to-return-as-nvidia-ceo/"
+    },
+    {
+      "id": "98a66d41-a431-4cbf-ade2-f46f97004843",
+      "title": "Daydream’s new AI agent acts as your personal stylist — and can shop for you, too",
+      "date": "2026-11-17T16:32:55.000Z",
+      "source": "https://techcrunch.com/2026/11/17/daydreams-new-ai-agent-acts-as-your-personal-stylist-and-can-shop-for-you-too/"
+    }
+  ],
+  "productionChanges": false
+}

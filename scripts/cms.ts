@@ -14,12 +14,13 @@ import {
   passwordHash,
 } from "../src/server/cms/credentials";
 import { rollbackEmptyAutomation } from "../src/server/content-automation/migration";
+import { rollbackEmptyNews } from "../src/server/news/migration";
 
 async function main() {
   const [command, outputPath] = process.argv.slice(2);
   if (command === "migrate") {
     database();
-    console.log("CMS migrations 1 and 2 applied or already current.");
+    console.log("CMS migrations 1, 2 and 3 applied or already current.");
   } else if (command === "bootstrap" || command === "reset-password") {
     // Input is supplied on stdin; secrets never appear in command arguments or stdout.
     const input = JSON.parse(readFileSync(0, "utf8") || "{}");
@@ -90,6 +91,11 @@ async function main() {
     console.log(
       "Consistent SQLite backup created. Back up the media directory separately.",
     );
+  } else if (command === "rollback-news-empty") {
+    rollbackEmptyNews(database());
+    console.log(
+      "Empty news migration rolled back; existing articles and users preserved.",
+    );
   } else if (command === "rollback-automation-empty") {
     rollbackEmptyAutomation(database());
     console.log(
@@ -125,7 +131,7 @@ async function main() {
     );
   } else
     throw new Error(
-      "Usage: cms migrate | bootstrap /private/credentials.txt | reset-password /private/credentials.txt | backup /private/copy.sqlite | rollback-empty | rollback-automation-empty",
+      "Usage: cms migrate | bootstrap /private/credentials.txt | reset-password /private/credentials.txt | backup /private/copy.sqlite | rollback-empty | rollback-automation-empty | rollback-news-empty",
     );
   closeDatabase();
 }

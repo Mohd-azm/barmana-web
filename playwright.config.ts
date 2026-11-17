@@ -4,7 +4,7 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testIgnore: ["cms.spec.ts", "automation.spec.ts"],
+  testIgnore: ["cms.spec.ts", "automation.spec.ts", "news.spec.ts"],
   globalSetup: "./tests/global-setup.ts",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),

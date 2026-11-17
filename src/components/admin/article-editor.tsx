@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/site-link";
 import { Dialog } from "@/components/ui/dialog";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { BlockEditor } from "./block-editor";
@@ -17,7 +18,10 @@ import {
 } from "@/lib/cms/types";
 import { normalizeSlug } from "@/lib/cms/slug";
 import { seoChecklist, seoDefaults } from "@/lib/cms/seo";
+import { NewsFields } from "./news-fields";
 const payload = (a: CmsArticle) => ({
+  kind: a.kind,
+  news: a.news,
   title: a.title,
   slug: a.slug,
   language: a.language,
@@ -36,16 +40,20 @@ export function ArticleEditor({
   csrf,
   categories,
   authors,
+  contentKind = "article",
 }: {
   initial: CmsArticle | null;
   user: CmsUser;
   csrf: string;
   categories: Taxonomy[];
   authors: { id: string; name: string }[];
+  contentKind?: "article" | "news";
 }) {
   const router = useRouter();
   const [article, setArticle] = useState<CmsArticle>(
     initial || {
+      kind: contentKind,
+      news: null,
       id: "",
       title: "",
       slug: "",
@@ -72,7 +80,9 @@ export function ArticleEditor({
     [message, setMessage] = useState(
       initial
         ? "آخرین نسخه ذخیره‌شده آماده ویرایش است."
-        : "برای شروع، عنوان مقاله را بنویسید.",
+        : contentKind === "news"
+          ? "برای شروع، عنوان خبر را بنویسید."
+          : "برای شروع، عنوان مقاله را بنویسید.",
     ),
     [error, setError] = useState(""),
     [picker, setPicker] = useState<"featured" | "social" | null>(null),
@@ -94,7 +104,15 @@ export function ArticleEditor({
   }, [article]);
   const edit = (patch: Partial<CmsArticle>) => {
     blocked.current = false;
-    setArticle((a) => ({ ...a, ...patch }));
+    setArticle((a) => ({
+      ...a,
+      ...patch,
+      ...(a.kind === "news" &&
+      a.news &&
+      ["document", "title", "excerpt", "language"].some((k) => k in patch)
+        ? { news: { ...a.news, verifiedAt: "" } }
+        : {}),
+    }));
     setMessage("تغییرات ذخیره‌نشده");
   };
   const save = useCallback(
@@ -126,10 +144,16 @@ export function ArticleEditor({
           updatedAt: saved.updatedAt,
         }));
         if (!current.id)
-          window.history.replaceState(null, "", `/admin/articles/${saved.id}`);
+          window.history.replaceState(
+            null,
+            "",
+            `/admin/${current.kind === "news" ? "news" : "articles"}/${saved.id}`,
+          );
         setMessage(
           intent === "publish"
-            ? "مقاله منتشر شد."
+            ? current.kind === "news"
+              ? "خبر منتشر شد."
+              : "مقاله منتشر شد."
             : "ذخیره شد؛ تغییرات متن تنها با «انتشار» عمومی می‌شوند.",
         );
         return saved;
@@ -175,7 +199,15 @@ export function ArticleEditor({
       <header className="cms-editor-heading">
         <div>
           <span className="eyebrow">استودیوی محتوا</span>
-          <h1>{initial ? "ویرایش مقاله" : "مقاله جدید"}</h1>
+          <h1>
+            {article.kind === "news"
+              ? initial
+                ? "ویرایش خبر"
+                : "خبر جدید"
+              : initial
+                ? "ویرایش مقاله"
+                : "مقاله جدید"}
+          </h1>
           <p role="status" aria-live="polite">
             {message}
           </p>
@@ -194,9 +226,17 @@ export function ArticleEditor({
           >
             پیش‌نمایش
           </Button>
-          <Button loading={busy} onClick={() => void save("publish")}>
-            انتشار مقاله
-          </Button>
+          {article.kind === "news" &&
+          article.news?.eventId &&
+          !article.publishedAt ? (
+            <SiteLink className="button button--primary" href="/admin/newsdesk">
+              انتشار دو نسخه از پایش خبر
+            </SiteLink>
+          ) : (
+            <Button loading={busy} onClick={() => void save("publish")}>
+              {article.kind === "news" ? "انتشار خبر" : "انتشار مقاله"}
+            </Button>
+          )}
         </div>
       </header>
       {error && (
@@ -207,7 +247,7 @@ export function ArticleEditor({
       <div className="cms-editor-layout">
         <section className="cms-editor-main cms-panel">
           <label>
-            عنوان مقاله
+            {article.kind === "news" ? "عنوان خبر" : "عنوان مقاله"}
             <input
               value={article.title}
               maxLength={250}
@@ -226,9 +266,9 @@ export function ArticleEditor({
           </label>
           <div className="cms-two-fields">
             <label>
-              زبان مقاله
+              {article.kind === "news" ? "زبان خبر" : "زبان مقاله"}
               <select
-                aria-label="زبان مقاله"
+                aria-label={article.kind === "news" ? "زبان خبر" : "زبان مقاله"}
                 value={article.language}
                 onChange={(e) =>
                   edit({ language: e.target.value as "fa" | "en" })
@@ -239,20 +279,30 @@ export function ArticleEditor({
               </select>
             </label>
             <label>
-              نامک و آدرس مقاله
+              {article.kind === "news"
+                ? "نامک و آدرس خبر"
+                : "نامک و آدرس مقاله"}
               <input
-                aria-label="نامک و آدرس مقاله"
+                aria-label={
+                  article.kind === "news"
+                    ? "نامک و آدرس خبر"
+                    : "نامک و آدرس مقاله"
+                }
                 aria-describedby="cms-slug-help"
                 value={article.slug}
                 dir="auto"
                 maxLength={160}
                 onChange={(e) => edit({ slug: normalizeSlug(e.target.value) })}
               />
-              <small id="cms-slug-help">/{article.slug || "نامک-مقاله"}</small>
+              <small id="cms-slug-help">
+                {article.kind === "news" ? "/news/" : "/"}
+                {article.slug ||
+                  (article.kind === "news" ? "نامک-خبر" : "نامک-مقاله")}
+              </small>
             </label>
           </div>
           <label>
-            خلاصه مقاله
+            {article.kind === "news" ? "خلاصه خبر" : "خلاصه مقاله"}
             <textarea
               value={article.excerpt}
               dir={article.language === "fa" ? "rtl" : "ltr"}
@@ -260,7 +310,7 @@ export function ArticleEditor({
               onChange={(e) => edit({ excerpt: e.target.value })}
             />
           </label>
-          <h2>محتوای مقاله</h2>
+          <h2>{article.kind === "news" ? "محتوای خبر" : "محتوای مقاله"}</h2>
           <BlockEditor
             key={editorKey}
             document={article.document}
@@ -270,6 +320,12 @@ export function ArticleEditor({
           />
         </section>
         <aside className="cms-editor-sidebar">
+          {article.kind === "news" && (
+            <NewsFields
+              value={article.news}
+              onChange={(news) => edit({ news })}
+            />
+          )}
           <section className="cms-panel">
             <h2>تنظیمات انتشار</h2>
             <p>

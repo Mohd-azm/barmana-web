@@ -1,0 +1,17 @@
+
+> barmana-web@1.0.0 test:cms
+> playwright test --config playwright.cms.config.ts
+
+[WebServer] (node:36656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:63948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\cms.spec.ts:44:5 › CMS access boundaries: anonymous APIs, CSRF, login page and private responses (6.7s)
+  ok 2 [chromium] › tests\e2e\cms.spec.ts:64:5 › CMS real editorial lifecycle: login, rotation, taxonomy, Persian and English publication, media, revisions, SEO and 301 (2.0m)
+  ok 3 [chromium] › tests\e2e\cms.spec.ts:395:5 › CMS responsive and accessible public reading and admin editor at 375, 768 and 1440 (1.4m)
+  ok 4 [chromium] › tests\e2e\cms.spec.ts:447:5 › CMS autosave failure preserves edits and an explicit retry persists the real record (8.8s)
+
+  4 passed (5.0m)

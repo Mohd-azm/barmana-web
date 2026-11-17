@@ -5,7 +5,12 @@ import { articlePath } from "@/lib/cms/slug";
 import { documentMediaIds, documentText } from "@/lib/cms/document";
 import type { CmsArticle, CmsMedia } from "@/lib/cms/types";
 import type { BlogPost } from "@/content/publications";
-import { publicResolution, publishedArticles, mediaRecord } from "./articles";
+import {
+  publicResolution,
+  publishedArticles,
+  mediaRecord,
+  publishedTranslations,
+} from "./articles";
 import { configuredSiteUrl } from "@/lib/metadata";
 import { brandAssets } from "@/content/company-profile";
 // App Router may supply a percent-encoded dynamic segment. Decode once at the
@@ -19,6 +24,7 @@ export const resolveArticle = cache((segment: string) => {
   }
 });
 export const allPublicArticles = cache(publishedArticles);
+export const allPublicNews = cache(() => publishedArticles("news"));
 export function articleMedia(article: CmsArticle): Record<string, CmsMedia> {
   const ids = [
     ...documentMediaIds(article.document),
@@ -48,10 +54,10 @@ export function asBlogPost(a: CmsArticle): BlogPost {
       ? `/media/${a.featuredMediaId}/960`
       : brandAssets.openGraph,
     imageAlt: a.featuredMediaId
-      ? mediaRecord(a.featuredMediaId)?.alt || ""
+      ? a.news?.featuredAlt || mediaRecord(a.featuredMediaId)?.alt || ""
       : "بارمانا",
     blocks: [{ type: "paragraph", text: documentText(a.document) }],
-    href: articlePath(a.slug),
+    href: articlePath(a.slug, a.kind),
     language: a.language,
     tags: a.tags.map((t) => t.name),
   };
@@ -68,7 +74,7 @@ export function cmsArticleMetadata(article: CmsArticle): Metadata {
     origin,
   ).href;
   const translations = article.translationGroup
-    ? allPublicArticles().filter(
+    ? publishedTranslations(article.translationGroup).filter(
         (a) =>
           a.translationGroup === article.translationGroup && !a.seo.noindex,
       )
@@ -77,6 +83,7 @@ export function cmsArticleMetadata(article: CmsArticle): Metadata {
     metadataBase: new URL(origin),
     title,
     description,
+    keywords: article.tags.map((t) => t.name),
     alternates: {
       canonical,
       ...(translations.length > 1
@@ -84,7 +91,7 @@ export function cmsArticleMetadata(article: CmsArticle): Metadata {
             languages: Object.fromEntries(
               translations.map((a) => [
                 a.language,
-                new URL(articlePath(a.slug), origin).href,
+                new URL(articlePath(a.slug, a.kind), origin).href,
               ]),
             ),
           }
@@ -101,12 +108,15 @@ export function cmsArticleMetadata(article: CmsArticle): Metadata {
       images: [
         {
           url: image,
-          alt: mediaId ? mediaRecord(mediaId)?.alt || "" : "بارمانا",
+          alt: mediaId
+            ? article.news?.featuredAlt || mediaRecord(mediaId)?.alt || ""
+            : "بارمانا",
         },
       ],
       publishedTime: article.publishedAt!,
       modifiedTime: article.updatedAt,
       authors: [article.authorName],
+      tags: article.tags.map((t) => t.name),
     },
     twitter: {
       card: "summary_large_image",

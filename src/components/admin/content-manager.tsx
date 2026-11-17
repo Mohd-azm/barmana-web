@@ -26,10 +26,14 @@ export type ArticleSummary = Pick<
 export function ArticleManager({
   articles,
   csrf,
+  contentKind = "article",
 }: {
   articles: ArticleSummary[];
   csrf: string;
+  contentKind?: "article" | "news";
 }) {
+  const news = contentKind === "news",
+    basePath = news ? "/admin/news" : "/admin/articles";
   const [query, setQuery] = useState(""),
     [status, setStatus] = useState("all"),
     [page, setPage] = useState(1),
@@ -49,14 +53,14 @@ export function ArticleManager({
       <div className="cms-section-top">
         <div>
           <span className="eyebrow">محتوای وب‌سایت</span>
-          <h1>مدیریت مقالات</h1>
+          <h1>{news ? "مدیریت اخبار" : "مدیریت مقالات"}</h1>
           <p>
             پیش‌نویس‌ها تا انتخاب «انتشار» برای بازدیدکنندگان نمایش داده
             نمی‌شوند.
           </p>
         </div>
-        <SiteLink className="button button--primary" href="/admin/articles/new">
-          مقاله جدید
+        <SiteLink className="button button--primary" href={`${basePath}/new`}>
+          {news ? "خبر جدید" : "مقاله جدید"}
         </SiteLink>
       </div>
       <section className="cms-panel">
@@ -107,9 +111,7 @@ export function ArticleManager({
               <article key={a.id} className="cms-article-row">
                 <div>
                   <h2 dir="auto">
-                    <SiteLink href={`/admin/articles/${a.id}`}>
-                      {a.title}
-                    </SiteLink>
+                    <SiteLink href={`${basePath}/${a.id}`}>{a.title}</SiteLink>
                   </h2>
                   <p>
                     {a.deletedAt ? "حذف‌شده" : articleStatusLabels[a.status]} ·{" "}
@@ -148,7 +150,7 @@ export function ArticleManager({
                     <>
                       <SiteLink
                         className="button button--outline"
-                        href={`/admin/articles/${a.id}`}
+                        href={`${basePath}/${a.id}`}
                       >
                         ویرایش
                       </SiteLink>

@@ -30,6 +30,7 @@ export default async function BlogPage({
       .filter(
         (t) =>
           t.kind === "category" &&
+          published.some((a) => a.categoryId === t.id) &&
           !articleCategories.some((c) => c.id === t.id),
       )
       .map((t) => ({ id: t.id, title: t.name })),

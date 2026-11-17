@@ -106,6 +106,9 @@ async function handle(
         return cmsJson(
           listArticles(
             new URL(request.url).searchParams.get("trash") === "true",
+            new URL(request.url).searchParams.get("kind") === "news"
+              ? "news"
+              : "article",
           ),
         );
       if (request.method === "GET" && id && !action) {

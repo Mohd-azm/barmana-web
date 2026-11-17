@@ -14,7 +14,11 @@ import {
   type ArticleStatus,
   type Taxonomy,
   type CmsMedia,
+  type ContentKind,
 } from "@/lib/cms/types";
+import { validateNewsMetadata } from "@/lib/news/validation";
+import { validateNewsPublication } from "@/lib/news/quality";
+import { normalizePersian } from "@/lib/catalog";
 import type { SQLOutputValue } from "node:sqlite";
 type Row = Record<string, SQLOutputValue>;
 const string = (v: unknown, max: number, label: string) => {
@@ -100,6 +104,8 @@ export function deleteTaxonomy(id: string) {
 }
 function fromRow(row: Row, providedTags?: CmsArticle["tags"]): CmsArticle {
   return {
+    kind: row.kind === "news" ? "news" : "article",
+    news: row.news_metadata ? JSON.parse(String(row.news_metadata)) : null,
     id: String(row.id),
     title: String(row.title),
     slug: String(row.slug),
@@ -135,12 +141,15 @@ export function getArticle(id: string): CmsArticle | null {
   const row = database().prepare(`${selectArticle} WHERE a.id=?`).get(id);
   return row ? fromRow(row) : null;
 }
-export function listArticles(includeDeleted = false): CmsArticle[] {
+export function listArticles(
+  includeDeleted = false,
+  kind: ContentKind = "article",
+): CmsArticle[] {
   const rows = database()
     .prepare(
-      `${selectArticle} ${includeDeleted ? "" : "WHERE a.deleted_at IS NULL"} ORDER BY a.updated_at DESC LIMIT 500`,
+      `${selectArticle} WHERE a.kind=? ${includeDeleted ? "" : "AND a.deleted_at IS NULL"} ORDER BY a.updated_at DESC LIMIT 500`,
     )
-    .all();
+    .all(kind);
   if (!rows.length) return [];
   const tags = database()
     .prepare(
@@ -156,7 +165,9 @@ export function listArticles(includeDeleted = false): CmsArticle[] {
   }
   return rows.map((row) => fromRow(row, grouped.get(String(row.id)) || []));
 }
-export function articleSummaries(): Pick<
+export function articleSummaries(
+  kind: ContentKind = "article",
+): Pick<
   CmsArticle,
   | "id"
   | "title"
@@ -170,9 +181,9 @@ export function articleSummaries(): Pick<
 >[] {
   return database()
     .prepare(
-      "SELECT a.id,a.title,a.slug,a.language,a.status,a.updated_at AS updatedAt,a.deleted_at AS deletedAt,a.version,u.display_name AS authorName FROM articles a JOIN users u ON u.id=a.author_id ORDER BY a.updated_at DESC LIMIT 1000",
+      "SELECT a.id,a.title,a.slug,a.language,a.status,a.updated_at AS updatedAt,a.deleted_at AS deletedAt,a.version,u.display_name AS authorName FROM articles a JOIN users u ON u.id=a.author_id WHERE a.kind=? ORDER BY a.updated_at DESC LIMIT 1000",
     )
-    .all()
+    .all(kind)
     .map((row) => ({ ...row })) as unknown as Pick<
     CmsArticle,
     | "id"
@@ -186,13 +197,29 @@ export function articleSummaries(): Pick<
     | "authorName"
   >[];
 }
-export function publishedArticles(): CmsArticle[] {
+export function readPublishedSnapshot(value: unknown): CmsArticle {
+  const a = JSON.parse(String(value)) as CmsArticle;
+  return {
+    ...a,
+    kind: a.kind === "news" ? "news" : "article",
+    news: a.news ?? null,
+  };
+}
+export function publishedArticles(kind: ContentKind = "article"): CmsArticle[] {
   return database()
     .prepare(
-      "SELECT published_snapshot FROM articles WHERE status='published' AND deleted_at IS NULL AND published_at<=? AND published_snapshot IS NOT NULL ORDER BY published_at DESC LIMIT 1000",
+      "SELECT published_snapshot FROM articles WHERE kind=? AND status='published' AND deleted_at IS NULL AND published_at<=? AND published_snapshot IS NOT NULL ORDER BY published_at DESC LIMIT 1000",
     )
-    .all(new Date().toISOString())
-    .map((row) => JSON.parse(String(row.published_snapshot)));
+    .all(kind, new Date().toISOString())
+    .map((row) => readPublishedSnapshot(row.published_snapshot));
+}
+export function publishedTranslations(group: string): CmsArticle[] {
+  return database()
+    .prepare(
+      "SELECT published_snapshot FROM articles WHERE translation_group=? AND status='published' AND deleted_at IS NULL AND published_at<=? AND published_snapshot IS NOT NULL ORDER BY language",
+    )
+    .all(group, new Date().toISOString())
+    .map((r) => readPublishedSnapshot(r.published_snapshot));
 }
 export function publicResolution(slug: string): {
   article: CmsArticle | null;
@@ -209,7 +236,7 @@ export function publicResolution(slug: string): {
     return { article: null, gone: true };
   if (row.status !== "published" || !row.published_snapshot)
     return { article: null };
-  const article = JSON.parse(String(row.published_snapshot)) as CmsArticle;
+  const article = readPublishedSnapshot(row.published_snapshot);
   return {
     article,
     ...(row.public_slug !== slug ? { redirect: String(row.public_slug) } : {}),
@@ -219,6 +246,7 @@ export function saveArticle(
   input: Record<string, unknown>,
   editorId: string,
   id?: string,
+  options: { newsQueue?: boolean } = {},
 ): CmsArticle {
   return transaction(() => {
     const db = database(),
@@ -230,6 +258,21 @@ export function saveArticle(
         "این مقاله در پنجره دیگری تغییر کرده است؛ پیش از ادامه، صفحه را تازه کنید.",
         409,
       );
+    const kind = current?.kind ?? input.kind ?? "article";
+    if (
+      !["article", "news"].includes(String(kind)) ||
+      (current && input.kind !== undefined && input.kind !== current.kind)
+    )
+      throw new CmsValidationError(
+        "نوع محتوا معتبر نیست یا پس از ساخت قابل تغییر نیست.",
+      );
+    const news =
+      kind === "news"
+        ? validateNewsMetadata(
+            input.news ?? current?.news,
+            input.intent === "publish",
+          )
+        : null;
     const title = string(input.title, 250, "عنوان"),
       language = input.language;
     if (!["fa", "en"].includes(String(language)))
@@ -312,7 +355,9 @@ export function saveArticle(
         );
       let canonicalSlug: string;
       try {
-        canonicalSlug = decodeURIComponent(url.pathname.slice(1));
+        canonicalSlug = decodeURIComponent(
+          url.pathname.slice(url.pathname.startsWith("/news/") ? 6 : 1),
+        );
       } catch {
         throw new CmsValidationError("نشانی canonical معتبر نیست.");
       }
@@ -320,7 +365,10 @@ export function saveArticle(
         .prepare("SELECT article_id FROM slug_claims WHERE slug=?")
         .get(canonicalSlug);
       if (canonicalSlug === slug || (id && claim?.article_id === id))
-        seo.canonical = new URL(articlePath(slug), configuredSiteUrl()).href;
+        seo.canonical = new URL(
+          articlePath(slug, kind as ContentKind),
+          configuredSiteUrl(),
+        ).href;
       else {
         const target = publicResolution(canonicalSlug);
         if (!target.article)
@@ -328,7 +376,10 @@ export function saveArticle(
             "مقصد canonical باید همین مقاله یا یک مقاله منتشرشده باشد.",
           );
         seo.canonical = new URL(
-          articlePath(target.redirect || target.article.slug),
+          articlePath(
+            target.redirect || target.article.slug,
+            target.article.kind,
+          ),
           configuredSiteUrl(),
         ).href;
       }
@@ -349,6 +400,31 @@ export function saveArticle(
     )
       throw new CmsValidationError("یکی از تصاویر در کتابخانه وجود ندارد.");
     const group = input.translationGroup || null;
+    if (
+      kind === "news" &&
+      current?.news?.eventId &&
+      news?.eventId !== current.news.eventId
+    )
+      throw new CmsValidationError(
+        "ارتباط خبر با رویداد اصلی قابل حذف یا جایگزینی نیست.",
+      );
+    if (kind === "news" && news?.eventId) {
+      const event = db
+        .prepare(
+          "SELECT source_url,source_published_at FROM news_events WHERE id=?",
+        )
+        .get(news.eventId);
+      if (
+        !event ||
+        group !== news.eventId ||
+        !news.sources.some((s) => s.url === event.source_url) ||
+        Date.parse(news.sourcePublishedAt) !==
+          Date.parse(String(event.source_published_at))
+      )
+        throw new CmsValidationError(
+          "خبر باید با منبع، تاریخ و گروه ترجمه رویداد اصلی هماهنگ باشد.",
+        );
+    }
     if (group && (typeof group !== "string" || !validId(group)))
       throw new CmsValidationError("شناسه گروه ترجمه معتبر نیست.");
     if (
@@ -364,6 +440,15 @@ export function saveArticle(
         409,
       );
     const publishing = input.intent === "publish";
+    if (
+      publishing &&
+      news?.eventId &&
+      !current?.publishedAt &&
+      !options.newsQueue
+    )
+      throw new CmsValidationError(
+        "انتشار اولیه این خبر باید همراه نسخه زبان دیگر از جریان پایش خبر انجام شود.",
+      );
     let status = current?.status ?? "draft";
     if (publishing) status = "published";
     else if (input.intent === "status") {
@@ -406,7 +491,7 @@ export function saveArticle(
       );
     if (current)
       db.prepare(
-        "UPDATE articles SET title=?,slug=?,language=?,excerpt=?,document=?,status=?,author_id=?,category_id=?,featured_media_id=?,seo=?,translation_group=?,published_at=?,updated_at=?,version=? WHERE id=?",
+        "UPDATE articles SET title=?,slug=?,language=?,excerpt=?,document=?,status=?,author_id=?,category_id=?,featured_media_id=?,seo=?,translation_group=?,published_at=?,updated_at=?,version=?,news_metadata=? WHERE id=?",
       ).run(
         title,
         slug,
@@ -422,11 +507,12 @@ export function saveArticle(
         publishedAt,
         now,
         version,
+        news ? JSON.stringify(news) : null,
         recordId,
       );
     else
       db.prepare(
-        "INSERT INTO articles(id,title,slug,language,excerpt,document,status,author_id,category_id,featured_media_id,seo,translation_group,published_at,updated_at,created_at,version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO articles(id,title,slug,language,excerpt,document,status,author_id,category_id,featured_media_id,seo,translation_group,published_at,updated_at,created_at,version,kind,news_metadata) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
       ).run(
         recordId,
         title,
@@ -444,6 +530,8 @@ export function saveArticle(
         now,
         now,
         version,
+        String(kind),
+        news ? JSON.stringify(news) : null,
       );
     db.prepare(
       "INSERT OR IGNORE INTO slug_claims(slug,article_id) VALUES(?,?)",
@@ -471,9 +559,21 @@ export function saveArticle(
       db.prepare("INSERT INTO article_media VALUES(?,?)").run(recordId, media);
     const article = getArticle(recordId)!;
     if (publishing) {
+      if (article.kind === "news")
+        validateNewsPublication(
+          article,
+          article.featuredMediaId ? mediaRecord(article.featuredMediaId) : null,
+        );
       db.prepare(
-        "UPDATE articles SET public_slug=?,published_snapshot=? WHERE id=?",
-      ).run(slug, JSON.stringify(article), recordId);
+        "UPDATE articles SET public_slug=?,published_snapshot=?,news_search=? WHERE id=?",
+      ).run(
+        slug,
+        JSON.stringify(article),
+        article.kind === "news"
+          ? normalizePersian(article.title + " " + article.excerpt)
+          : "",
+        recordId,
+      );
       db.prepare("UPDATE slug_claims SET was_published=1 WHERE slug=?").run(
         slug,
       );

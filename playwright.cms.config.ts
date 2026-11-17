@@ -5,6 +5,7 @@ const baseURL = "http://127.0.0.1:3316";
 process.env.CMS_TEST_DATA_DIR ||= resolve(`.cache/cms-e2e-${Date.now()}`);
 export default defineConfig({
   ...base,
+  outputDir: ".cache/cms-playwright-artifacts",
   testMatch: "cms.spec.ts",
   testIgnore: [],
   globalSetup: "./tests/cms-setup.ts",

@@ -1,8 +1,9 @@
-import type { ArticleLanguage } from "./types";
+import type { ArticleLanguage, ContentKind } from "./types";
 export const reservedSlugs = new Set([
   "admin",
   "api",
   "blog",
+  "news",
   "services",
   "portfolio",
   "about",
@@ -45,7 +46,8 @@ export function validSlug(slug: string, language: ArticleLanguage): boolean {
       : /^[a-z0-9-]+$/.test(slug))
   );
 }
-export const articlePath = (slug: string) => `/${encodeURIComponent(slug)}`;
+export const articlePath = (slug: string, kind: ContentKind = "article") =>
+  `${kind === "news" ? "/news" : ""}/${encodeURIComponent(slug)}`;
 export function isCmsArticlePath(pathname: string): boolean {
   if (!/^\/[^/]+$/.test(pathname)) return false;
   try {

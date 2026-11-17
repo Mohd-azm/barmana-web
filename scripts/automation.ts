@@ -21,11 +21,13 @@ async function main() {
     await runWorkers(abort.signal);
   } else if (command === "tick") {
     const role = file || "scheduler";
-    if (!["scheduler", "generator", "maintenance"].includes(role))
+    if (!["scheduler", "generator", "maintenance", "news"].includes(role))
       throw new Error("Invalid worker role");
     console.log(
       JSON.stringify(
-        await runWorkerTick(role as "scheduler" | "generator" | "maintenance"),
+        await runWorkerTick(
+          role as "scheduler" | "generator" | "maintenance" | "news",
+        ),
       ),
     );
   } else if (command === "import") {

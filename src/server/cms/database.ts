@@ -2,6 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, chmodSync } from "node:fs";
 import { resolve, join, sep } from "node:path";
 import { automationSchema } from "../content-automation/migration";
+import { newsSchema } from "../news/migration";
 
 export const cmsDataDirectory = () => {
   const directory = resolve(
@@ -60,6 +61,19 @@ export function migrate(db: DatabaseSync) {
     try {
       db.exec(automationSchema);
       db.prepare("INSERT INTO cms_migrations VALUES(2,?)").run(
+        new Date().toISOString(),
+      );
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+  if (!db.prepare("SELECT version FROM cms_migrations WHERE version=3").get()) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      db.exec(newsSchema);
+      db.prepare("INSERT INTO cms_migrations VALUES(3,?)").run(
         new Date().toISOString(),
       );
       db.exec("COMMIT");

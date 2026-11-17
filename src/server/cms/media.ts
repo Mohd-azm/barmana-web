@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
+import { mkdir, writeFile, readFile, unlink, statfs } from "node:fs/promises";
 import { join } from "node:path";
 import { database, cmsDataDirectory } from "./database";
 import { getArticle, mediaRecord } from "./articles";
@@ -11,6 +11,37 @@ export const mediaSizes = [480, 960, 1600] as const;
 export const mediaUrl = (id: string, size = 960) => `/media/${id}/${size}`;
 const imagePath = (id: string, size: number) =>
   join(cmsDataDirectory(), "media", `${id}-${size}.webp`);
+async function requireMediaCapacity() {
+  database();
+  const maxMb = Number(process.env.CMS_MEDIA_MAX_STORAGE_MB || 0),
+    reserveMb = Number(process.env.CMS_MEDIA_RESERVE_MB || 1024);
+  if (
+    !Number.isSafeInteger(maxMb) ||
+    maxMb < 0 ||
+    maxMb > 1048576 ||
+    !Number.isSafeInteger(reserveMb) ||
+    reserveMb < 256 ||
+    reserveMb > 1048576
+  )
+    throw new CmsValidationError("تنظیمات ظرفیت رسانه معتبر نیست.", 503);
+  const disk = await statfs(cmsDataDirectory()),
+    freeBytes = Number(disk.bavail) * Number(disk.bsize);
+  const usedBytes =
+    maxMb > 0
+      ? Number(
+          database().prepare("SELECT SUM(bytes) AS bytes FROM media").get()!
+            .bytes || 0,
+        )
+      : 0;
+  if (
+    freeBytes < (reserveMb + 64) * 1024 * 1024 ||
+    (maxMb > 0 && usedBytes >= maxMb * 1024 * 1024)
+  )
+    throw new CmsValidationError(
+      "فضای امن رسانه کافی نیست؛ ظرفیت ذخیره‌سازی باید بررسی شود. محتوای قبلی حذف نشده است.",
+      507,
+    );
+}
 let uploads = 0;
 export async function uploadMedia(data: Buffer): Promise<CmsMedia> {
   if (data.length > 10 * 1024 * 1024 || data.length < 12)
@@ -23,21 +54,12 @@ export async function uploadMedia(data: Buffer): Promise<CmsMedia> {
       "بارگذاری دیگری در حال پردازش است؛ کمی بعد تلاش کنید.",
       429,
     );
-  const storage = database()
-    .prepare("SELECT SUM(bytes) AS bytes, COUNT(*) AS count FROM media")
-    .get()!;
-  if (
-    Number(storage.bytes || 0) > 512 * 1024 * 1024 ||
-    Number(storage.count) > 2000
-  )
-    throw new CmsValidationError(
-      "فضای کتابخانه پر شده است؛ با مدیر فنی تماس بگیرید.",
-      507,
-    );
+  // Reserve concurrency before the first await; capacity checks must not race.
   uploads++;
   const id = randomUUID(),
     created: number[] = [];
   try {
+    await requireMediaCapacity();
     const image = sharp(data, {
         limitInputPixels: 24000000,
         failOn: "warning",

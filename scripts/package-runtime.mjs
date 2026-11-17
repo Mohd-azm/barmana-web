@@ -1,5 +1,5 @@
 import { cp, mkdir, readFile, writeFile, realpath } from "node:fs/promises";
-import { resolve, sep } from "node:path";
+import { dirname, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 
@@ -30,8 +30,45 @@ await cp(
   resolve(runtime, "node_modules/nodemailer"),
   { recursive: true, force: false },
 );
+// The separately bundled polling worker also needs the XML parser's runtime
+// dependencies; copy the exact locked package closure into the artifact.
+const sourceRequire = createRequire(resolve(workspace, "package.json"));
+const copied = new Set();
+async function copyDependency(name, parent = sourceRequire) {
+  if (copied.has(name)) return;
+  copied.add(name);
+  let manifest, packagePath;
+  for (const base of parent.resolve.paths(name) || []) {
+    const candidate = resolve(base, name, "package.json");
+    try {
+      const value = JSON.parse(await readFile(candidate, "utf8"));
+      if (value.name === name) {
+        manifest = value;
+        packagePath = candidate;
+        break;
+      }
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+    }
+  }
+  if (!manifest || !packagePath)
+    throw new Error(`Cannot locate package ${name}.`);
+  const packageDirectory = dirname(packagePath);
+  await cp(packageDirectory, resolve(runtime, "node_modules", name), {
+    recursive: true,
+    force: false,
+  });
+  for (const dependency of Object.keys(manifest.dependencies || {}))
+    await copyDependency(dependency, createRequire(packagePath));
+}
+await copyDependency("fast-xml-parser");
 const runtimeRequire = createRequire(resolve(runtime, "server.js"));
-for (const name of ["nodemailer", "sharp", "@node-rs/argon2"]) {
+for (const name of [
+  "nodemailer",
+  "sharp",
+  "@node-rs/argon2",
+  "fast-xml-parser",
+]) {
   const dependency = await realpath(runtimeRequire.resolve(name));
   if (!dependency.startsWith(runtime + sep))
     throw new Error(

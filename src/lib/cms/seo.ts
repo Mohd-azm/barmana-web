@@ -1,6 +1,6 @@
 import { articlePath } from "./slug";
 import { documentText, walkDocument } from "./document";
-import type { CmsArticle } from "./types";
+import type { CmsArticle, ContentKind } from "./types";
 export function seoDefaults(
   article: Pick<CmsArticle, "title" | "excerpt" | "document">,
 ) {
@@ -77,10 +77,11 @@ export function seoChecklist(
   ];
 }
 export function articleCanonical(
-  article: Pick<CmsArticle, "slug" | "seo">,
+  article: Pick<CmsArticle, "slug" | "seo"> & { kind?: ContentKind },
   origin: string,
 ) {
   return (
-    article.seo.canonical || new URL(articlePath(article.slug), origin).href
+    article.seo.canonical ||
+    new URL(articlePath(article.slug, article.kind), origin).href
   );
 }

@@ -21,6 +21,8 @@ import { AutomationManager } from "@/components/admin/automation-manager";
 import { LeadsManager } from "@/components/admin/leads-manager";
 import { automationDashboard } from "@/server/content-automation/dashboard";
 import { listLeads } from "@/server/content-automation/leads";
+import { NewsManager } from "@/components/admin/news-manager";
+import { newsDashboard } from "@/server/news/store";
 export const runtime = "nodejs";
 export default async function AdminPage({
   params,
@@ -56,28 +58,33 @@ export default async function AdminPage({
       "password",
       "automation",
       "leads",
+      "news",
+      "newsdesk",
     ].includes(section) ||
     path.length > 2
   )
     notFound();
   const article =
-    section === "articles" && path[1] && path[1] !== "new"
+    ["articles", "news"].includes(section) && path[1] && path[1] !== "new"
       ? getArticle(path[1])
       : null;
   if (
-    section === "articles" &&
+    ["articles", "news"].includes(section) &&
     path[1] &&
     path[1] !== "new" &&
-    (!article || article.deletedAt)
+    (!article ||
+      article.deletedAt ||
+      article.kind !== (section === "news" ? "news" : "article"))
   )
     notFound();
   const summaries: ArticleSummary[] =
-    (section === "articles" && !path[1]) || section === "dashboard"
-      ? articleSummaries()
+    (["articles", "news"].includes(section) && !path[1]) ||
+    section === "dashboard"
+      ? articleSummaries(section === "news" ? "news" : "article")
       : [];
   const counts = database()
     .prepare(
-      "SELECT status,COUNT(*) AS count FROM articles WHERE deleted_at IS NULL GROUP BY status",
+      "SELECT status,COUNT(*) AS count FROM articles WHERE kind='article' AND deleted_at IS NULL GROUP BY status",
     )
     .all();
   const count = (status: string) =>
@@ -95,6 +102,8 @@ export default async function AdminPage({
         {[
           { key: "dashboard", href: "/admin", label: "داشبورد" },
           { key: "articles", href: "/admin/articles", label: "مقالات" },
+          { key: "news", href: "/admin/news", label: "اخبار" },
+          { key: "newsdesk", href: "/admin/newsdesk", label: "پایش خبر" },
           { key: "media", href: "/admin/media", label: "رسانه" },
           {
             key: "automation",
@@ -180,7 +189,7 @@ export default async function AdminPage({
       {section === "password" && (
         <AuthForm passwordChange csrf={session.csrfToken} />
       )}
-      {section === "articles" &&
+      {["articles", "news"].includes(section) &&
         (path[1] ? (
           <ArticleEditor
             initial={article}
@@ -188,9 +197,14 @@ export default async function AdminPage({
             csrf={session.csrfToken}
             categories={taxonomy()}
             authors={authors()}
+            contentKind={section === "news" ? "news" : "article"}
           />
         ) : (
-          <ArticleManager articles={summaries} csrf={session.csrfToken} />
+          <ArticleManager
+            articles={summaries}
+            csrf={session.csrfToken}
+            contentKind={section === "news" ? "news" : "article"}
+          />
         ))}
       {section === "media" && (
         <section className="cms-panel">
@@ -214,6 +228,9 @@ export default async function AdminPage({
           authors={authors()}
           csrf={session.csrfToken}
         />
+      )}
+      {section === "newsdesk" && (
+        <NewsManager initial={newsDashboard()} csrf={session.csrfToken} />
       )}
     </main>
   );

@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/portfolio",
     "/about",
     "/blog",
+    "/news",
+    "/news?lang=en",
     "/contact",
     "/pricing-calculator",
     ...services.map((s) => `/services/${s.id}`),

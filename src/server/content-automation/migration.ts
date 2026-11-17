@@ -38,6 +38,14 @@ export const automationTables = [
   "content_heartbeat",
 ] as const;
 export function rollbackEmptyAutomation(db: DatabaseSync) {
+  if (
+    db
+      .prepare("SELECT version FROM cms_migrations WHERE version>2 LIMIT 1")
+      .get()
+  )
+    throw new Error(
+      "Rollback the newer empty migration first, or restore a verified backup.",
+    );
   for (const table of automationTables.filter(
     (t) => t !== "content_campaigns" && t !== "content_heartbeat",
   ))
