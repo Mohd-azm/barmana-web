@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-17T12:34:47.434515+00:00",
+  "commit": "10a047f48b16044e421a2338a3d58f1f4774ecba",
+  "nginxFilesUnchanged": 40,
+  "changedNginxFiles": [],
+  "existingUnitFilesUnchanged": 112,
+  "changedExistingUnitFiles": [],
+  "otherDomainsUnchanged": 51,
+  "changedDomainStatuses": [],
+  "baselineRunningServicesChecked": 42,
+  "unexpectedStoppedServices": {},
+  "productionApiChecks": {
+    "get": 405,
+    "crossOrigin": 403,
+    "contentType": 415,
+    "invalidFields": 422,
+    "recipientInjection": 400,
+    "oversize": 413
+  },
+  "privateSettingsMode": "0600 root:root",
+  "smtpSecretAbsentFromRuntimeArtifacts": true,
+  "nativeLinuxManifestVerified": true,
+  "site": "https://bog.co.ir",
+  "nginxConfigurationModified": false
+}

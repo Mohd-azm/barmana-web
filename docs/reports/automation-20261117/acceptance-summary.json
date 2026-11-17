@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-11-17T12:50:35.109Z",
+  "overall": "BLOCKED: infrastructure deployed; real AI research/writing/image generation requires an account key and approved budgets",
+  "deployedCommit": "10a047f48b16044e421a2338a3d58f1f4774ecba",
+  "deployment": "PASS",
+  "backend": "PASS",
+  "schema": 2,
+  "workerRestartRecovery": "PASS",
+  "topics": {
+    "fa": 30,
+    "en": 30
+  },
+  "campaignsActive": 0,
+  "suites": {
+    "unit": 65,
+    "automation": 4,
+    "cms": 4,
+    "regression": 121
+  },
+  "distinctAutomatedTests": 194,
+  "offlineDryRun": "PASS (isolated fixtures; not real AI)",
+  "realAiDryRun": "BLOCKED",
+  "paidCalls": 0,
+  "productionTestArticles": 0,
+  "searchConsole": "BLOCKED: no account credentials",
+  "newProductionTestEmail": "Not sent",
+  "sourceAndKnownSecretChecks": "PASS",
+  "dependencyAdvisories": 0,
+  "responsiveWidths": [
+    320,
+    375,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "newFeatureAxeViewports": [
+    375,
+    768,
+    1440
+  ],
+  "productionAnonymousBrowser": "PASS",
+  "authenticatedProductionAdmin": "Not tested: owner password preserved",
+  "performance": [
+    {
+      "mode": "mobile",
+      "score": 72,
+      "targetAbove90": "FAIL",
+      "lcpMs": 4156.664000000001,
+      "cls": 0
+    },
+    {
+      "mode": "desktop",
+      "score": 98,
+      "targetAbove90": "PASS",
+      "lcpMs": 961,
+      "cls": 0
+    }
+  ],
+  "fieldInp": "Not measured",
+  "push": "Not performed"
+}

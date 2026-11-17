@@ -1,0 +1,15 @@
+
+> barmana-web@1.0.0 package:runtime
+> node scripts/package-runtime.mjs
+
+{
+  "runtime": "E:\\brm-web\\.next\\standalone",
+  "application": "barmana-web",
+  "domain": "bog.co.ir",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "v24.18.0",
+  "commit": "da75086313e686c92420f0071509d574525ab7b7",
+  "linuxArtifact": false,
+  "note": "Local verification only. Rebuild on Linux; do not deploy this Windows runtime to Linux."
+}

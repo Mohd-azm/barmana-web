@@ -1,0 +1,19 @@
+{
+  "testedAt": "2026-11-17T12:04:15.043Z",
+  "mode": "real-free-public-https-fetch-no-ai",
+  "sources": [
+    {
+      "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+      "status": "PASS",
+      "title": "Introduction to Node.js | Node.js Learn",
+      "characters": 10290,
+      "checkedAt": "2026-11-17T12:04:15.040Z",
+      "digest": "3b30dc750e5dfed30251579de541020fcf72642e4bff629eddcc45a7f2c5a161"
+    },
+    {
+      "url": "https://web.dev/learn/performance",
+      "status": "BLOCKED",
+      "reason": "منبع محتوای قابل بررسی ارائه نکرد (403)."
+    }
+  ]
+}

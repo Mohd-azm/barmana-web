@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "commit": "10a047f48b16044e421a2338a3d58f1f4774ecba",
+  "release": "/srv/barmana/bog.co.ir/releases/20261117-automation-10a047f",
+  "candidatePages": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200,
+    "/pricing-calculator": 200,
+    "/services/digital-menu": 200,
+    "/portfolio/kth": 200,
+    "/portfolio/lalezar": 200,
+    "/admin/login": 200
+  },
+  "privateRoutes": {
+    "/api/admin/articles": 401,
+    "/api/admin/automation": 401,
+    "/api/admin/leads": 401,
+    "/api/admin/leads?format=csv": 401,
+    "/admin/automation": 307,
+    "/admin/leads": 307
+  },
+  "migration": 2,
+  "databaseIntegrity": "ok",
+  "existingCmsRecordsPreserved": true,
+  "administratorPasswordAndRotationPreserved": true,
+  "topics": {
+    "fa": 30,
+    "en": 30
+  },
+  "campaignsActive": 0,
+  "productionTestArticles": 0,
+  "candidateStopped": true
+}

@@ -1,0 +1,37 @@
+{
+  "testedAt": "2026-11-17T12:40:49.821Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "path": "/admin/login",
+      "width": 375,
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "path": "/blog",
+      "width": 375,
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "path": "/admin/login",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "path": "/blog",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    }
+  ],
+  "anonymousAdminRedirects": true,
+  "browserErrors": [],
+  "authenticatedProductionDashboard": "Not tested: existing owner password was preserved; local real-DB admin acceptance covers this flow."
+}

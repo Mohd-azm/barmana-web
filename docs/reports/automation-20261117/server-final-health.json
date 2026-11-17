@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-11-17T12:40:14.743336+00:00",
+  "status": "PASS",
+  "commit": "10a047f48b16044e421a2338a3d58f1f4774ecba",
+  "counts": {
+    "articles": 0,
+    "media": 0,
+    "article_leads": 0,
+    "content_topics": 60,
+    "content_jobs": 0,
+    "content_spend": 0,
+    "content_publications": 0
+  },
+  "campaigns": [
+    {
+      "language": "en",
+      "timezone": "Europe/London",
+      "clock": "12:00",
+      "active": 0,
+      "startDate": null,
+      "dailyBudget": 0
+    },
+    {
+      "language": "fa",
+      "timezone": "Asia/Tehran",
+      "clock": "12:00",
+      "active": 0,
+      "startDate": null,
+      "dailyBudget": 0
+    }
+  ],
+  "workerHeartbeats": [
+    {
+      "role": "generator",
+      "lastTick": 1794919209857,
+      "error": null
+    },
+    {
+      "role": "maintenance",
+      "lastTick": 1794919204745,
+      "error": null
+    },
+    {
+      "role": "scheduler",
+      "lastTick": 1794919214199,
+      "error": null
+    }
+  ],
+  "services": {
+    "barmana-bog.service": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "2537047",
+      "NRestarts": "0",
+      "MemoryCurrent": "80330752",
+      "providerKeyConfigured": false,
+      "aiEnabled": false,
+      "mailEnabled": true,
+      "searchConsoleEnabled": false,
+      "smtpConfigurationPresent": true
+    },
+    "barmana-bog-content.service": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "2537538",
+      "NRestarts": "0",
+      "MemoryCurrent": "36925440",
+      "providerKeyConfigured": false,
+      "aiEnabled": false,
+      "mailEnabled": true,
+      "searchConsoleEnabled": false,
+      "smtpConfigurationPresent": true
+    }
+  },
+  "apiChecks": {
+    "publicGet": 405,
+    "foreignOrigin": 403,
+    "contentType": 415,
+    "unknownField": 400,
+    "unpublishedArticle": 404,
+    "oversize": 413,
+    "anonymousAutomation": 401,
+    "anonymousLeads": 401,
+    "anonymousCsv": 401
+  },
+  "existingCmsCredentialsUnchanged": true,
+  "existingAdministratorNeedsPasswordChange": false,
+  "firstLoginPolicyUnchanged": true,
+  "productionTestArticles": 0,
+  "aiGeneration": "BLOCKED: key and approved spending budget absent",
+  "searchConsole": "BLOCKED: no verified property credentials",
+  "backupBeforeSchema2": true
+}

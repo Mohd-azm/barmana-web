@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "mode": "isolated-offline-acceptance",
+  "languages": [
+    {
+      "language": "fa",
+      "scheduledAt": 1794990600000,
+      "publishedAt": 1794990600000,
+      "images": 7,
+      "h2": 5,
+      "qualityPassed": true
+    },
+    {
+      "language": "en",
+      "scheduledAt": 1795003200000,
+      "publishedAt": 1795003200000,
+      "images": 7,
+      "h2": 5,
+      "qualityPassed": true
+    }
+  ],
+  "realExternalResearch": "BLOCKED: credentials/budget unavailable; test dependency used",
+  "realAiImages": "BLOCKED: test image bytes and review dependency only",
+  "productionArticlesCreated": 0
+}

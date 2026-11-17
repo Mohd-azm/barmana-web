@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "activatedAt": "2026-11-17T12:34:46.462463+00:00",
+  "commit": "10a047f48b16044e421a2338a3d58f1f4774ecba",
+  "release": "/srv/barmana/bog.co.ir/releases/20261117-automation-10a047f",
+  "previousRelease": "/srv/barmana/bog.co.ir/releases/20261117-cms-refinement-6d07c02",
+  "publicPages": {
+    "/": 200,
+    "/services": 200,
+    "/portfolio": 200,
+    "/about": 200,
+    "/blog": 200,
+    "/contact": 200,
+    "/pricing-calculator": 200,
+    "/services/digital-menu": 200,
+    "/portfolio/kth": 200,
+    "/portfolio/lalezar": 200,
+    "/admin/login": 200,
+    "/sitemap.xml": 200,
+    "/robots.txt": 200
+  },
+  "webService": "active",
+  "workerService": "active",
+  "workerEnabledAtBoot": true,
+  "restartRecovery": true,
+  "heartbeats": [
+    {
+      "role": "generator",
+      "lastTick": 1794918884587,
+      "lastSuccess": 1794918884587,
+      "error": null
+    },
+    {
+      "role": "maintenance",
+      "lastTick": 1794918884590,
+      "lastSuccess": 1794918884590,
+      "error": null
+    },
+    {
+      "role": "scheduler",
+      "lastTick": 1794918884582,
+      "lastSuccess": 1794918884582,
+      "error": null
+    }
+  ],
+  "topics": {
+    "fa": 30,
+    "en": 30
+  },
+  "campaignsActive": 0,
+  "aiProvider": "BLOCKED: no account key or approved spending budget",
+  "paidCallsMade": 0,
+  "productionTestArticles": 0,
+  "schema": 2,
+  "nginxChanged": false,
+  "dnsChanged": false,
+  "privateAutomationEnvironment": "0600 root:root",
+  "administratorUnchanged": true,
+  "previousReleaseRetained": true
+}
