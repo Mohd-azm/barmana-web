@@ -175,6 +175,9 @@ export function planLanguage(
     }
     const at = zonedTime(day, c.clock, c.timezone);
     db.prepare(
+      "UPDATE content_topics SET status=CASE WHEN stage='ready' THEN 'ready' ELSE 'queued' END,error=NULL WHERE id=? AND error='تاریخ پایان کمپین پیش از این نوبت است.'",
+    ).run(String(row.id));
+    db.prepare(
       "UPDATE content_topics SET scheduled_at=?,original_scheduled_at=COALESCE(original_scheduled_at,?),updated_at=? WHERE id=?",
     ).run(at, at, now, String(row.id));
     enqueue(
@@ -186,6 +189,9 @@ export function planLanguage(
       now,
     );
     enqueue("publish", `publish:${row.id}`, String(row.id), null, at, now);
+    db.prepare(
+      "UPDATE content_jobs SET state='queued',attempts=0,error=NULL WHERE topic_id=? AND state='blocked' AND error='تاریخ پایان کمپین'",
+    ).run(String(row.id));
     db.prepare(
       "UPDATE content_jobs SET available_at=?,updated_at=? WHERE topic_id=? AND kind='prepare' AND state IN ('queued','retry')",
     ).run(Math.max(now, at - 86400000), now, String(row.id));
@@ -426,6 +432,15 @@ export function changeTopic(id: string, action: string, now = Date.now()) {
         )
         .run(now, id);
     } else if (action === "retry") {
+      if (
+        !row.scheduled_at &&
+        database()
+          .prepare("SELECT id FROM content_jobs WHERE topic_id=? LIMIT 1")
+          .get(id)
+      )
+        throw new CmsValidationError(
+          "ابتدا تاریخ شروع یا پایان کمپین را اصلاح و نوبت معتبر تعیین کنید.",
+        );
       database()
         .prepare(
           "UPDATE content_topics SET status=CASE WHEN stage='ready' THEN 'ready' ELSE 'queued' END,error=NULL,updated_at=? WHERE id=?",

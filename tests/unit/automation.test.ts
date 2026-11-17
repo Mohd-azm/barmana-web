@@ -327,6 +327,32 @@ test("automation: pause, resume, topic reordering, removal, deferral and missed-
   );
   reconcileMissed(Date.parse("2026-12-01T12:00:00Z"));
   assert.equal(campaign("en").active, false);
+  const blockedAtEnd = topics().find(
+    (t) => t.language === "en" && t.scheduledAt === null,
+  )!;
+  assert.ok(blockedAtEnd);
+  assert.throws(
+    () => changeTopic(blockedAtEnd.id, "retry"),
+    (error: unknown) =>
+      Boolean(
+        error &&
+        typeof error === "object" &&
+        "status" in error &&
+        error.status === 422,
+      ),
+  );
+  updateCampaign(
+    "en",
+    { version: campaign("en").version, active: true, endDate: "2027-02-01" },
+    user,
+    Date.parse("2026-12-01T12:00:00Z"),
+  );
+  assert.ok(
+    topics()
+      .filter((t) => t.language === "en" && t.status !== "removed")
+      .every((t) => t.scheduledAt !== null && t.status === "queued"),
+  );
+  assert.ok(claimJob(["prepare"], Date.parse("2026-12-01T12:00:00Z")));
 });
 test("automation dry run: real CMS and image pipeline prepare five H2 sections with seven distinct images in both languages, then publish once at each noon", async (t) => {
   const { user, directory } = await fixture(t);
