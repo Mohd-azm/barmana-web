@@ -1,0 +1,36 @@
+{
+  "request": "Owner requested another connection test after providing sshd settings",
+  "attemptStartedAtUtc": "2026-11-17T18:56:41Z",
+  "server": "45.139.10.212",
+  "port": 22,
+  "sourceCommit": "4301cde966ac0a4495963cfec72ab5d57826d56b",
+  "diskSpaceBlockCleared": true,
+  "dns": {
+    "domain": "bog.co.ir",
+    "a": ["45.139.10.212"],
+    "aaaaObserved": false
+  },
+  "attempts": [
+    {
+      "client": "Paramiko with the existing trusted-host check",
+      "bannerTimeoutSeconds": 60,
+      "result": "Error reading SSH protocol banner: TimeoutError",
+      "authenticationReached": false
+    },
+    {
+      "client": "Git for Windows OpenSSH 10.3p1",
+      "timeoutSeconds": 15,
+      "tcpConnection": "established",
+      "result": "Connection timed out during banner exchange",
+      "authenticationReached": false
+    }
+  ],
+  "sshdSettingsEvidence": "Owner supplied sshd -T output; it does not establish the cause of the banner timeout",
+  "passwordValidity": "Not evaluated; authentication was never reached",
+  "serverSettingsChanged": false,
+  "productionFilesUploaded": false,
+  "productionMigrationRun": false,
+  "productionDeployment": false,
+  "scheduledNews": "PAUSED pending verified deployment",
+  "ownerDeploymentHelperPrepared": true
+}

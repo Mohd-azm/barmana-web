@@ -1,0 +1,29 @@
+{
+  "request": "Owner requested another deployment connection test",
+  "server": "45.139.10.212",
+  "port": 22,
+  "networkPermission": "External network permission granted for the authorized target",
+  "tcpConnection": "established",
+  "attempts": [
+    {
+      "client": "OpenSSH for Windows 9.5",
+      "timeoutSeconds": 15,
+      "result": "Connection timed out during banner exchange",
+      "authenticationReached": false
+    },
+    {
+      "client": "Paramiko",
+      "bannerTimeoutSeconds": 60,
+      "result": "Error reading SSH protocol banner: TimeoutError",
+      "authenticationReached": false
+    }
+  ],
+  "hostKeyPolicy": "Existing trusted key remains required; no trust settings changed",
+  "passwordValidity": "Not evaluated because authentication was never reached",
+  "productionBackupCreated": false,
+  "productionFilesUploaded": false,
+  "productionMigrationRun": false,
+  "productionDeployment": false,
+  "scheduledNews": "PAUSED",
+  "sourceCommit": "4301cde966ac0a4495963cfec72ab5d57826d56b"
+}

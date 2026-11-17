@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:3331",
+  "production": false,
+  "results": [
+    {
+      "name": "archive-fa",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-fa-375.png"
+    },
+    {
+      "name": "archive-en",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-en-375.png"
+    },
+    {
+      "name": "chile-fa",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-fa-375.png"
+    },
+    {
+      "name": "chile-en",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-en-375.png"
+    },
+    {
+      "name": "maps-fa",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-fa-375.png"
+    },
+    {
+      "name": "maps-en",
+      "width": 375,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-en-375.png"
+    },
+    {
+      "name": "archive-fa",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-fa-768.png"
+    },
+    {
+      "name": "archive-en",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-en-768.png"
+    },
+    {
+      "name": "chile-fa",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-fa-768.png"
+    },
+    {
+      "name": "chile-en",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-en-768.png"
+    },
+    {
+      "name": "maps-fa",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-fa-768.png"
+    },
+    {
+      "name": "maps-en",
+      "width": 768,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-en-768.png"
+    },
+    {
+      "name": "archive-fa",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-fa-1440.png"
+    },
+    {
+      "name": "archive-en",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/archive-en-1440.png"
+    },
+    {
+      "name": "chile-fa",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-fa-1440.png"
+    },
+    {
+      "name": "chile-en",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/chile-en-1440.png"
+    },
+    {
+      "name": "maps-fa",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-fa-1440.png"
+    },
+    {
+      "name": "maps-en",
+      "width": 1440,
+      "status": 200,
+      "screenshot": "docs/screenshots/news-preview-20261117/maps-en-1440.png"
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": []
+}
