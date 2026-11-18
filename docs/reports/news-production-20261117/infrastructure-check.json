@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-18T06:21:22.335903+00:00",
+  "commit": "165e137d47819f4258177943e029c4e065517786",
+  "release": "/srv/barmana/bog.co.ir/releases/20261118-news-165e137",
+  "schema": 3,
+  "integrity": "ok",
+  "foreignKeys": "PASS",
+  "administratorUnchanged": true,
+  "counts": {
+    "users": 1,
+    "articles": 3,
+    "media": 21,
+    "article_leads": 0,
+    "content_topics": 60
+  },
+  "heartbeats": [
+    {
+      "role": "generator",
+      "lastTick": 1794982879466,
+      "error": null
+    },
+    {
+      "role": "maintenance",
+      "lastTick": 1794982879390,
+      "error": null
+    },
+    {
+      "role": "news",
+      "lastTick": 1794982879346,
+      "error": null
+    },
+    {
+      "role": "scheduler",
+      "lastTick": 1794982881690,
+      "error": null
+    }
+  ],
+  "protectedConfigurationFilesUnchanged": 226,
+  "previouslyRunningServicesPreserved": 43,
+  "otherDomainsHttpChecked": 51,
+  "otherDomainsHttpChanges": {},
+  "previousReleaseRetained": true,
+  "backup": "/root/barmana-bog-update-20261118-news"
+}

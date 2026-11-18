@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-18T06:34:01.342Z",
+  "articleSchedulesUnchanged": true,
+  "newsScheduleActivated": true,
+  "automations": [
+    {
+      "id": "codex",
+      "name": "آماده‌سازی مقالات بارمانا با Codex",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=DAILY;BYHOUR=12,13;BYMINUTE=35;BYSECOND=0"
+    },
+    {
+      "id": "automation-2",
+      "name": "انتشار فارسی بارمانا در ۱۲ تهران",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=DAILY;BYHOUR=0,1;BYMINUTE=20;BYSECOND=0"
+    },
+    {
+      "id": "automation-3",
+      "name": "انتشار انگلیسی بارمانا در ۱۲ لندن",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=DAILY;BYHOUR=3,4;BYMINUTE=50;BYSECOND=0"
+    },
+    {
+      "id": "automation-4",
+      "name": "اخبار دو‌زبانه بارمانا، پایش هر ۱۰ دقیقه",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=10",
+      "notificationPolicy": "failed_runs_only"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "activatedAt": "2026-11-18T06:14:51.196034+00:00",
+  "commit": "165e137d47819f4258177943e029c4e065517786",
+  "release": "/srv/barmana/bog.co.ir/releases/20261118-news-165e137",
+  "schema": 3,
+  "administratorUnchanged": true,
+  "existingCmsCountsPreserved": true,
+  "existingContentDigestsPreserved": true,
+  "web": "active",
+  "worker": "active",
+  "newsPoller": "ready, disabled until owner-authorized activation",
+  "heartbeatRoles": [
+    "generator",
+    "maintenance",
+    "news",
+    "scheduler"
+  ],
+  "dnsNginxOtherDomainsUnchanged": true,
+  "previousReleaseRetained": true
+}

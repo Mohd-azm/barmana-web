@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-18T06:33:13.979Z",
+  "deploymentCommit": "165e137d47819f4258177943e029c4e065517786",
+  "publicPages": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "status": 200
+    },
+    {
+      "path": "/portfolio",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "path": "/blog",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "status": 200
+    },
+    {
+      "path": "/pricing-calculator",
+      "status": 200
+    },
+    {
+      "path": "/services/digital-menu",
+      "status": 200
+    },
+    {
+      "path": "/news",
+      "status": 200
+    },
+    {
+      "path": "/news?lang=en",
+      "status": 200
+    },
+    {
+      "path": "/news?q=verification-empty-result",
+      "status": 200
+    },
+    {
+      "path": "/news/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/news/feed.xml",
+      "status": 200
+    },
+    {
+      "path": "/admin/login",
+      "status": 200
+    },
+    {
+      "path": "/تحول-دیجیتال-کسب-و-کار-از-کجا-شروع-کنیم",
+      "status": 200
+    }
+  ],
+  "privateApis": [
+    {
+      "path": "/api/admin/news",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/articles",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/automation",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/leads",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/media",
+      "status": 401
+    }
+  ],
+  "responsive": [
+    {
+      "path": "/news",
+      "width": 375,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/news?lang=en",
+      "width": 375,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news?lang=en",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/news",
+      "width": 768,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/news?lang=en",
+      "width": 768,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news?lang=en",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/news",
+      "width": 1440,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/news?lang=en",
+      "width": 1440,
+      "status": "PASS",
+      "canonical": "https://bog.co.ir/news?lang=en",
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/admin/newsdesk",
+      "width": 1440,
+      "status": "PASS",
+      "canonical": null,
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "path": "/admin/news",
+      "width": 1440,
+      "status": "PASS",
+      "canonical": null,
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "existingPublicArticlePreserved": true,
+  "preparedDraftsPreserved": [
+    {
+      "language": "fa",
+      "articleId": "21897e8b-73a3-42a6-9c16-46d9e243c0fe",
+      "status": "draft",
+      "publicStatus": 404
+    },
+    {
+      "language": "en",
+      "articleId": "e90c1e8d-afef-4a39-82d0-dee055408096",
+      "status": "draft",
+      "publicStatus": 404
+    }
+  ],
+  "sitemapExcludesDrafts": true,
+  "administratorPasswordChanged": false,
+  "newsIngestionEnabledByThisCheck": false,
+  "productionTestContentCreated": false
+}

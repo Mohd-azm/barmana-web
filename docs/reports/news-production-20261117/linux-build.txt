@@ -1,0 +1,618 @@
+npm WARN deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+npm WARN deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 556 packages in 53s
+
+207 packages are looking for funding
+  run `npm fund` for details
+
+> barmana-web@1.0.0 test:unit
+> tsx --test tests/unit/*.test.ts
+
+TAP version 13
+# (node:2829392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: automation: Tehran noon and London winter/summer noon use IANA zones including DST transition days
+ok 1 - automation: Tehran noon and London winter/summer noon use IANA zones including DST transition days
+  ---
+  duration_ms: 50.131024
+  type: 'test'
+  ...
+# Subtest: automation: owner file preserves all 30 Persian and 30 English titles; CSV and JSON are validated without inventing topics
+ok 2 - automation: owner file preserves all 30 Persian and 30 English titles; CSV and JSON are validated without inventing topics
+  ---
+  duration_ms: 4.116917
+  type: 'test'
+  ...
+# Subtest: automation: additive migration, nested rollback and a safe empty rollback preserve existing CMS records
+ok 3 - automation: additive migration, nested rollback and a safe empty rollback preserve existing CMS records
+  ---
+  duration_ms: 217.063062
+  type: 'test'
+  ...
+# Subtest: automation: import is idempotent, inactive installation creates no jobs, and activation defaults to tomorrow in each zone
+ok 4 - automation: import is idempotent, inactive installation creates no jobs, and activation defaults to tomorrow in each zone
+  ---
+  duration_ms: 310.386774
+  type: 'test'
+  ...
+# Subtest: automation: job lease has one owner, survives process-state loss and fences an expired worker
+ok 5 - automation: job lease has one owner, survives process-state loss and fences an expired worker
+  ---
+  duration_ms: 173.28938
+  type: 'test'
+  ...
+# Subtest: automation: pause, resume, topic reordering, removal, deferral and missed-slot policy never create a publication burst
+ok 6 - automation: pause, resume, topic reordering, removal, deferral and missed-slot policy never create a publication burst
+  ---
+  duration_ms: 383.64774
+  type: 'test'
+  ...
+# (node:2829392) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: automation dry run: real CMS and image pipeline prepare five H2 sections with seven distinct images in both languages, then publish once at each noon
+ok 7 - automation dry run: real CMS and image pipeline prepare five H2 sections with seven distinct images in both languages, then publish once at each noon
+  ---
+  duration_ms: 8913.104244
+  type: 'test'
+  ...
+# Subtest: automation: image outage retries from persisted stages and a visual-review timeout reuses the uploaded image
+ok 8 - automation: image outage retries from persisted stages and a visual-review timeout reuses the uploaded image
+  ---
+  duration_ms: 3789.651869
+  type: 'test'
+  ...
+# Subtest: automation: unsupported claims block publication before spending image-generation work
+ok 9 - automation: unsupported claims block publication before spending image-generation work
+  ---
+  duration_ms: 200.907227
+  type: 'test'
+  ...
+# Subtest: automation: no configured provider cannot call an external API, and approved reservations cannot exceed any budget
+ok 10 - automation: no configured provider cannot call an external API, and approved reservations cannot exceed any budget
+  ---
+  duration_ms: 164.990206
+  type: 'test'
+  ...
+# Subtest: automation: SSRF source checks reject loopback, metadata, private, mapped and transition networks
+ok 11 - automation: SSRF source checks reject loopback, metadata, private, mapped and transition networks
+  ---
+  duration_ms: 8.795377
+  type: 'test'
+  ...
+# Subtest: article leads: consent, real persistence, idempotency, attribution, safe CSV, private history and outbox survive mail unavailability
+ok 12 - article leads: consent, real persistence, idempotency, attribution, safe CSV, private history and outbox survive mail unavailability
+  ---
+  duration_ms: 241.884114
+  type: 'test'
+  ...
+# Subtest: Persian search normalizes Arabic letters, diacritics, digits and joiners
+ok 13 - Persian search normalizes Arabic letters, diacritics, digits and joiners
+  ---
+  duration_ms: 4.146211
+  type: 'test'
+  ...
+# Subtest: pagination calculates from real counts, clamps pages and handles zero records
+ok 14 - pagination calculates from real counts, clamps pages and handles zero records
+  ---
+  duration_ms: 3.565826
+  type: 'test'
+  ...
+# Subtest: URL query validation rejects unknown filters, unavailable sort and excessive input
+ok 15 - URL query validation rejects unknown filters, unavailable sort and excessive input
+  ---
+  duration_ms: 1.191653
+  type: 'test'
+  ...
+# Subtest: contact validation accepts Persian/Arabic digits and rejects invalid or oversized input
+ok 16 - contact validation accepts Persian/Arabic digits and rejects invalid or oversized input
+  ---
+  duration_ms: 2.66083
+  type: 'test'
+  ...
+# Subtest: only source-approved project records are published; no articles, people or history are invented
+ok 17 - only source-approved project records are published; no articles, people or history are invented
+  ---
+  duration_ms: 0.784227
+  type: 'test'
+  ...
+# Subtest: canonical URLs require a configured HTTPS origin
+ok 18 - canonical URLs require a configured HTTPS origin
+  ---
+  duration_ms: 2.174965
+  type: 'test'
+  ...
+# (node:2830925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CMS: migrations are idempotent and foreign keys are enabled
+ok 19 - CMS: migrations are idempotent and foreign keys are enabled
+  ---
+  duration_ms: 21.393351
+  type: 'test'
+  ...
+# Subtest: CMS: malformed nested document structures are rejected before rendering
+ok 20 - CMS: malformed nested document structures are rejected before rendering
+  ---
+  duration_ms: 1.574939
+  type: 'test'
+  ...
+# Subtest: CMS: Argon2id, opaque expiring sessions and mandatory password rotation
+ok 21 - CMS: Argon2id, opaque expiring sessions and mandatory password rotation
+  ---
+  duration_ms: 579.32509
+  type: 'test'
+  ...
+# Subtest: CMS: origin checks reject missing, foreign and cross-site origins
+ok 22 - CMS: origin checks reject missing, foreign and cross-site origins
+  ---
+  duration_ms: 6.228157
+  type: 'test'
+  ...
+# Subtest: CMS: login API rejects non-string credentials before hashing or sessions
+ok 23 - CMS: login API rejects non-string credentials before hashing or sessions
+  ---
+  duration_ms: 20.802945
+  type: 'test'
+  ...
+# Subtest: CMS: login API enforces a small streaming payload limit
+ok 24 - CMS: login API enforces a small streaming payload limit
+  ---
+  duration_ms: 2.01319
+  type: 'test'
+  ...
+# Subtest: CMS: redirects use the configured official origin and only explicit loopback development overrides
+ok 25 - CMS: redirects use the configured official origin and only explicit loopback development overrides
+  ---
+  duration_ms: 1.317271
+  type: 'test'
+  ...
+# Subtest: CMS: Persian and English slug normalization preserves their languages and reserved routes
+ok 26 - CMS: Persian and English slug normalization preserves their languages and reserved routes
+  ---
+  duration_ms: 3.976613
+  type: 'test'
+  ...
+# Subtest: CMS: structured content rejects executable nodes, arbitrary images, unsafe links and resource abuse
+ok 27 - CMS: structured content rejects executable nodes, arbitrary images, unsafe links and resource abuse
+  ---
+  duration_ms: 3.549874
+  type: 'test'
+  ...
+# Subtest: CMS: uploads decode real images and produce three WebP derivatives without accepting SVG or forged files
+ok 28 - CMS: uploads decode real images and produce three WebP derivatives without accepting SVG or forged files
+  ---
+  duration_ms: 230.020007
+  type: 'test'
+  ...
+# Subtest: CMS: JPEG, WebP and AVIF content is decoded regardless of filename or reported MIME
+ok 29 - CMS: JPEG, WebP and AVIF content is decoded regardless of filename or reported MIME
+  ---
+  duration_ms: 65.218313
+  type: 'test'
+  ...
+# Subtest: CMS: draft privacy, explicit publication, stable snapshots and optimistic concurrency
+ok 30 - CMS: draft privacy, explicit publication, stable snapshots and optimistic concurrency
+  ---
+  duration_ms: 15.560725
+  type: 'test'
+  ...
+# Subtest: CMS: unique URL claims, real bilingual records and publication-controlled redirects
+ok 31 - CMS: unique URL claims, real bilingual records and publication-controlled redirects
+  ---
+  duration_ms: 16.45363
+  type: 'test'
+  ...
+# Subtest: CMS: used media is protected, revisions restore as drafts, disabled and deleted articles are private
+ok 32 - CMS: used media is protected, revisions restore as drafts, disabled and deleted articles are private
+  ---
+  duration_ms: 13.13849
+  type: 'test'
+  ...
+# Subtest: CMS: canonical rejects foreign or nonexistent pages and follows the article's own slug
+ok 33 - CMS: canonical rejects foreign or nonexistent pages and follows the article's own slug
+  ---
+  duration_ms: 7.064637
+  type: 'test'
+  ...
+# Subtest: CMS: SEO checks inspect headings, alternative text, metadata length and internal links
+ok 34 - CMS: SEO checks inspect headings, alternative text, metadata length and internal links
+  ---
+  duration_ms: 1.182855
+  type: 'test'
+  ...
+# Subtest: CMS: persisted login throttling prevents unlimited password attempts
+ok 35 - CMS: persisted login throttling prevents unlimited password attempts
+  ---
+  duration_ms: 1005.338426
+  type: 'test'
+  ...
+# Subtest: contact: server validates, normalizes Persian digits and sends only once for the same request
+ok 36 - contact: server validates, normalizes Persian digits and sends only once for the same request
+  ---
+  duration_ms: 114.90521
+  type: 'test'
+  ...
+# Subtest: contact: duplicate concurrent submission cannot create a second email
+ok 37 - contact: duplicate concurrent submission cannot create a second email
+  ---
+  duration_ms: 24.908841
+  type: 'test'
+  ...
+# Subtest: contact: missing mail configuration returns a real unavailable state without sending
+ok 38 - contact: missing mail configuration returns a real unavailable state without sending
+  ---
+  duration_ms: 2.326691
+  type: 'test'
+  ...
+# Subtest: contact: delivery errors never become success or trigger an automatic duplicate
+ok 39 - contact: delivery errors never become success or trigger an automatic duplicate
+  ---
+  duration_ms: 4.971499
+  type: 'test'
+  ...
+# Subtest: contact: origins, content types, malformed JSON and oversized bodies are rejected
+ok 40 - contact: origins, content types, malformed JSON and oversized bodies are rejected
+  ---
+  duration_ms: 6.624688
+  type: 'test'
+  ...
+# Subtest: contact: honeypots, forged headers, unknown fields and invalid form values never reach mail
+ok 41 - contact: honeypots, forged headers, unknown fields and invalid form values never reach mail
+  ---
+  duration_ms: 10.157492
+  type: 'test'
+  ...
+# Subtest: contact: contact topics are validated independently from service IDs
+ok 42 - contact: contact topics are validated independently from service IDs
+  ---
+  duration_ms: 3.840209
+  type: 'test'
+  ...
+# Subtest: contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling
+ok 43 - contact: the final proxy peer is used and forged forwarded prefixes cannot evade throttling
+  ---
+  duration_ms: 7.02367
+  type: 'test'
+  ...
+# Subtest: contact: HTML emails use a readable RTL table and escape all visitor-controlled text
+ok 44 - contact: HTML emails use a readable RTL table and escape all visitor-controlled text
+  ---
+  duration_ms: 2.755118
+  type: 'test'
+  ...
+# Subtest: portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants
+ok 45 - portfolio: every published record has a distinct disclosed cover or real screenshot and responsive variants
+  ---
+  duration_ms: 190.418299
+  type: 'test'
+  ...
+# Subtest: editorial: local noon follows Tehran and London IANA time, including UK DST
+ok 46 - editorial: local noon follows Tehran and London IANA time, including UK DST
+  ---
+  duration_ms: 33.079019
+  type: 'test'
+  ...
+# Subtest: editorial: preflight is bounded; early, late and different-day publication are rejected
+ok 47 - editorial: preflight is bounded; early, late and different-day publication are rejected
+  ---
+  duration_ms: 3.713782
+  type: 'test'
+  ...
+# Subtest: editorial: actual Los Angeles trigger pairs cover every day, including US/UK DST mismatches, without two eligible slots
+ok 48 - editorial: actual Los Angeles trigger pairs cover every day, including US/UK DST mismatches, without two eligible slots
+  ---
+  duration_ms: 289.300722
+  type: 'test'
+  ...
+# Subtest: editorial: five H2 sections require exactly seven distinct assigned images
+ok 49 - editorial: five H2 sections require exactly seven distinct assigned images
+  ---
+  duration_ms: 6.534307
+  type: 'test'
+  ...
+# Subtest: editorial: multiple H1s, missing section images and repeated paragraphs fail the quality gate
+ok 50 - editorial: multiple H1s, missing section images and repeated paragraphs fail the quality gate
+  ---
+  duration_ms: 1.234869
+  type: 'test'
+  ...
+# Subtest: editorial: missed slots retain owner order, occupy one day each and never overtake an earlier failed topic
+ok 51 - editorial: missed slots retain owner order, occupy one day each and never overtake an earlier failed topic
+  ---
+  duration_ms: 2.228214
+  type: 'test'
+  ...
+# (node:2831265) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: news: RSS and Atom preserve real dates, decode source links, normalize tracking, and reject unsafe XML
+ok 52 - news: RSS and Atom preserve real dates, decode source links, normalize tracking, and reject unsafe XML
+  ---
+  duration_ms: 26.321946
+  type: 'test'
+  ...
+# Subtest: news: source ingestion is persistent, conditional, ten-minute based and isolated from source failures
+ok 53 - news: source ingestion is persistent, conditional, ten-minute based and isolated from source failures
+  ---
+  duration_ms: 236.61155
+  type: 'test'
+  ...
+# Subtest: news: exclusive claims fence expired owners and preserve other queued events
+ok 54 - news: exclusive claims fence expired owners and preserve other queued events
+  ---
+  duration_ms: 213.264896
+  type: 'test'
+  ...
+# Subtest: news: two reviewed language versions publish atomically and idempotently without a daily count ceiling
+ok 55 - news: two reviewed language versions publish atomically and idempotently without a daily count ceiling
+  ---
+  duration_ms: 1054.990053
+  type: 'test'
+  ...
+# Subtest: news: publication rolls back both languages on a second-record failure and blocks edits after review
+ok 56 - news: publication rolls back both languages on a second-record failure and blocks edits after review
+  ---
+  duration_ms: 596.785992
+  type: 'test'
+  ...
+# Subtest: news: pausing a source or campaign prevents in-flight publication and rollback never deletes configured data
+ok 57 - news: pausing a source or campaign prevents in-flight publication and rollback never deletes configured data
+  ---
+  duration_ms: 582.286603
+  type: 'test'
+  ...
+# Subtest: news: dates are timezone-stable, metadata blocks missing sources and the feed fetcher rejects private destinations
+ok 58 - news: dates are timezone-stable, metadata blocks missing sources and the feed fetcher rejects private destinations
+  ---
+  duration_ms: 31.021953
+  type: 'test'
+  ...
+# Subtest: news media: explicit storage quotas and invalid reserve settings fail safely without deleting existing assets
+ok 59 - news media: explicit storage quotas and invalid reserve settings fail safely without deleting existing assets
+  ---
+  duration_ms: 395.772615
+  type: 'test'
+  ...
+# Subtest: news media: asynchronous capacity checks do not bypass the existing two-upload concurrency limit
+ok 60 - news media: asynchronous capacity checks do not bypass the existing two-upload concurrency limit
+  ---
+  duration_ms: 405.328826
+  type: 'test'
+  ...
+# Subtest: pricing: public starting prices share the engine's validity rules
+ok 61 - pricing: public starting prices share the engine's validity rules
+  ---
+  duration_ms: 5.82328
+  type: 'test'
+  ...
+# Subtest: pricing: absent company tariffs never become invented prices; the menu amount is starting-only
+ok 62 - pricing: absent company tariffs never become invented prices; the menu amount is starting-only
+  ---
+  duration_ms: 1.604903
+  type: 'test'
+  ...
+# Subtest: pricing: approved ranges and complexity factors calculate the exact minimum and maximum
+ok 63 - pricing: approved ranges and complexity factors calculate the exact minimum and maximum
+  ---
+  duration_ms: 4.190498
+  type: 'test'
+  ...
+# Subtest: pricing: duplicates and included features are not billed twice
+ok 64 - pricing: duplicates and included features are not billed twice
+  ---
+  duration_ms: 0.792792
+  type: 'test'
+  ...
+# Subtest: pricing: prerequisites are normalized and removing them removes dependent choices
+ok 65 - pricing: prerequisites are normalized and removing them removes dependent choices
+  ---
+  duration_ms: 1.590047
+  type: 'test'
+  ...
+# Subtest: pricing: incompatible methods, unrelated features and client-injected prices are rejected
+ok 66 - pricing: incompatible methods, unrelated features and client-injected prices are rejected
+  ---
+  duration_ms: 0.493379
+  type: 'test'
+  ...
+# Subtest: pricing: expired, future, invalid and overflowing configuration fails closed
+ok 67 - pricing: expired, future, invalid and overflowing configuration fails closed
+  ---
+  duration_ms: 1.787058
+  type: 'test'
+  ...
+# Subtest: pricing: enterprise and advisory selections always require a scoped proposal
+ok 68 - pricing: enterprise and advisory selections always require a scoped proposal
+  ---
+  duration_ms: 0.91309
+  type: 'test'
+  ...
+# Subtest: pricing: expired tariffs cannot leak stale line, method or recurring prices
+ok 69 - pricing: expired tariffs cannot leak stale line, method or recurring prices
+  ---
+  duration_ms: 1.415076
+  type: 'test'
+  ...
+# Subtest: pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint
+ok 70 - pricing contact: summary requires explicit consent, rejects price tampering, and uses the existing endpoint
+  ---
+  duration_ms: 118.470074
+  type: 'test'
+  ...
+# Subtest: all 32 profile entries are represented exactly once and preserve attribution and status
+ok 71 - all 32 profile entries are represented exactly once and preserve attribution and status
+  ---
+  duration_ms: 6.800973
+  type: 'test'
+  ...
+# Subtest: published statistics are consistent and never convert team history into company founding or contracts
+ok 72 - published statistics are consistent and never convert team history into company founding or contracts
+  ---
+  duration_ms: 0.599244
+  type: 'test'
+  ...
+# Subtest: all nine resume service groups and the approved sales service have source coverage
+ok 73 - all nine resume service groups and the approved sales service have source coverage
+  ---
+  duration_ms: 1.007632
+  type: 'test'
+  ...
+# Subtest: the exact verified contact channels are centralized without an invented address or map
+ok 74 - the exact verified contact channels are centralized without an invented address or map
+  ---
+  duration_ms: 0.587119
+  type: 'test'
+  ...
+# Subtest: the logo source is byte-identical and all icon derivatives preserve its complete square image
+ok 75 - the logo source is byte-identical and all icon derivatives preserve its complete square image
+  ---
+  duration_ms: 89.209022
+  type: 'test'
+  ...
+# Subtest: sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records
+ok 76 - sales content: the shared totals derive from all approved records and exclude duplicates or unpublished records
+  ---
+  duration_ms: 5.851022
+  type: 'test'
+  ...
+# Subtest: sales content: new projects preserve exactly the company-confirmed facts and verified destinations
+ok 77 - sales content: new projects preserve exactly the company-confirmed facts and verified destinations
+  ---
+  duration_ms: 2.373511
+  type: 'test'
+  ...
+# Subtest: sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification
+ok 78 - sales content: website links reject unsafe schemes, credentials and private endpoints and require real completion and verification
+  ---
+  duration_ms: 0.825191
+  type: 'test'
+  ...
+# Subtest: articles: unpublished, draft, future and invalid records are excluded without inventing production articles
+ok 79 - articles: unpublished, draft, future and invalid records are excluded without inventing production articles
+  ---
+  duration_ms: 0.856308
+  type: 'test'
+  ...
+# Subtest: articles: reading time, update dates and heading anchors are deterministic and safe
+ok 80 - articles: reading time, update dates and heading anchors are deterministic and safe
+  ---
+  duration_ms: 1.22798
+  type: 'test'
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 80
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30211.987416
+
+> barmana-web@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> barmana-web@1.0.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> barmana-web@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 93ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 17.3s
+  Running TypeScript ...
+  Finished TypeScript in 19.5s ...
+  Collecting page data using 7 workers ...
+(node:2837851) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837827) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837830) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2837870) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 7 workers (0/57) ...
+  Generating static pages using 7 workers (14/57) 
+  Generating static pages using 7 workers (28/57) 
+  Generating static pages using 7 workers (42/57) 
+✓ Generating static pages using 7 workers (57/57) in 3.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[slug]
+├ ○ /about
+├ ƒ /admin/[[...path]]
+├ ƒ /api/admin/[...path]
+├ ƒ /api/admin/automation
+├ ƒ /api/admin/leads
+├ ƒ /api/admin/news
+├ ƒ /api/article-leads
+├ ƒ /api/contact
+├ ƒ /blog
+├ ● /blog/[slug]
+├ ƒ /contact
+├ ○ /manifest.webmanifest
+├ ƒ /media/[id]/[size]
+├ ƒ /news
+├ ƒ /news/[slug]
+├ ƒ /news/feed.xml
+├ ƒ /news/sitemap.xml
+├ ƒ /news/sitemaps/[kind]/[chunk]
+├ ƒ /portfolio
+├   /portfolio/[slug]
+│ ├ ● /portfolio/kth
+│ ├ ● /portfolio/lalezar
+│ ├ ● /portfolio/gomrok
+│ └ ● [+31 more paths]
+├ ƒ /pricing-calculator
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/website
+│ ├ ● /services/backend
+│ ├ ● /services/portal
+│ └ ● [+9 more paths]
+├ ○ /services/digital-menu
+└ ƒ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> barmana-web@1.0.0 cms:bundle
+> node scripts/build-cms-cli.mjs
+
+
+> barmana-web@1.0.0 package:runtime
+> node scripts/package-runtime.mjs
+
+{
+  "runtime": "/srv/barmana/bog.co.ir/builds/20261118-news-165e137/.next/standalone",
+  "application": "barmana-web",
+  "domain": "bog.co.ir",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v22.22.1",
+  "commit": null,
+  "linuxArtifact": true,
+  "note": "Built natively on Linux."
+}
+23c8604cb7728fe8c6371ba1032e10be0486d0ed1f8a93ab9d7e5c5557ed9fd8  .cache/deploy/barmana-linux-x64.tar.gz
+Linux runtime artifact: .cache/deploy/barmana-linux-x64.tar.gz

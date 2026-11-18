@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-18T06:30:04.774Z",
+  "deploymentCommit": "165e137d47819f4258177943e029c4e065517786",
+  "enabled": true,
+  "intervalMinutes": 10,
+  "lastSuccessAt": 1794983400352,
+  "sources": [
+    {
+      "name": "Finextra",
+      "lastSuccessAt": null,
+      "lastError": "منبع خوراک XML معتبر ارائه نکرد (403)."
+    },
+    {
+      "name": "Google AI",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "Google DeepMind",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "OpenAI",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "Stripe",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "TechCrunch",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "The Verge",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "بانک انگلستان",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "بانک مرکزی اروپا",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    },
+    {
+      "name": "فدرال‌رزرو",
+      "lastSuccessAt": 1794983400352,
+      "lastError": null
+    }
+  ],
+  "counts": [
+    {
+      "status": "queued",
+      "count": 52
+    }
+  ],
+  "recentRuns": [
+    {
+      "id": "2260df44-fd94-476b-9911-5055c3cda5f5",
+      "kind": "poll",
+      "startedAt": 1794983400352,
+      "finishedAt": 1794983404480,
+      "sourceCount": 10,
+      "newCount": 52,
+      "errorCount": 1,
+      "message": "1 منبع خطا داشت؛ منابع دیگر مستقل پردازش شدند."
+    }
+  ],
+  "existingArticlesPreserved": true,
+  "preparedDraftsPreserved": [
+    {
+      "language": "fa",
+      "articleId": "21897e8b-73a3-42a6-9c16-46d9e243c0fe",
+      "status": "draft",
+      "publicStatus": 404
+    },
+    {
+      "language": "en",
+      "articleId": "e90c1e8d-afef-4a39-82d0-dee055408096",
+      "status": "draft",
+      "publicStatus": 404
+    }
+  ],
+  "administratorPasswordChanged": false
+}
