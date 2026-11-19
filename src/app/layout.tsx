@@ -16,6 +16,7 @@ import "../styles/resume-integration.css";
 import "../styles/sales.css";
 import "../styles/cms.css";
 import "../styles/news.css";
+import "../styles/blog-card.css";
 
 const vazirmatn = localFont({
   src: "../../public/fonts/vazirmatn-arabic-wght-normal.woff2",

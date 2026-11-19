@@ -565,12 +565,6 @@
   font-size: var(--text-small);
   margin-block-end: var(--space-3);
 }
-.article-date {
-  flex-wrap: wrap;
-}
-.article-date > span {
-  font-size: var(--text-xs);
-}
 .article-toc {
   background: var(--color-subtle);
   border: 1px solid var(--color-border);

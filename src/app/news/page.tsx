@@ -207,6 +207,7 @@ export default async function NewsPage({
                 }}
                 dateTime={a.news?.sourcePublishedAt}
                 dateLabel={en ? "Source:" : "منبع:"}
+                newsTopic={a.news?.topic}
               />
             ))}
           </div>

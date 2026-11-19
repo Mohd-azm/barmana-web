@@ -67,7 +67,10 @@ export function BlogCatalog({
         {!filtered && approved.some((article) => article.featured) && (
           <div className="blog-featured">
             <span className="eyebrow">یادداشت منتخب</span>
-            <BlogCard article={approved.find((article) => article.featured)!} />
+            <BlogCard
+              article={approved.find((article) => article.featured)!}
+              priority
+            />
           </div>
         )}
         <div className="blog-toolbar">

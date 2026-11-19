@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- Local derivatives, srcSet and intrinsic dimensions are generated ahead of time; native images avoid hydration work. */
-import type { ImgHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 
 type OptimizedImageProps = Omit<
-  ImgHTMLAttributes<HTMLImageElement>,
+  ComponentPropsWithRef<"img">,
   "src" | "alt" | "width" | "height"
 > & {
   src: string;

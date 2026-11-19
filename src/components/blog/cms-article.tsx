@@ -272,7 +272,12 @@ export function CmsArticleView({
           </h2>
           <div className="blog-grid">
             {related.map((a) => (
-              <BlogCard key={a.id} article={asBlogPost(a)} headingLevel={3} />
+              <BlogCard
+                key={a.id}
+                article={asBlogPost(a)}
+                headingLevel={3}
+                newsTopic={a.news?.topic}
+              />
             ))}
           </div>
         </section>

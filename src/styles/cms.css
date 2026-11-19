@@ -74,10 +74,6 @@
   line-height: 2;
   margin-block: var(--space-8);
 }
-.cms-card-author {
-  font-size: var(--text-small);
-  color: var(--color-muted);
-}
 .cms-preview-notice {
   padding: var(--space-4);
   background: var(--color-brand-soft);

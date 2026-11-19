@@ -55,11 +55,12 @@ test("news: bilingual reports render with source attribution, semantic SEO, alte
   request,
 }) => {
   await page.goto("/news");
-  const fa = await page
-    .locator(".news-grid .blog-card a")
-    .first()
-    .getAttribute("href");
-  await page.goto(fa!);
+  const card = page.locator(".news-grid .blog-card").first();
+  const link = card.getByRole("link", { name: /^مطالعه بیشتر/ });
+  const fa = await link.getAttribute("href");
+  await expect(card).toHaveAttribute("dir", "rtl");
+  await expect(link.locator(".lucide-arrow-left")).toHaveCount(1);
+  await link.click();
   await expect(page.locator("main")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator(".news-source-panel")).toContainText(
@@ -111,6 +112,58 @@ test("news: bilingual reports render with source attribution, semantic SEO, alte
   await expect(staticPage.locator("h1")).toHaveCount(1);
   await expect(staticPage.locator(".news-source-panel")).toBeVisible();
   await noJs.close();
+});
+test("news cards keep the cover ratio and keyboard navigation when the image fails", async ({
+  page,
+}) => {
+  let releaseCovers: () => void = () => {};
+  const pendingCovers = new Promise<void>((resolve) => {
+    releaseCovers = resolve;
+  });
+  await page.route("**/media/*/960", async (route) => {
+    await pendingCovers;
+    await route.fulfill({ status: 404, body: "" });
+  });
+  await page.setViewportSize({ width: 320, height: 950 });
+  await page.goto("/news?lang=en", { waitUntil: "domcontentloaded" });
+  const card = page.locator(".news-grid .blog-card").first();
+  const cover = card.locator(".blog-card__image");
+  const image = cover.locator("img");
+  const coverSize = () =>
+    cover.evaluate((element) => [element.clientWidth, element.clientHeight]);
+  let alt: string | null;
+  let size: number[];
+  try {
+    await expect(card).toHaveAttribute("lang", "en");
+    await expect(card).toHaveAttribute("dir", "ltr");
+    await cover.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute("loading", "lazy");
+    expect(await image.evaluate((i: HTMLImageElement) => i.complete)).toBe(
+      false,
+    );
+    alt = await image.getAttribute("alt");
+    expect(alt).toBeTruthy();
+    size = await coverSize();
+    expect(size[0] / size[1]).toBeCloseTo(1.85, 1);
+  } finally {
+    releaseCovers();
+  }
+  await expect(cover.getByRole("img", { name: alt! })).toBeVisible();
+  await expect(image).toHaveCount(0);
+  expect(await coverSize()).toEqual(size);
+
+  const title = await card.getByRole("heading", { level: 2 }).innerText();
+  const link = card.getByRole("link", { name: `Read more ${title}` });
+  await expect(card.getByRole("link")).toHaveCount(1);
+  await expect(link.locator(".lucide-arrow-right")).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(link).toHaveCSS("outline-style", "solid");
+  await link.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: title, level: 1 }),
+  ).toBeVisible();
 });
 test("news admin: access control, source and campaign controls, real queue and shared editor", async ({
   page,
@@ -199,6 +252,9 @@ test("news: responsive layouts, navigation, keyboard focus and accessibility acr
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await expect(page.locator(".news-grid .blog-card__fallback")).toHaveCount(
+      0,
+    );
     expect(
       await page
         .locator("main img")
