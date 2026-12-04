@@ -10,17 +10,17 @@ import { resolve, dirname, sep, join } from "node:path";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { DatabaseSync } from "node:sqlite";
+import { normalizeTopic } from "../src/lib/content-automation/topics";
+import { editorialTopics } from "./lib/editorial-topics";
 import {
-  parseTopics,
-  normalizeTopic,
-} from "../src/lib/content-automation/topics";
-import {
-  editorialNoon,
+  editorialAt,
   publicationWindow,
   nextEditorialDay,
   mayPublishAt,
   reviewEditorialStructure,
-  planEditorialDates,
+  reviewEditorialSeo,
+  planEditorialSlots,
+  publicationSlot,
 } from "../src/lib/content-automation/editorial";
 import { localDate } from "../src/lib/content-automation/time";
 import { zones } from "../src/lib/content-automation/types";
@@ -45,6 +45,8 @@ interface Entry {
   language: ArticleLanguage;
   order: number;
   day: string;
+  clock: string;
+  notBefore?: string;
   articleId?: string;
   version?: number;
   packagePath?: string;
@@ -58,7 +60,7 @@ interface Entry {
   packageHash?: string;
 }
 interface State {
-  version: 1;
+  version: 2;
   origin: string;
   entries: Entry[];
 }
@@ -92,12 +94,28 @@ const key = (language: string, title: string) =>
 async function state(): Promise<State> {
   try {
     const s = JSON.parse(await readFile(statePath, "utf8"));
-    if (s.version !== 1 || s.origin !== origin || !Array.isArray(s.entries))
+    if (
+      ![1, 2].includes(s.version) ||
+      s.origin !== origin ||
+      !Array.isArray(s.entries)
+    )
       throw Error("Ledger format is invalid.");
+    if (s.version === 1) {
+      // Legacy reviewed drafts keep their original noon appointment. The old
+      // daily placeholders for unprepared topics are not deliberate deferrals.
+      for (const entry of s.entries) {
+        entry.clock = "12:00";
+        if (entry.status === "ready")
+          entry.notBefore = new Date(
+            editorialAt(entry.language, entry.day, "12:00"),
+          ).toISOString();
+      }
+      s.version = 2;
+    }
     return s;
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT")
-      return { version: 1, origin, entries: [] };
+      return { version: 2, origin, entries: [] };
     throw e;
   }
 }
@@ -156,13 +174,7 @@ async function login() {
   csrf = me.csrfToken;
 }
 async function reconcile(s: State) {
-  const approved = parseTopics(
-      await readFile(
-        resolve(root, "assets/content/owner-topics-20261117.txt"),
-        "utf8",
-      ),
-      "txt",
-    ),
+  const approved = await editorialTopics(root),
     articles = await api<CmsArticle[]>("articles");
   for (const language of ["fa", "en"] as const) {
     for (const t of approved.filter((t) => t.language === language)) {
@@ -170,6 +182,7 @@ async function reconcile(s: State) {
         published = articles.find(
           (a) =>
             a.language === language &&
+            a.kind === "article" &&
             normalizeTopic(a.title) === normalizeTopic(t.title) &&
             a.status === "published" &&
             !a.deletedAt,
@@ -183,6 +196,8 @@ async function reconcile(s: State) {
             language,
             order: t.order!,
             day: localDate(Date.parse(published.publishedAt!), zones[language]),
+            clock: publicationSlot(language, Date.parse(published.publishedAt!))
+              .clock,
             status: "published",
           };
           s.entries.push(e);
@@ -211,6 +226,7 @@ async function reconcile(s: State) {
         language,
         order: t.order!,
         day: nextEditorialDay(language),
+        clock: "08:00",
         status: "pending",
       });
     }
@@ -219,18 +235,30 @@ async function reconcile(s: State) {
         .filter(
           (a) =>
             a.language === language &&
+            a.kind === "article" &&
             a.status === "published" &&
             !a.deletedAt &&
             a.publishedAt,
         )
-        .map((a) => localDate(Date.parse(a.publishedAt!), zones[language]));
-    for (const planned of planEditorialDates(
+        .map((a) => {
+          const entry = languageEntries.find((e) => e.articleId === a.id);
+          return entry
+            ? { day: entry.day, clock: entry.clock }
+            : publicationSlot(language, Date.parse(a.publishedAt!));
+        });
+    for (const planned of planEditorialSlots(
       languageEntries,
       language,
       Date.now(),
       occupied,
     )) {
-      languageEntries.find((e) => e.order === planned.order)!.day = planned.day;
+      Object.assign(
+        languageEntries.find((e) => e.key === planned.key)!,
+        {
+          day: planned.day,
+          clock: planned.clock,
+        },
+      );
     }
   }
   await save(s);
@@ -250,13 +278,7 @@ async function readPackage(file: string) {
     p.sources.length < 2
   )
     throw Error("The article package or editorial review is incomplete.");
-  const approved = parseTopics(
-    await readFile(
-      resolve(root, "assets/content/owner-topics-20261117.txt"),
-      "utf8",
-    ),
-    "txt",
-  );
+  const approved = await editorialTopics(root);
   if (
     !approved.some(
       (t) =>
@@ -269,6 +291,7 @@ async function readPackage(file: string) {
     p.document,
     p.images.map((i) => i.role),
   );
+  const seo = reviewEditorialSeo(p);
   for (const source of p.sources) {
     const u = new URL(source.url);
     if (
@@ -280,11 +303,19 @@ async function readPackage(file: string) {
     )
       throw Error("A source reference is invalid.");
   }
-  return { p, base, full, words };
+  return { p, base, full, words, seo };
 }
 async function stage(file: string, ownerTest = false) {
-  const { p, base, full, words } = await readPackage(file),
+  const { p, base, full, words, seo } = await readPackage(file),
     s = await reconcile(await state());
+  for (const path of seo.internalLinks) {
+    const response = await fetch(new URL(path, origin), {
+      method: "HEAD",
+      redirect: "error",
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) throw Error("An internal article link is not available.");
+  }
   const e = s.entries.find((e) => e.key === key(p.language, p.title))!;
   if (e.status === "published")
     return {
@@ -435,7 +466,10 @@ async function stage(file: string, ownerTest = false) {
     language: p.language,
     title: p.title,
     day: e.day,
-    scheduledAt: new Date(editorialNoon(e.language, e.day)).toISOString(),
+    clock: e.clock,
+    scheduledAt: new Date(
+      editorialAt(e.language, e.day, e.clock),
+    ).toISOString(),
     words,
     images: p.images.length,
     packagePath: full,
@@ -475,22 +509,25 @@ async function publishEntry(s: State, e: Entry, ownerTest = false) {
         a.status === "published" &&
         !a.deletedAt &&
         a.language === e.language &&
+        a.kind === "article" &&
         a.publishedAt &&
-        localDate(Date.parse(a.publishedAt), zones[e.language]) === e.day,
+        publicationSlot(e.language, Date.parse(a.publishedAt)).day === e.day &&
+        publicationSlot(e.language, Date.parse(a.publishedAt)).clock ===
+          e.clock,
     )
   )
     throw Error(
-      "This language already has a published article on this local day.",
+      "This language already has an article in this publication slot.",
     );
   if (!ownerTest) {
-    const target = editorialNoon(e.language, e.day);
-    // Research, media, package and CMS checks happen before noon. At noon, only
+    const target = editorialAt(e.language, e.day, e.clock);
+    // Research, media, package and CMS checks happen before the slot. At the slot, only
     // the version-guarded publication request remains, without extra GETs.
     while (Date.now() < target)
       await new Promise((r) =>
         setTimeout(r, Math.min(60000, target - Date.now())),
       );
-    if (!mayPublishAt(e.language, e.day))
+    if (!mayPublishAt(e.language, e.day, Date.now(), e.clock))
       throw Error("Publication deadline passed; slot skipped safely.");
   }
   const requestedAt = Date.now();
@@ -509,7 +546,7 @@ async function publishEntry(s: State, e: Entry, ownerTest = false) {
       ? {
           publicationDelayMs:
             Date.parse(published.publishedAt) -
-            editorialNoon(e.language, e.day),
+            editorialAt(e.language, e.day, e.clock),
         }
       : {}),
   });
@@ -527,7 +564,7 @@ async function publishEntry(s: State, e: Entry, ownerTest = false) {
     language: e.language,
     scheduledAt: ownerTest
       ? null
-      : new Date(editorialNoon(e.language, e.day)).toISOString(),
+      : new Date(editorialAt(e.language, e.day, e.clock)).toISOString(),
     actualPublishedAt: published.publishedAt,
     publicationRequestedAt: e.publicationRequestedAt,
     publicationDelayMs: ownerTest ? null : e.publicationDelayMs,
@@ -536,8 +573,22 @@ async function publishEntry(s: State, e: Entry, ownerTest = false) {
 }
 async function main() {
   const [command, arg, ...options] = process.argv.slice(2);
-  const noNetwork = command === "clock";
+  const noNetwork = command === "clock" || command === "validate";
   if (noNetwork) {
+    if (command === "validate") {
+      const { p, words, seo } = await readPackage(arg);
+      console.log(
+        JSON.stringify({
+          valid: true,
+          title: p.title,
+          language: p.language,
+          words,
+          images: p.images.length,
+          internalLinks: seo.internalLinks,
+        }),
+      );
+      return;
+    }
     if (arg !== "fa" && arg !== "en") throw Error("Choose fa or en.");
     console.log(JSON.stringify(publicationWindow(arg)));
     return;
@@ -590,11 +641,11 @@ async function main() {
           command === "plan"
             ? s.entries
             : ["fa", "en"]
-                .map(
-                  (l) =>
-                    s.entries
-                      .filter((e) => e.language === l && e.status === "pending")
-                      .sort((a, b) => a.order - b.order)[0],
+                .flatMap((l) =>
+                  s.entries
+                    .filter((e) => e.language === l && e.status === "pending")
+                    .sort((a, b) => a.order - b.order)
+                    .slice(0, 4),
                 )
                 .filter(Boolean),
         ),
@@ -604,7 +655,10 @@ async function main() {
         slot = publicationWindow(language),
         s = await reconcile(await state()),
         e = s.entries.find(
-          (e) => e.language === language && e.day === slot.day,
+          (e) =>
+            e.language === language &&
+            e.day === slot.day &&
+            e.clock === slot.clock,
         );
       if (!e || e.status === "published") {
         console.log(
@@ -630,7 +684,7 @@ async function main() {
       console.log(JSON.stringify(await publishEntry(s, e)));
     } else
       throw Error(
-        "Usage: plan | next | stage package.json [--owner-test] | publish-now id --owner-test | publish-at fa|en | clock fa|en",
+        "Usage: plan | next | validate package.json | stage package.json [--owner-test] | publish-now id --owner-test | publish-at fa|en | clock fa|en",
       );
   } finally {
     if (cookie)

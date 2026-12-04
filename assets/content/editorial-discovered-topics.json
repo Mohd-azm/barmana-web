@@ -1,0 +1,68 @@
+[
+  {
+    "title": "عامل هوش مصنوعی در کسب‌وکار: از اجرای آزمایشی تا استقرار امن",
+    "language": "fa",
+    "category": "هوش مصنوعی و کسب‌وکار",
+    "order": 31
+  },
+  {
+    "title": "آماده‌سازی سایت برای جست‌وجوی هوش مصنوعی؛ چک‌لیست سئو",
+    "language": "fa",
+    "category": "سئو و توسعه وب",
+    "order": 32
+  },
+  {
+    "title": "چت‌بات سازمانی با RAG: دسترسی، منابع و ارزیابی پاسخ",
+    "language": "fa",
+    "category": "هوش مصنوعی و کسب‌وکار",
+    "order": 33
+  },
+  {
+    "title": "چک‌لیست امنیت API برای اتصال سرویس‌های خارجی به سامانه‌های کسب‌وکار",
+    "language": "fa",
+    "category": "امنیت نرم‌افزار",
+    "order": 34
+  },
+  {
+    "title": "Core Web Vitals برای سایت‌های شرکتی؛ از اندازه‌گیری تا بهبود",
+    "language": "fa",
+    "category": "سئو و توسعه وب",
+    "order": 35
+  },
+  {
+    "title": "چطور ریسک هوش مصنوعی را در کسب‌وکار ارزیابی کنیم؟ راهنمای عملی",
+    "language": "fa",
+    "category": "هوش مصنوعی و کسب‌وکار",
+    "order": 38
+  },
+  {
+    "title": "چگونه داشبورد مدیریتی بسازیم که به تصمیم‌گیری کمک کند؟",
+    "language": "fa",
+    "category": "نرم‌افزار سازمانی",
+    "order": 36
+  },
+  {
+    "title": "برآورد هزینه واقعی نرم‌افزار سفارشی؛ از نیازمندی تا هزینه کل مالکیت",
+    "language": "fa",
+    "category": "توسعه نرم‌افزار",
+    "order": 37
+  },
+  {
+    "title": "Secure MCP integrations: a production checklist for AI tools",
+    "language": "en",
+    "category": "AI and business technology",
+    "order": 21
+  },
+  {
+    "title": "Payment webhooks: prevent duplicate orders and missed events",
+    "language": "en",
+    "category": "Software engineering",
+    "order": 22
+  },
+  {
+    "title": "AI coding tools in production: a practical review checklist",
+    "language": "en",
+    "category": "Software engineering",
+    "order": 19
+  }
+]
